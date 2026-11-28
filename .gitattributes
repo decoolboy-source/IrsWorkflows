@@ -1,0 +1,3 @@
+# Script Windows phai giu CRLF, neu khong cmd.exe doc sai nhan (goto/label)
+*.cmd text eol=crlf
+*.bat text eol=crlf

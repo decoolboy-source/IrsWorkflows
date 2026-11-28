@@ -148,3 +148,11 @@ Khi sửa nội dung 1 trong 4 file trạm hoặc `Hub_Shell.html`, nhớ:
 2. Nếu thay đổi ảnh hưởng hành vi của `Hub_Shell.html` (không phải sửa nhỏ
    trong 1 trạm), tăng `HUB_SHELL_VERSION` trong `Hub_Shell.html` và ghi vào
    `CHANGELOG.md`. Version này độc lập với version riêng của từng trạm.
+
+## Đồng bộ cuối phiên (Windows)
+
+`DongBo_KetThuc.cmd` ở gốc repo: double-click để `git add -A` → commit (hỏi nội
+dung, Enter = "Cập nhật cuối phiên <ngày giờ>") → `git pull --rebase` → `git push`
+nhánh hiện tại (thử lại tối đa 4 lần). Script cảnh báo nếu có file `.html` thay đổi
+mà `sw.js` chưa tăng `CACHE_VERSION`, và dừng kèm hướng dẫn nếu pull bị xung đột.
+File `.cmd` được giữ CRLF qua `.gitattributes`.
