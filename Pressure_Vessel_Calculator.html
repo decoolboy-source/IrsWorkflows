@@ -2018,6 +2018,16 @@ window.AppPV = (function(){
       ? { status:'PASS', msg:`Đạt — Tmin ${Tmin} °C ≥ MDMT ${rec.mdmt} °C. ${rec.note}` }
       : { status:'FAIL', msg:`KHÔNG ĐẠT — Tmin ${Tmin} °C < MDMT ${rec.mdmt} °C: đổi vật liệu. ${rec.note}` };
   }
+  // Hệ số K nắp elip — TCVN 8366 Bảng 3.12.5.1, chép từ NASA-CALC-L04 DM_TraCuu Bảng 1 (= L02 DM_TraCuu).
+  // Tra theo Dt/(2·Hn) làm tròn LÊN 0,1 như L04 Calc_TinhBen dòng 21–22.
+  const TCVN_HEAD_K = [[1.0,0.5],[1.1,0.5],[1.2,0.57],[1.3,0.61],[1.4,0.66],[1.5,0.71],[1.6,0.76],[1.7,0.81],[1.8,0.87],[1.9,0.93],
+    [2.0,1.0],[2.1,1.07],[2.2,1.14],[2.3,1.21],[2.4,1.29],[2.5,1.37],[2.6,1.46],[2.7,1.55],[2.8,1.64],[2.9,1.73],[3.0,1.83]];
+  function tcvnHeadK(ratio){
+    const r = Math.round(Math.ceil(ratio*10 - 1e-9))/10; // ROUNDUP(…,1)
+    const row = TCVN_HEAD_K.find(x=>Math.abs(x[0]-r)<1e-9);
+    return row ? row[1] : null; // ngoài bảng → null (L04: "ngoài bảng")
+  }
+  const L04_HEAD_THINNING_MM = 2; // Tn = T + 2 — bù mỏng khi dập (L04 Calc_TinhBen dòng 18)
   function getHeadK(D_mm, h_mm){
     if(h_mm<=0) return 1;
     const ratio = D_mm/(2*h_mm);
@@ -2162,8 +2172,26 @@ window.AppPV = (function(){
           : `Note: calculated shell thickness (${tShellDisplay.toFixed(2)} ${u.length}) is below the recommended practical minimum (${minPractical} mm).`;
       } else { advise.classList.add('hidden'); }
 
-      document.getElementById('marketShellSel').value = findNextMarketThickness(t_shell_required);
-      document.getElementById('marketHeadSel').value  = findNextMarketThickness(t_head_required);
+      const T_shell_sel = findNextMarketThickness(t_shell_required);
+      let T_head_sel = findNextMarketThickness(t_head_required);
+      state.lastCalc.headRuleL04 = null;
+      // Nắp elip: theo NASA-CALC-L04 (06/12/2026, test so số) — Tn = T + 2 (bù mỏng khi dập); bề dày nắp
+      // yêu cầu S = P·Dt·K/(2[σ]φ − 0,2P) + C, Dt = D − 2T, K tra TCVN 8366 theo Dt/(2·Hn), Hn = h_ngoài − Tn.
+      // Nếu Tn chưa đủ thì tăng lên phôi kế tiếp đủ bề dày yêu cầu.
+      if(state.db.headTypes[headKey].formula==='ellipsoid'){
+        const Tn0 = T_shell_sel + L04_HEAD_THINNING_MM;
+        const Dt = OD_mm - 2*T_shell_sel, Hn = hExt_mm - Tn0;
+        const K = Hn>0 ? tcvnHeadK(Dt/(2*Hn)) : null;
+        if(K!=null){
+          const t_head_L04 = P_MPa*Dt*K/(2*f_MPa*etaHead - 0.2*P_MPa) + C_mm;
+          state.lastCalc.tHeadReqMM = Math.max(t_head_required, t_head_L04);
+          document.getElementById('resultHeadThickness_min').textContent = (state.lastCalc.tHeadReqMM/LENGTH_TO_MM[u.length]).toFixed(2);
+          T_head_sel = Math.max(findNextMarketThickness(Tn0), findNextMarketThickness(state.lastCalc.tHeadReqMM));
+          state.lastCalc.headRuleL04 = { K, ratio: Dt/(2*Hn), Tn0, t_req: t_head_L04 };
+        }
+      }
+      document.getElementById('marketShellSel').value = T_shell_sel;
+      document.getElementById('marketHeadSel').value  = T_head_sel;
     },
 
     calculateActualSpecs(){

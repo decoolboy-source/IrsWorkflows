@@ -1,0 +1,172 @@
+{
+ "_nguon": "NASA-CALC-L04 nhập 5 bình demo ở Nhap_BinhAp, tính lại bằng LibreOffice. Nhap_DuAn C25 (hệ số thử) đặt 1,5 theo quyết định 06/12/2026.",
+ "_ghi_chu": "Dữ liệu demo, không phải dự án thật. m_shell của L04 tính chiều dài L − D/2 + 60 mm (đang chờ xác nhận, xem docs/DanhSach_SuaExcel_L02_L04_20261206.md mục A).",
+ "vat_lieu": "SA-516 Gr.70N",
+ "cases": [
+  {
+   "input": {
+    "code": "LR",
+    "name": "Demo LR-01 hạ áp",
+    "orientation": "Nằm ngang",
+    "Do_mm": 1200,
+    "L_total_mm": 3400,
+    "side": "Hạ áp",
+    "P_barg_override": null,
+    "Tmin_C": -40
+   },
+   "expected": {
+    "P_barg": 13,
+    "sigma": 121.25,
+    "t_req_hoop_Do": 10.0955,
+    "t_req_long_Do": 6.6127,
+    "T": 12,
+    "Tn": 14,
+    "Dt": 1176,
+    "K": 1.07,
+    "t_head": 8.7529,
+    "ketluan": "Đạt",
+    "V": 3.4527,
+    "m_shell": 1005.5027,
+    "m_head": 160.9368,
+    "m_vo": 1327.3762,
+    "MDMT": -46,
+    "vatlieu": "Đạt",
+    "chankhong": "Có",
+    "kl_ext": "Đạt",
+    "P_thu": 19.5
+   }
+  },
+  {
+   "input": {
+    "code": "HR",
+    "name": "Demo HR-01 cao áp",
+    "orientation": "Nằm ngang",
+    "Do_mm": 800,
+    "L_total_mm": 3000,
+    "side": "Cao áp",
+    "P_barg_override": null,
+    "Tmin_C": 35
+   },
+   "expected": {
+    "P_barg": 18,
+    "sigma": 121.25,
+    "t_req_hoop_Do": 9.4922,
+    "t_req_long_Do": 6.2641,
+    "T": 10,
+    "Tn": 12,
+    "Dt": 780,
+    "K": 1.07,
+    "t_head": 8.2042,
+    "ketluan": "Đạt",
+    "V": 1.3609,
+    "m_shell": 518.2368,
+    "m_head": 60.7944,
+    "m_vo": 639.8255,
+    "MDMT": -46,
+    "vatlieu": "Đạt",
+    "chankhong": "Không",
+    "kl_ext": "Không áp dụng",
+    "P_thu": 27
+   }
+  },
+  {
+   "input": {
+    "code": "IT",
+    "name": "Demo IT-01 trung áp",
+    "orientation": "Đứng",
+    "Do_mm": 900,
+    "L_total_mm": 2400,
+    "side": "Trung áp",
+    "P_barg_override": null,
+    "Tmin_C": -10
+   },
+   "expected": {
+    "P_barg": 12,
+    "sigma": 121.25,
+    "t_req_hoop_Do": 7.6017,
+    "t_req_long_Do": 5.1924,
+    "T": 8,
+    "Tn": 10,
+    "Dt": 884,
+    "K": 1.07,
+    "t_head": 6.6853,
+    "ketluan": "Đạt",
+    "V": 1.3712,
+    "m_shell": 353.7288,
+    "m_head": 64.7529,
+    "m_vo": 483.2346,
+    "MDMT": -46,
+    "vatlieu": "Đạt",
+    "chankhong": "Không",
+    "kl_ext": "Không áp dụng",
+    "P_thu": 18
+   }
+  },
+  {
+   "input": {
+    "code": "LR",
+    "name": "Demo LR-02 hạ áp lớn",
+    "orientation": "Nằm ngang",
+    "Do_mm": 1600,
+    "L_total_mm": 5000,
+    "side": "Hạ áp",
+    "P_barg_override": null,
+    "Tmin_C": -45
+   },
+   "expected": {
+    "P_barg": 13,
+    "sigma": 121.25,
+    "t_req_hoop_Do": 12.794,
+    "t_req_long_Do": 8.1502,
+    "T": 14,
+    "Tn": 16,
+    "Dt": 1572,
+    "K": 1.07,
+    "t_head": 11.0268,
+    "ketluan": "Đạt",
+    "V": 9.1403,
+    "m_shell": 2332.7078,
+    "m_head": 328.3613,
+    "m_vo": 2989.4304,
+    "MDMT": -46,
+    "vatlieu": "Đạt",
+    "chankhong": "Có",
+    "kl_ext": "Đạt",
+    "P_thu": 19.5
+   }
+  },
+  {
+   "input": {
+    "code": "HR",
+    "name": "Demo HR-02 P riêng 20 barg",
+    "orientation": "Nằm ngang",
+    "Do_mm": 600,
+    "L_total_mm": 2000,
+    "side": "Cao áp",
+    "P_barg_override": 20,
+    "Tmin_C": 35
+   },
+   "expected": {
+    "P_barg": 20,
+    "sigma": 121.25,
+    "t_req_hoop_Do": 8.25,
+    "t_req_long_Do": 5.5556,
+    "T": 10,
+    "Tn": 12,
+    "Dt": 580,
+    "K": 1.14,
+    "t_head": 7.4622,
+    "ketluan": "Đạt",
+    "V": 0.4971,
+    "m_shell": 256.085,
+    "m_head": 33.7653,
+    "m_vo": 323.6157,
+    "MDMT": -46,
+    "vatlieu": "Đạt",
+    "chankhong": "Không",
+    "kl_ext": "Không áp dụng",
+    "P_thu": 30
+   }
+  }
+ ]
+}

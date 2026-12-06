@@ -1558,9 +1558,11 @@ function vesselV_at_h(h_m, Ri_m, Lm_m){
   // Thân trụ
   const ang = Math.acos(Math.max(-1, Math.min(1, (Ri_m-h_m)/Ri_m)));
   const Vc = Lm_m * (Ri_m*Ri_m*ang - (Ri_m-h_m)*Math.sqrt(Math.max(0, 2*Ri_m*h_m - h_m*h_m)));
-  // 2 chỏm elip 2:1: hcap = R/2, công thức tích phân chính xác
+  // 2 chỏm elip 2:1 (bán trục R, R, R/2) ghép lại thành 1 elipxoit: V(h) = π·(R/2)·h²·(1 − h/3R),
+  // đầy bình = (2/3)πR³ — như NASA-CALC-L03 Calc_MucPhao. 06/12/2026: trước nhân thêm 2 (dư gấp đôi
+  // thể tích 2 chỏm), làm mức lỏng bình nằm thấp hơn L03 15–30 mm và V hình học bình dư.
   const hcap = Ri_m/2;
-  const Vh2 = 2 * Math.PI * hcap * h_m*h_m * (1 - h_m/(3*Ri_m));
+  const Vh2 = Math.PI * hcap * h_m*h_m * (1 - h_m/(3*Ri_m));
   return (Vc + Vh2) * 1000; // Lít
 }
 function bisectHeight(V_L, Di_mm, L_mm){
@@ -1734,9 +1736,11 @@ function vesselV_at_h(h_m, Ri_m, Lm_m){
   // Thân trụ
   const ang = Math.acos(Math.max(-1, Math.min(1, (Ri_m-h_m)/Ri_m)));
   const Vc = Lm_m * (Ri_m*Ri_m*ang - (Ri_m-h_m)*Math.sqrt(Math.max(0, 2*Ri_m*h_m - h_m*h_m)));
-  // 2 chỏm elip 2:1: hcap = R/2, công thức tích phân chính xác
+  // 2 chỏm elip 2:1 (bán trục R, R, R/2) ghép lại thành 1 elipxoit: V(h) = π·(R/2)·h²·(1 − h/3R),
+  // đầy bình = (2/3)πR³ — như NASA-CALC-L03 Calc_MucPhao. 06/12/2026: trước nhân thêm 2 (dư gấp đôi
+  // thể tích 2 chỏm), làm mức lỏng bình nằm thấp hơn L03 15–30 mm và V hình học bình dư.
   const hcap = Ri_m/2;
-  const Vh2 = 2 * Math.PI * hcap * h_m*h_m * (1 - h_m/(3*Ri_m));
+  const Vh2 = Math.PI * hcap * h_m*h_m * (1 - h_m/(3*Ri_m));
   return (Vc + Vh2) * 1000; // Lít
 }
 
@@ -1906,13 +1910,30 @@ function sizeVesselASHRAE(Di_i_mm, L_shell_mm, Vh_m3s, rhoL, rhoV, Te, sepDist_m
 //  H_min (bảo vệ bơm): bình nằm ≥100mm từ đáy; bình đứng 300-500mm từ đáy.
 //  H_max = H_min + chiều cao ứng với V_d + khoảng đệm hành trình phao 50-300mm.
 // ═══════════════════════════════════════════════════════════════
-function sizeVesselSRFC(vEvapTot_L, pipeVolLiq_L, n, orientation, Di_i_mm, L_shell_mm, sepDist_mm){
+// Thể tích khởi động / hồi dâng theo NASA-CALC-L03 Calc_MucPhao dòng 30–35 (06/12/2026, test so số):
+//   V_Startup-Fill = (V ống cấp dịch hạ áp + V coil × K_start) × factor
+//   V_Surge-Return = (V ống hồi × tỷ lệ lỏng + V coil × K_defrost) × factor
+//   tỷ lệ lỏng ống hồi (bơm/LVS/tràn dịch) = min(1; k·[1 − 1/(1 + (n − 1)(ρv/ρl)^(2/3))]), k = 1,2 (Zivi, L03 C26)
+//   K_start = K_defrost = 1 (L03 mặc định khi chưa có logic PLC).
+const L03_ZIVI_K = 1.2;
+function l03LiqFracReturn(n, rhoL, rhoV){
+  if(!(n>1)) return 0;
+  return Math.min(1, L03_ZIVI_K*(1 - 1/(1 + (n-1)*Math.pow(Math.max(1e-6,rhoV)/Math.max(1e-6,rhoL), 2/3))));
+}
+function l03LevelVolumes(vEvapTot_L, feedPipe_L, returnPipe_L, n, rhoL, rhoV){
+  const factor = factorL03(n);
+  const frac = l03LiqFracReturn(n, rhoL, rhoV);
+  return { factor, fracReturn: frac, n,
+    V_start: (feedPipe_L + vEvapTot_L) * factor,
+    V_surge: (returnPipe_L * frac + vEvapTot_L) * factor };
+}
+function sizeVesselSRFC(vols, orientation, Di_i_mm, L_shell_mm, sepDist_mm){
   // Theo NASA-CALC-L03 Calc_MucPhao (06/12/2026): LL = H_min; HL = V_LL + V_khởi động (V_lg);
   // HHL = V_HL + V_hồi dâng (V_d); kiểm HHL + đệm van phao 50 mm ≤ MaxSC = H − khoảng tách hơi.
   sepDist_mm = sepDist_mm || L03_LEVEL.sepDist_mm;
-  const factor = factorL03(n);
-  const V_lg = (vEvapTot_L + pipeVolLiq_L) * factor;
-  const V_d = vEvapTot_L * factor;
+  const factor = vols.factor;
+  const V_lg = vols.V_start;
+  const V_d = vols.V_surge;
   const Ri = Di_i_mm/2/1000, Lm = L_shell_mm/1000;
 
   const h_Hmin_mm = hLL_L03(Di_i_mm, orientation);
@@ -1935,8 +1956,8 @@ function sizeVesselSRFC(vEvapTot_L, pipeVolLiq_L, n, orientation, Di_i_mm, L_she
     h_Hmin_mm, h_HL_mm, h_Hd_mm, h_Hmax_mm, V_Hmax_L, h_MaxSC_mm, sepDist_mm, buffer_mm,
     h_v_remaining, hv_ok: h_Hmax_mm <= h_MaxSC_mm,
     levels: { h_LL_mm:h_Hmin_mm, h_HL_mm, h_HHL_mm:h_Hd_mm },
-    n_used: n,
-    note: 'Theo NASA-CALC-L03: factor = min(0,75 + 0,03n; 0,90); LL bình nằm 100 mm, bình đứng Di/4 + 150 mm; đệm van phao 50 mm. ΣVi_hồi xấp xỉ = thể tích coil dàn lạnh (vEvapTot) — giả định khi chưa có số liệu hồi dịch riêng.'
+    fracReturn: vols.fracReturn, n_used: vols.n,
+    note: 'Theo NASA-CALC-L03: factor = min(0,75 + 0,03n; 0,90); LL bình nằm 100 mm, bình đứng Di/4 + 150 mm; đệm van phao 50 mm. V khởi động = (ống cấp dịch hạ áp + coil) × factor; V hồi dâng = (ống hồi × tỷ lệ lỏng Zivi × 1,2 + coil) × factor; K_start = K_defrost = 1.'
   };
 }
 
@@ -2535,9 +2556,22 @@ const _calc = {
         const LD_target0 = orient_lpr==='horizontal' ? 3.125 : 2.375; // giữa dải, chỉ dùng ước lượng thô ban đầu
         const Di_est0=800,Ri_est0=Di_est0/2/1000,L_est0=Di_est0*LD_target0-Di_est0/2;
         const V_LL_est=vAtH(hLL_L03(Di_est0,orient_lpr)/1000,Ri_est0,L_est0/1000,orient_lpr);
-        const V_need_lpr=V_LL_est+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr;
+        const V_need_lpr=V_LL_est+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr; // chỉ để ước Di ban đầu; tiêu chí chọn là l03Fits()
         const LD_lo_lpr = orient_lpr==='horizontal' ? 3.0 : 2.25;
         const LD_hi_lpr = orient_lpr==='horizontal' ? 3.25 : 2.5;
+        // 06/12/2026 (test so số L03): chọn bình theo đúng tiêu chí L03 Calc_MucPhao — V_LL + V_khởi động
+        // + V_hồi dâng phải nằm dưới MaxSC − đệm phao; ống cấp dịch hạ áp = ống bơm (hệ bơm).
+        const n_lpr = feedType_lpr==='pump' ? (feedRate_lpr||5) : 1;
+        const feedPipe_lpr = feedType_lpr==='pump' ? (s.pipeVolPump||0) : (s.pipeVolLiq||0);
+        const volsL03_lpr = l03LevelVolumes(s.vEvapTot||0, feedPipe_lpr, s.pipeVol||0, n_lpr, s.rhoL||600, s.rhoV||1);
+        const sepDist_lpr = s.ashraeSepDist || 610;
+        const l03Fits = function(Di_i, Ls){
+          const hLL = hLL_L03(Di_i, orient_lpr);
+          const V_HHL = vAtH(hLL/1000, Di_i/2000, Ls/1000, orient_lpr) + volsL03_lpr.V_start + volsL03_lpr.V_surge;
+          if(V_HHL >= vesselVgeom_L(Di_i, Ls)) return false;
+          const hHHL = bisectHeight(V_HHL, Di_i, Ls, orient_lpr);
+          return hHHL + L03_LEVEL.floatBuffer_mm <= totalInnerH_mm(Di_i, Ls, orient_lpr) - sepDist_lpr;
+        };
         let lprSZ=sizeVessel(Vh_lpr_m3s,s.rhoL||600,s.rhoV||1,Pdes_lpr,sg,phi,Cc,Math.max(V_need_lpr,150),K_lpr,LD_lo_lpr,LD_hi_lpr,orient_lpr);
         let autoFixDi=false;
         for(let Di=lprSZ.Di_mm;Di<=3000;Di+=20){
@@ -2554,29 +2588,16 @@ const _calc = {
             const Ls=Math.ceil(Math.max(0,Di*ld-hcap)/10)*10;
             const Lt=Ls+hcap,LD=Lt/Di;
             if(LD<LD_lo_lpr||LD>LD_hi_lpr) continue;
-            const V_LL_c=vAtH(hLL_L03(Di_i,orient_lpr)/1000,Ri,Ls/1000,orient_lpr);
-            const V_need_c=V_LL_c+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr;
-            if(vesselVgeom_L(Di_i,Ls)<V_need_c) continue;
+            if(!l03Fits(Di_i,Ls)) continue;
             L_shell_ok=Ls; break;
           }
-          if(L_shell_ok===null){
-            const V_cap=vesselV_at_h(2*Ri,Ri,0); // thể tích 2 chỏm đầy — không phụ thuộc orientation
-            const LD_target_c=ldTargetByDi(Di,LD_lo_lpr,LD_hi_lpr);
-            const V_LL_c=vAtH(hLL_L03(Di_i,orient_lpr)/1000,Ri,(Di*LD_target_c-hcap)/1000,orient_lpr);
-            const V_need_c=V_LL_c+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr;
-            const Lv=Math.max(0,(V_need_c-V_cap)/(Math.PI*Ri*Ri*1000))*1000;
-            // Đảm bảo L không thấp hơn mức cần để đạt LD_lo_lpr (tối thiểu dải cho
-            // phép) — trước đây fallback chỉ tính đủ thể tích, KHÔNG quan tâm tỷ lệ
-            // LD, khiến bình có thể ra L/D thấp hơn hẳn dải mong muốn (bug có từ
-            // code cũ, dải rộng 2.5-3.5 trước đây che giấu vấn đề này).
-            const Lv_minLD=Math.max(0,Di*LD_lo_lpr-hcap);
-            L_shell_ok=Math.ceil(Math.max(Lv,Lv_minLD)/10)*10;
-          }
+          if(L_shell_ok===null) continue; // không đạt tiêu chí L03 trong dải L/D → tăng Di
+
           const Lm=L_shell_ok/1000;
           let A_sep;
           if(orient_lpr==='horizontal'){
             const V_LL_c=vesselV_at_h(hLL_L03(Di_i,'horizontal')/1000,Ri,Lm);
-            const V_Max_c=V_LL_c+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr;
+            const V_Max_c=V_LL_c+volsL03_lpr.V_start+volsL03_lpr.V_surge; // mức HHL (L03)
             const hM=bisectHeight(V_Max_c,Di_i,L_shell_ok);
             const cc=Math.max(-1,Math.min(1,(Ri-hM/1000)/Ri));
             A_sep=2*Ri*Math.sin(Math.acos(cc))*Lm;
@@ -2584,14 +2605,9 @@ const _calc = {
           const w_act_c=Vh_lpr_m3s/Math.max(0.0001,A_sep);
           const w_max_lpr=K_lpr*Math.sqrt(Math.max(0,(s.rhoL-s.rhoV||1)/Math.max(0.01,s.rhoV||1)));
           if(w_act_c>w_max_lpr) continue;
-          const V_LL_f=vAtH(hLL_L03(Di_i,orient_lpr)/1000,Ri,Lm,orient_lpr);
-          const V_Max_f=V_LL_f+G_liq_lpr*(durHL+durHHL)*1000+V_surge_lpr;
-          const hMax_f=bisectHeight(V_Max_f,Di_i,L_shell_ok,orient_lpr);
-          // Khoảng hơi còn lại: bình nằm = đường kính - hMax (đường kính CHÍNH LÀ chiều
-          // cao khả dụng); bình đứng = TỔNG chiều cao (2 chỏm + thân) - hMax — khác hẳn,
-          // trước đây dùng nhầm đường kính cho cả 2 trường hợp.
-          const totalH_check=orient_lpr==='horizontal'?Di_i:(2*hcap+L_shell_ok);
-          if((totalH_check-hMax_f)<hv_min_lpr) continue;
+          // Khoảng tách hơi đã kiểm trong l03Fits (MaxSC = H − khoảng tách ASHRAE, H theo L03:
+          // bình nằm = Di, bình đứng = L_thân + Di/2). Trước: khoảng hơi tối thiểu 400/900 mm và
+          // bình đứng tính H = L_thân + D (dư D/2).
           if(Di>lprSZ.Di_mm) autoFixDi=true;
           const Lt_f=L_shell_ok+hcap;
           lprSZ={Di_mm:Di,Di_i_mm:Di_i,S_com:S,L_shell_mm:L_shell_ok,
@@ -2606,14 +2622,15 @@ const _calc = {
         const Ri_fin=lprSZ.Di_i_mm/2/1000, Lm_fin=lprSZ.L_shell_mm/1000;
         const hLL_fin=hLL_L03(lprSZ.Di_i_mm,orient_lpr); // LL theo L03 (trước: 200 mm cố định)
         const V_LL_lv=vAtH(hLL_fin/1000,Ri_fin,Lm_fin,orient_lpr);
-        const V_HL_lv=V_LL_lv+G_liq_lpr*durHL*1000;
-        const V_HHL_lv=V_HL_lv+G_liq_lpr*durHHL*1000;
-        const V_MaxSC_lv=V_HHL_lv+V_surge_lpr;
+        const V_HL_lv=V_LL_lv+volsL03_lpr.V_start;   // L03: HL = V_LL + V_Startup-Fill
+        const V_HHL_lv=V_HL_lv+volsL03_lpr.V_surge;  // L03: HHL = V_HL + V_Surge-Return
+        const hMaxSC_lv=totalInnerH_mm(lprSZ.Di_i_mm,lprSZ.L_shell_mm,orient_lpr)-sepDist_lpr;
+        const V_MaxSC_lv=vAtH(hMaxSC_lv/1000,Ri_fin,Lm_fin,orient_lpr);
         lprSZ.levels={
           LL:{h_mm:+hLL_fin.toFixed(0),V_L:+V_LL_lv.toFixed(0)},
           HL:{h_mm:+bisectHeight(V_HL_lv,lprSZ.Di_i_mm,lprSZ.L_shell_mm,orient_lpr).toFixed(0),V_L:+V_HL_lv.toFixed(0)},
           HHL:{h_mm:+bisectHeight(V_HHL_lv,lprSZ.Di_i_mm,lprSZ.L_shell_mm,orient_lpr).toFixed(0),V_L:+V_HHL_lv.toFixed(0)},
-          MaxSC:{h_mm:+bisectHeight(V_MaxSC_lv,lprSZ.Di_i_mm,lprSZ.L_shell_mm,orient_lpr).toFixed(0),V_L:+V_MaxSC_lv.toFixed(0)}
+          MaxSC:{h_mm:+hMaxSC_lv.toFixed(0),V_L:+V_MaxSC_lv.toFixed(0)}
         };
         // Đối chứng Phương pháp 1 (ASHRAE) — giờ áp dụng cho CẢ bình đứng lẫn
         // nằm. Trước đây CHỈ áp dụng cho bình nằm vì nhầm lẫn "% theo đường
@@ -2621,12 +2638,10 @@ const _calc = {
         // cao khả dụng để tính %, bình đứng dùng chiều cao thân (L_shell) thay
         // vì đường kính, mặt thoáng cố định πR² (không đổi theo mức lỏng) —
         // sizeVesselASHRAE() đã tách 2 nhánh xử lý đúng theo orientation.
-        const sepDist_lpr = s.ashraeSepDist || 610;
         // Đối chứng theo quy định nội bộ SRFC (mức lỏng + van phao) — áp dụng cho
         // MỌI hướng bình (đứng lẫn ngang), vì khác ASHRAE, SRFC không dựa trên tỷ
         // lệ đường kính mà tính trực tiếp theo thể tích tải + hệ số tuần hoàn n.
-        const n_srfc = feedType_lpr==='pump' ? (feedRate_lpr||5) : 1; // flooded/dx: không tuần hoàn cưỡng bức, n=1
-        const srfcCheck = sizeVesselSRFC(s.vEvapTot||0, s.pipeVolLiq||0, n_srfc, orient_lpr, lprSZ.Di_i_mm, lprSZ.L_shell_mm, sepDist_lpr);
+        const srfcCheck = sizeVesselSRFC(volsL03_lpr, orient_lpr, lprSZ.Di_i_mm, lprSZ.L_shell_mm, sepDist_lpr);
         const ashraeCheck = sizeVesselASHRAE(lprSZ.Di_i_mm, lprSZ.L_shell_mm, Vh_lpr_m3s, s.rhoL||600, s.rhoV||1, s.Te, sepDist_lpr, orient_lpr, srfcCheck.levels);
         vessels.push({id:'lpr-'+s.id,name:'BÌNH THẤP ÁP LPR ['+s.code+']',cat:'Thap Ap',Pdes:Pdes_lpr,
           Di:lprSZ.Di_mm,L:lprSZ.L_shell_mm,L_total_mm:lprSZ.L_total_mm,LD:lprSZ.LD,

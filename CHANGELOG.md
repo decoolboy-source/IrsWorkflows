@@ -6,6 +6,29 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.8.0] — 2026-12-06
+
+### Added — Test so số web ↔ Excel QTDN bằng dữ liệu demo (cache `IrsWorkflows-v9`)
+- `tests/e2e/regression.spec.js` (9 test) + đáp án `tests/fixtures/regression/` sinh từ NASA-CALC-L02/L03/L04 tính lại
+  bằng LibreOffice; script sinh lại ở `tools/regression/` (xem README trong đó). CI chạy cả khi sửa fixture.
+  - Trạm 3 ↔ L04: 5 bình demo (hạ/cao/trung áp, P riêng 20 barg) — bề dày yêu cầu, phôi thân/nắp, thử thủy lực, khối lượng.
+  - Trạm 1 ↔ L02: 5 máy nén 1 cấp ở Tc 35 và 40 °C — tính chất NH3, Qo (≤ 5 %), công suất trục (≤ 10 %), Qk, xu hướng theo Tc.
+  - Trạm 2 ↔ L03: 3 bình LPR hệ bơm (đứng/nằm) — V khởi động, V hồi dâng, LL/HL/HHL/MaxSC (≤ 1 mm), L03 kết luận ĐẠT.
+
+### Fixed — Lỗi do test so số phát hiện
+- **Trạm 1**: hiệu chỉnh catalog máy nén 1 cấp tính hiệu lạnh riêng thiết kế bằng Tc thực → f_qo luôn = 1, Qo không giảm
+  khi Tc tăng (L02 giảm ~2,3 % từ 35 → 40 °C). Nay dùng Tc catalog.
+- **Trạm 2 — chọn bình LPR theo tiêu chí L03**: bình được chọn khi V_LL + V khởi động + V hồi dâng nằm dưới MaxSC − đệm phao
+  50 mm (trước: thời gian lưu 5 + 3 đơn vị nhân G lỏng/s, HL chỉ cao hơn LL ~1 mm, 3/3 bình demo L03 kết luận KHÔNG ĐẠT).
+  Mức phao xuất đi lấy theo L03. Các ô "thời gian HL/HHL" không còn dùng cho bình LPR.
+- **Trạm 2 — thể tích theo L03**: V khởi động dùng ống bơm cấp dịch (trước: ống cấp lỏng cao áp bù); V hồi dâng cộng lỏng
+  trong ống hồi theo Zivi × 1,2 (trước: bỏ qua).
+- **Trạm 2 — thể tích 2 nắp elip 2:1 của bình nằm và thể tích hình học bình**: trước tính gấp đôi ((4/3)πR³ thay vì (2/3)πR³).
+  Ảnh hưởng: mức lỏng bình nằm, bình cao áp lớn hơn một bậc, lượng nạp gas giảm (trạm mặc định 320 → 296 kg).
+- **Trạm 2 — chiều cao trong bình đứng** khi kiểm khoảng hơi: L_thân + Di/2 như L03 (trước L_thân + D).
+- **Trạm 3 — nắp elip theo L04**: K tra TCVN 8366 Bảng 3.12.5.1 theo Dt/(2·Hn) làm tròn lên 0,1; S = P·Dt·K/(2[σ]φ − 0,2P) + C;
+  phôi nắp Tn = T + 2 (bù mỏng khi dập). Trước: K theo kích thước ngoài (= 1,00), phôi nắp chọn riêng (mỏng hơn 2–6 mm).
+
 ## [1.7.0] — 2026-12-06
 
 ### Changed — Mức phao, Trạm 4 và tên trường theo NASA-CALC-L03 / PM01 / BOQ01 (việc P2, cache `IrsWorkflows-v8`)

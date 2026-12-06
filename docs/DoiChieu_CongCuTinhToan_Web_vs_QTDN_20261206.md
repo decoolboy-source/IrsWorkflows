@@ -215,7 +215,7 @@ Kiểm thử: 22/22 test e2e đạt (Chromium, mobile-chrome), không lỗi cons
 - Phía cao áp lấy max(45 °C; Tc): khi Tc > 47,4 °C, Psat vượt 18 barg và áp suất thiết kế tăng theo.
 - Hệ số thử 1,5 là tạm. Theo tôi biết, QCVN 01:2008/BLĐTBXH đã được thay bằng QCVN 01:2016/BLĐTBXH — chưa kiểm được văn bản, cần anh xác nhận.
 - Công suất trục fallback `motorPwr × 0,87` khi catalog thiếu `shaftPwr` là hệ số có sẵn trong mã, chưa có căn cứ; nên bổ sung `shaftPwr` cho mọi model trong catalog.
-- Bộ phao, mức lỏng (#10–#13), Trạm 4 (#26–#29), đổi tên trường (#30, #32, #33) thuộc P2 — kết quả ở Mục 10.
+- Bộ phao, mức lỏng (#10–#13), Trạm 4 (#26–#29), đổi tên trường (#30, #32, #33) thuộc P2 — kết quả ở Mục 10; test so số ở Mục 11.
 
 ## 10. Kết quả thực hiện việc P2 (06/12/2026)
 
@@ -243,3 +243,51 @@ Hub Shell 1.7.0, cache `IrsWorkflows-v8`. Kiểm thử: 22/22 test e2e đạt (C
 - Nhân công, vận chuyển dạng % chỉ tự cộng khi BOQ chưa có dòng nhân công / vận chuyển nhập tay, để tránh tính hai lần.
 - VAT mặc định 8 % là mức giảm tạm thời; kiểm tra văn bản hiện hành trước khi dùng cho báo giá năm 2027.
 - Mã BOQ01 Bảng 5 chỉ ánh xạ 5 loại bình đang có ở Trạm 2; loại khác trả `null`.
+
+## 11. Test so số web ↔ Excel bằng dữ liệu demo (06/12/2026)
+
+**Kết luận:** sau khi sửa 6 lỗi do test phát hiện, cả 3 trạm khớp Excel trên 13 bộ dữ liệu demo. Test chạy tự động trong CI (`tests/e2e/regression.spec.js`, 9 test). Hub Shell 1.8.0, cache `IrsWorkflows-v9`. Toàn bộ 31/31 test e2e đạt (Chromium, mobile-chrome).
+
+Cách làm: nhập dữ liệu demo vào bản sao Excel (bản Drive 06/12/2026), tính lại công thức bằng LibreOffice, lấy kết quả làm đáp án. Sau đó cho web chạy cùng đầu vào và so sánh. Script sinh lại đáp án ở `tools/regression/`. Dữ liệu demo do tôi lập, không phải dự án thật.
+
+### 11.1. Dữ liệu demo và kết quả
+
+| Cặp so | Dữ liệu demo | Đại lượng so | Dung sai (căn cứ) | Kết quả |
+|---|---|---|---|---|
+| Trạm 3 ↔ L04 | 5 bình A516: LR D1.200×3.400 (Te −40 °C), HR D800×3.000, IT đứng D900×2.400, LR D1.600×5.000 (Te −45 °C), HR D600×2.000 P riêng 20 barg | Bề dày yêu cầu chu vi/dọc/nắp, phôi T và Tn, P thử, khối lượng vỏ, MDMT | 0,01 mm; phôi đúng bằng; khối lượng 2 % | Đạt. Khối lượng lệch ≤ 0,4 % |
+| Trạm 1 ↔ L02 | 5 máy nén 1 cấp (N160VLD-L, N200VSD-L, N200VLD-L, N250VSD-L, N200VMD-L), Te −8…0 °C, Tc 35 và 40 °C | h″, h′, Psat; Qo; công suất trục; Qk; tỷ số Qo(40)/Qo(35) | Tính chất 0,01 %; Qo 5 %, P trục 10 % (ngưỡng của chính L02: D8, Tham_LechPe); xu hướng 0,5 % | Đạt. Qo lệch 0,4–4,1 %, P trục 0,1–2,4 % |
+| Trạm 2 ↔ L03 | 3 trạm hệ bơm: Te −32 °C bình đứng (60 kW, coil 120 L), Te −40 °C bình nằm (150 kW, 600 L), Te −10 °C bình đứng (300 kW, 900 L) | V khởi động, V hồi dâng, LL/HL/HHL/MaxSC, kết luận L03 | 1 mm; 0,1 L | Đạt. L03 kết luận ĐẠT cả 3 bình |
+
+Catalog máy nén Trạm 1 cũng được kiểm theo cách L02 tự kiểm số liệu hãng: Qo catalog lệch sơ tính L02 0,4–4,3 % và P trục lệch 0,1–2,3 %, đều trong ngưỡng 5 % / 10 % (một phần việc #33).
+
+### 11.2. Lỗi phát hiện và đã sửa
+
+| # | Trạm | Lỗi | Ảnh hưởng trước khi sửa | Sửa theo |
+|---|---|---|---|---|
+| 1 | 1 | Hiệu chỉnh catalog máy 1 cấp tính q0 thiết kế bằng Tc thực, nên f_qo luôn = 1 | Qo không giảm khi Tc tăng. Ở Tc 40 °C dư khoảng 2,3 %, Tc càng cao càng dư | L02 Calc_MayNen Bảng 6 |
+| 2 | 2 | Chọn bình LPR theo "thời gian lưu" 5 + 3 nhân lưu lượng lỏng/giây: HL chỉ cao hơn LL ~1 mm; tiêu chí L03 chỉ dùng để đối chứng | 3/3 bình demo L03 kết luận KHÔNG ĐẠT: HHL + đệm vượt MaxSC 73 mm (A) và 239 mm (B); bình C có HHL vượt cả chiều cao bình | L03 Calc_MucPhao |
+| 3 | 2 | V khởi động cộng ống cấp lỏng cao áp bù thay vì ống bơm cấp dịch hạ áp | HL thấp hơn L03 | L03 dòng 31, 34 |
+| 4 | 2 | V hồi dâng bỏ qua lỏng trong ống hồi (Zivi × 1,2) | HHL thấp hơn L03 | L03 dòng 30, 32, 35 |
+| 5 | 2 | Thể tích 2 nắp elip 2:1 bị nhân đôi ((4/3)πR³ thay vì (2/3)πR³) trong V(h) bình nằm và V hình học mọi bình | Mức lỏng bình nằm thấp 15–30 mm, V bình dư | Hình học elipxoit; L03 dòng 18 |
+| 6 | 3 | Nắp elip: K theo kích thước ngoài (= 1,00); phôi nắp chọn riêng | Bề dày nắp yêu cầu thấp hơn L04 4–8 %, phôi nắp mỏng hơn 2–6 mm | L04 dòng 18–25: K TCVN 8366 Bảng 3.12.5.1 theo Dt/(2Hn) làm tròn lên; Tn = T + 2 |
+
+Thêm 2 điểm sửa kèm: Trạm 2 tính chiều cao trong bình đứng bằng L_thân + Di/2 như L03 (trước tính L_thân + D). Trạm 2 cũng bỏ tiêu chí khoảng hơi tối thiểu 400/900 mm, thay bằng khoảng tách ASHRAE 610 mm của L03.
+
+### 11.3. Thay đổi kết quả cần biết
+
+| Trường hợp | Trước | Sau |
+|---|---|---|
+| Trạm 2, trạm mặc định (Te −32 °C, 60 kW, coil 120 L, bình đứng) | LPR D720 × 1.760 mm; HPR D600 × 1.930; gas 320 kg | LPR D680 × 1.700 (đạt L03); HPR D620 × 1.990; gas 296 kg |
+| Trạm 2, demo bình nằm Te −40 °C | D980 × 3.090 (L03: KHÔNG ĐẠT) | D1.140 × 3.570 (L03: ĐẠT) |
+| Trạm 2, demo Te −10 °C, coil 900 L | D920 × 2.220 (L03: KHÔNG ĐẠT) | D1.160 × 2.820 (L03: ĐẠT) |
+| Trạm 3, bình D1.200, 13 barg | Nắp 10 mm, khối lượng vỏ 1.231 kg | Nắp 14 mm, 1.329 kg (L04: 1.327 kg) |
+
+Dự án đã chạy trên web trước ngày 06/12/2026 cần chạy lại Trạm 2 và Trạm 3. Trên dữ liệu demo, đường kính LPR thay đổi từ −6 % đến +26 %; coil càng lớn thì bình tăng càng nhiều. Phôi nắp tăng 2–6 mm.
+
+### 11.4. Giả định và việc còn lại
+
+- **Giả định:** K_start = K_defrost = 1 (mặc định L03 khi chưa có logic PLC). Ống cấp dịch hạ áp của hệ bơm lấy theo ống bơm tuần hoàn của Trạm 2. Bình nằm giả định 1 luồng hồi.
+- Test Trạm 2 khóa D, L hiện tại của Trạm 2 (đã được L03 kiểm ĐẠT). Đổi thuật toán chọn bình thì phải sinh lại đáp án và kiểm lại bằng L03.
+- Chưa test: Trạm 2 cho bình tràn dịch, DX, bình trung gian/economizer, bình cao áp; máy nén 2 cấp và booster ở Trạm 1; Trạm 4. Các loại này có công thức riêng trong L03/L02, nên mở rộng ở bước sau.
+- Ô "thời gian HL/HHL" ở Trạm 2 không còn tác dụng với bình LPR. Đề xuất ẩn ô này ở bản sau.
+- Khối lượng thân L04 (mục A, danh sách ô Excel) vẫn chờ anh xác nhận. Test khối lượng dùng dung sai 2 % nên chưa phụ thuộc kết luận này.

@@ -1,0 +1,114 @@
+{
+ "_nguon": "Bình LPR do Trạm 2 chọn cho 3 trạm demo (hệ bơm), nhập kích thước và đường ống tương ứng vào NASA-CALC-L03 Nhap_DuAn/Nhap_PhuTai, tính lại bằng LibreOffice.",
+ "_ghi_chu": "Dữ liệu demo. D, L là kết quả Trạm 2; test yêu cầu L03 kết luận ĐẠT.",
+ "cases": [
+  {
+   "input": {
+    "name": "Demo A Te-32 đứng",
+    "Te": -32,
+    "Q": 60,
+    "Vevap": 120,
+    "orient": "vertical",
+    "n": 5,
+    "Lsuc": 30,
+    "Lliq": 30,
+    "Lpump": 30
+   },
+   "vessel_l03_input": {
+    "Do_mm": 680,
+    "L_total_mm": 1670,
+    "S_mm": 8,
+    "dn_pump": "DN20",
+    "dn_suc": "DN80"
+   },
+   "expected": {
+    "Di_i_mm": 664,
+    "H_mm": 1662,
+    "factor": 0.9,
+    "fracReturn": 0.057,
+    "V_start_L": 117.2895,
+    "V_surge_L": 115.339,
+    "h_LL": 316,
+    "h_HL": 654.7139,
+    "h_HHL": 987.7951,
+    "h_MaxSC": 1052,
+    "V_LL": 90.2634,
+    "V_HL": 207.5529,
+    "V_HHL": 322.8918,
+    "ket_luan": "ĐẠT"
+   }
+  },
+  {
+   "input": {
+    "name": "Demo B Te-40 nằm",
+    "Te": -40,
+    "Q": 150,
+    "Vevap": 600,
+    "orient": "horizontal",
+    "n": 4,
+    "Lsuc": 50,
+    "Lliq": 30,
+    "Lpump": 50
+   },
+   "vessel_l03_input": {
+    "Do_mm": 1140,
+    "L_total_mm": 3570,
+    "S_mm": 10,
+    "dn_pump": "DN32",
+    "dn_suc": "DN150"
+   },
+   "expected": {
+    "Di_i_mm": 1120,
+    "H_mm": 1120,
+    "factor": 0.87,
+    "fracReturn": 0.0334,
+    "V_start_L": 563.9668,
+    "V_surge_L": 549.0962,
+    "h_LL": 100,
+    "h_HL": 300.2145,
+    "h_HHL": 452.7961,
+    "h_MaxSC": 510,
+    "V_LL": 138.4935,
+    "V_HL": 702.4603,
+    "V_HHL": 1251.5565,
+    "ket_luan": "ĐẠT"
+   }
+  },
+  {
+   "input": {
+    "name": "Demo C Te-10 đứng",
+    "Te": -10,
+    "Q": 300,
+    "Vevap": 900,
+    "orient": "vertical",
+    "n": 5,
+    "Lsuc": 40,
+    "Lliq": 30,
+    "Lpump": 40
+   },
+   "vessel_l03_input": {
+    "Do_mm": 1160,
+    "L_total_mm": 2820,
+    "S_mm": 10,
+    "dn_pump": "DN50",
+    "dn_suc": "DN100"
+   },
+   "expected": {
+    "Di_i_mm": 1140,
+    "H_mm": 2810,
+    "factor": 0.9,
+    "fracReturn": 0.1042,
+    "V_start_L": 887.9489,
+    "V_surge_L": 840.8153,
+    "h_LL": 435,
+    "h_HL": 1304.9382,
+    "h_HHL": 2128.6989,
+    "h_MaxSC": 2200,
+    "V_LL": 347.0392,
+    "V_HL": 1234.9881,
+    "V_HHL": 2075.8034,
+    "ket_luan": "ĐẠT"
+   }
+  }
+ ]
+}

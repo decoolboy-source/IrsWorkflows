@@ -2708,7 +2708,7 @@ function runCalc(){
         const hLiq_des = is2Stage ? R717.getHl(T_eco2stage)
                         : (isBooster && hasEco) ? R717.getHl(Ti_local-5)
                         : isBooster ? R717.getHl(Ti_local)
-                        : R717.getHl(Tc); // 1-stage +2°C: lấy thẳng từ HPR
+                        : R717.getHl(Tc_des); // 1-stage: lỏng bão hòa tại Tc CATALOG (06/12/2026: trước dùng Tc thực → f_qo luôn = 1, Qo không giảm khi Tc tăng; L02 Calc_MayNen Bảng 6 giảm ~2,3 % khi Tc 35→40 °C)
         const qo_des=Math.max(1, R717.getHv(Te_des)-hLiq_des);
         // Hiệu chỉnh sang điều kiện thực tế
         const f_rhoV=rhoV/Math.max(0.001,rhoV_des);
