@@ -291,3 +291,65 @@ Dự án đã chạy trên web trước ngày 06/12/2026 cần chạy lại Tr�
 - Chưa test: Trạm 2 cho bình tràn dịch, DX, bình trung gian/economizer, bình cao áp; máy nén 2 cấp và booster ở Trạm 1; Trạm 4. Các loại này có công thức riêng trong L03/L02, nên mở rộng ở bước sau.
 - Ô "thời gian HL/HHL" ở Trạm 2 không còn tác dụng với bình LPR. Đề xuất ẩn ô này ở bản sau.
 - Khối lượng thân L04 (mục A, danh sách ô Excel) vẫn chờ anh xác nhận. Test khối lượng dùng dung sai 2 % nên chưa phụ thuộc kết luận này.
+
+## 12. Mở rộng test so số, catalog máy nén dùng chung, dọn ô nhập thừa (06/12/2026)
+
+**Kết luận:** cả 3 việc A, B, C đã xong. Test mở rộng phát hiện thêm 2 lỗi ở Trạm 2 (bình tràn dịch và bình trung gian/Eco không theo L03) và 3 lỗi dữ liệu/hiển thị, đều đã sửa. Hub Shell 1.9.0, cache `IrsWorkflows-v10`. Toàn bộ 36/36 test e2e đạt.
+
+### 12.1. A — Mở rộng test so số
+
+| Cặp so | Dữ liệu demo | Kết quả |
+|---|---|---|
+| Trạm 1 ↔ L02, máy 2 cấp | N2016LSC-LBL (Te −40 °C), N2520LSC-LBL (Te −30 °C); Tc 35 °C | Công thức sơ tính web = L02 (lệch ≤ 5·10⁻⁵). Tại điểm catalog web trả đúng số liệu hãng. Xu hướng khi Te giảm 5 K: lệch Qo ≤ 0,1 %, P trục ≤ 0,05 % |
+| Trạm 1 ↔ L02, máy booster | N160VLD-LB (Te −35 °C), N200VSD-MB (Te −40 °C); nhiệt độ đẩy 2 °C | Như trên |
+| Trạm 2 ↔ L03, tràn dịch (TD) | Te −30 °C, 100 kW, coil 300 L, bình nằm | Trước sửa: L03 KHÔNG ĐẠT. Sau sửa: D1.120 × 3.510, HL 367, HHL 432, MaxSC 490 mm = L03; L03 ĐẠT |
+| Trạm 2 ↔ L03, DX | Te −10 °C, 80 kW, coil 100 L, bình đứng D620 × 1.530 | L03 ĐẠT. LL 301 mm và MaxSC 912 mm khớp. HL web 589 mm, L03 619 mm (giả định mức cấp dịch 40 %) |
+| Trạm 2 ↔ L03, trung gian booster (IE) | Te −40 °C, Ti −5 °C, 150 kW | Trước sửa: MaxSC web 969 mm, L03 524 mm. Sau sửa: HL 287, MaxSC 524 mm = L03; L03 ĐẠT |
+
+Kết quả L02 đáng chú ý: với số liệu hãng tại điểm catalog, L02 tự báo "Kiểm tra lại" cho N2520LSC-LBL (Qo lệch 5,3 %, P trục lệch 15,1 %) và N160VLD-LB (Qo lệch 5,5 %). Web tái tạo đúng các độ lệch này.
+
+### 12.2. B — Catalog máy nén dùng chung (#33)
+
+- Catalog Trạm 1 xuất ra `data/catalog/compressors.json` (280 dòng). Trạm 1 vẫn chạy bằng bản nhúng để dùng offline; test bắt buộc hai bản giống hệt nhau. Quy trình sửa catalog ghi ở PROJECT_DATA_CONTRACT.md.
+- Thể tích quét của toàn bộ model trục vít khớp L02 DM_ThietBi Bảng 5 theo khung máy (N160VLD ↔ MCN 160L, N2016LSC ↔ MCN 2016LSC…). Máy piston N62MII không có trong L02.
+- Đối chiếu số liệu hãng với sơ tính L02 Bảng 6 (ngưỡng của L02: Qo 5 %, P trục 10 %):
+
+| Kiểu máy | Số dòng | Qo lệch | P trục lệch | Dòng vượt ngưỡng |
+|---|---|---|---|---|
+| 1 cấp không eco | 54 | −0,6…+4,5 % | −3,9…+1,5 % | 0 |
+| 1 cấp eco | 77 | −2,2…+3,5 % | −4,7…+7,1 % | 0 |
+| 2 cấp | 46 | +2,2…+8,6 % | +1,5…+15,3 % | Qo 16, P trục 27 |
+| Booster | 102 | −0,8…+8,3 % | −9,7…+4,9 % | Qo 13, P trục 0 |
+
+Test khóa số dòng vượt ngưỡng hiện có (chỉ được giảm). Nguyên nhân chưa xác định: có thể do hệ số λ/η của L02 (Bang_HeSoMN) cho 2 cấp/booster, hoặc do điều kiện catalog (quá lạnh trung gian, eco) khác giả định Bảng 6. Đây là ý kiến, cần anh xem lại hệ số L02.
+
+Lỗi dữ liệu đã sửa:
+- Dòng catalog có `model:'('` (Te −8 °C, 1 cấp eco). Số liệu khớp xu hướng N160VLD-L từng bước 1 K (P trục 107,3 → 107,0 kW; Qo 463,6 → 445,0 kW khi Te −7 → −8 °C), nên sửa thành N160VLD-L, 1 cấp không eco. Đây là suy luận từ số liệu, chưa đối chiếu phần mềm hãng. Id cũ vẫn tìm được để dự án đã lưu không lỗi.
+- Hệ số `motorPwr × 0,87` khi catalog thiếu công suất trục: không có căn cứ, thay bằng sơ tính L02 Bảng 6. Hiện chỉ máy piston N62MII thiếu số liệu (Qo hãng = 0); kiểm toán Trạm 1 vẫn cảnh báo dòng này.
+
+### 12.3. C — Ô nhập không còn tác dụng
+
+| Trạm | Ô / mã | Xử lý |
+|---|---|---|
+| 2 | `t_HL`, `t_HHL` (phút) | Bỏ. Di ban đầu ước theo thể tích L03 (V_LL + V khởi động + V hồi dâng) |
+| 4 | Tên dự án, khách hàng trên PDF | Lỗi: PDF đọc id không tồn tại nên luôn in "—". Đã sửa; khách hàng được lưu cùng dự án |
+| 1 | Hàm `addToDb` (form `sc_*`, `pc_*`) | Bỏ; form không còn, thêm thiết bị qua bảng quản trị |
+| 3 | 16 ô `Nh3*` tab bình NH3 | Giữ: đọc qua bảng ánh xạ `NH3_FIELD_MAP`, có tác dụng |
+| 1 | `importProjectData` | Giữ: chủ ý không nhận dữ liệu từ trạm khác |
+
+### 12.4. Phát hiện cần anh quyết định (chưa sửa)
+
+| # | Trạm | Nội dung | Đề xuất |
+|---|---|---|---|
+| 1 | 2 | Ống hồi hệ tràn dịch chọn theo vận tốc 0,4 m/s (cài đặt `vWetReturn`) áp cho lưu lượng hơi: 100 kW ở −30 °C ra DN350 (ước theo hơi 15 m/s chỉ cần cỡ DN80). Thể tích ống hồi vì vậy rất lớn (2,6 m³) | Lấy căn cứ ASHRAE Refrigeration Handbook (bảng chọn ống hút ướt NH3) rồi sửa giá trị mặc định |
+| 2 | 2 | DX: HL theo L03 = mức cấp dịch thiết kế (32–45 %); Trạm 2 chưa có ô này nên vẫn dùng HL kiểu bơm và xuất cả HHL (L03 DX không có HHL) | Thêm ô "mức cấp dịch DX" (mặc định 40 %?) và mức phao DX theo L03 |
+| 3 | 2 | Bình Eco có ống xoắn quá lạnh nhưng chưa có chiều cao bó ống Hc → tạm Hc = 0, HL thấp hơn thực tế | Thêm ô Hc cho bình Eco/trung gian kiểu có ống xoắn |
+| 4 | 2 | Lượng gas bình trung gian/Eco vẫn tính theo tỷ lệ 45 % thể tích | Đổi sang thể tích tại HL theo L03, nếu L03 Calc_NapGas làm như vậy (cần đối chiếu) |
+| 5 | L02 | 2 cấp/booster: 29/148 dòng catalog vượt ngưỡng tự kiểm của L02 (mục 12.2) | Xem lại λ/η Bang_HeSoMN cho 2 cấp/booster |
+| 6 | L02 | DM_ThietBi Bảng 5: 60 model dòng /61 (B518:B577) chưa có thể tích quét | Bổ sung số liệu hãng |
+
+### 12.5. Chưa test và lý do
+
+- Bình cao áp (HR): L03 kiểm dung tích nhốt dịch theo lượng nạp toàn hệ (Calc_NapGas), cần dựng cả hệ thống demo trong L03. Để bước sau.
+- Trạm 4: chưa có bản Excel tương ứng đã chốt để so (NASA-BOQ01–05 là biểu mẫu dự toán, không cùng phạm vi khái toán của Trạm 4).
+- Thay đổi kết quả: bình tràn dịch, bình trung gian và bình Eco của dự án cũ sẽ khác khi chạy lại (bình trung gian demo dài thêm 0 mm vì đã đủ cao; bình nhỏ có thể dài thêm để HL + 50 ≤ H − 610).

@@ -1,0 +1,1221 @@
+{
+ "nguon": "NASA-CALC-L02 DM_ThietBi Bảng 5 (B458:H609), thể tích quét m³/h",
+ "models": [
+  {
+   "row": 458,
+   "model": "MCN 125S-L/51",
+   "Vsw_1": 197,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 459,
+   "model": "MCN 125L-L/51",
+   "Vsw_1": 295,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 460,
+   "model": "MCN 160S-L/51",
+   "Vsw_1": 415,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 461,
+   "model": "MCN 160M-L/51",
+   "Vsw_1": 519,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 462,
+   "model": "MCN 160L-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 463,
+   "model": "MCN 200S-L/51",
+   "Vsw_1": 810,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 464,
+   "model": "MCN 200M-L/51",
+   "Vsw_1": 1020,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 465,
+   "model": "MCN 200L-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 466,
+   "model": "MCN 250S-L/51",
+   "Vsw_1": 1580,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 467,
+   "model": "MCN 250M-L/51",
+   "Vsw_1": 1980,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 468,
+   "model": "MCN 250L-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 469,
+   "model": "MCN 250LL-L/51",
+   "Vsw_1": 2800,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 470,
+   "model": "MCN 320S-L/51",
+   "Vsw_1": 3170,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 471,
+   "model": "MCN 320M-L/51",
+   "Vsw_1": 3960,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 472,
+   "model": "MCN 320L-L/51",
+   "Vsw_1": 4740,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 473,
+   "model": "MCN 125SE-L/51",
+   "Vsw_1": 197,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 474,
+   "model": "MCN 125LE-L/51",
+   "Vsw_1": 295,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 475,
+   "model": "MCN 160SE-L/51",
+   "Vsw_1": 415,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 476,
+   "model": "MCN 160ME-L/51",
+   "Vsw_1": 519,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 477,
+   "model": "MCN 160LE-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 478,
+   "model": "MCN 200SE-L/51",
+   "Vsw_1": 810,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 479,
+   "model": "MCN 200ME-L/51",
+   "Vsw_1": 1020,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 480,
+   "model": "MCN 200LE-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 481,
+   "model": "MCN 250SE-L/51",
+   "Vsw_1": 1580,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 482,
+   "model": "MCN 250ME-L/51",
+   "Vsw_1": 1980,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 483,
+   "model": "MCN 250LE-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 484,
+   "model": "MCN 250LLE-L/51",
+   "Vsw_1": 2800,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 485,
+   "model": "MCN 320SE-L/51",
+   "Vsw_1": 3170,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 486,
+   "model": "MCN 320ME-L/51",
+   "Vsw_1": 3960,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 487,
+   "model": "MCN 320LE-L/51",
+   "Vsw_1": 4740,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 488,
+   "model": "MCN 125S(E)-L/51",
+   "Vsw_1": 197,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 489,
+   "model": "MCN 125L(E)-L/51",
+   "Vsw_1": 295,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 490,
+   "model": "MCN 160S(E)-L/51",
+   "Vsw_1": 415,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 491,
+   "model": "MCN 160M(E)-L/51",
+   "Vsw_1": 519,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 492,
+   "model": "MCN 160L(E)-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 493,
+   "model": "MCN 200S(E)-L/51",
+   "Vsw_1": 810,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 494,
+   "model": "MCN 200M(E)-L/51",
+   "Vsw_1": 1020,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 495,
+   "model": "MCN 200L(E)-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 496,
+   "model": "MCN 250S(E)-L/51",
+   "Vsw_1": 1580,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 497,
+   "model": "MCN 250M(E)-L/51",
+   "Vsw_1": 1980,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 498,
+   "model": "MCN 250L(E)-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 499,
+   "model": "MCN 250LL(E)-L/51",
+   "Vsw_1": 2800,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 500,
+   "model": "MCN 320S(E)-L/51",
+   "Vsw_1": 3170,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 501,
+   "model": "MCN 320M(E)-L/51",
+   "Vsw_1": 3960,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 502,
+   "model": "MCN 320L(E)-L/51",
+   "Vsw_1": 4740,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 503,
+   "model": "MCN 125SB(E)-L/51",
+   "Vsw_1": 197,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 504,
+   "model": "MCN 125LB(E)-L/51",
+   "Vsw_1": 295,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 505,
+   "model": "MCN 160SB(E)-L/51",
+   "Vsw_1": 415,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 506,
+   "model": "MCN 160MB(E)-L/51",
+   "Vsw_1": 519,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 507,
+   "model": "MCN 160LB(E)-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 508,
+   "model": "MCN 200SB(E)-L/51",
+   "Vsw_1": 810,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 509,
+   "model": "MCN 200MB(E)-L/51",
+   "Vsw_1": 1020,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 510,
+   "model": "MCN 200LB(E)-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 511,
+   "model": "MCN 250SB(E)-L/51",
+   "Vsw_1": 1580,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 512,
+   "model": "MCN 250MB(E)-L/51",
+   "Vsw_1": 1980,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 513,
+   "model": "MCN 250LB(E)-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 514,
+   "model": "MCN 250LLB(E)-L/51",
+   "Vsw_1": 2800,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 515,
+   "model": "MCN 320SB(E)-L/51",
+   "Vsw_1": 3170,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 516,
+   "model": "MCN 320MB(E)-L/51",
+   "Vsw_1": 3960,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 517,
+   "model": "MCN 320LB(E)-L/51",
+   "Vsw_1": 4740,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 518,
+   "model": "MCN 125S-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 519,
+   "model": "MCN 125L-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 520,
+   "model": "MCN 160S-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 521,
+   "model": "MCN 160M-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 522,
+   "model": "MCN 160L-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 523,
+   "model": "MCN 200S-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 524,
+   "model": "MCN 200M-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 525,
+   "model": "MCN 200L-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 526,
+   "model": "MCN 250S-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 527,
+   "model": "MCN 250M-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 528,
+   "model": "MCN 250L-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 529,
+   "model": "MCN 250LL-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 530,
+   "model": "MCN 320S-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 531,
+   "model": "MCN 320M-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 532,
+   "model": "MCN 320L-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 533,
+   "model": "MCN 125SE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 534,
+   "model": "MCN 125LE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 535,
+   "model": "MCN 160SE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 536,
+   "model": "MCN 160ME-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 537,
+   "model": "MCN 160LE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 538,
+   "model": "MCN 200SE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 539,
+   "model": "MCN 200ME-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 540,
+   "model": "MCN 200LE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 541,
+   "model": "MCN 250SE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 542,
+   "model": "MCN 250ME-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 543,
+   "model": "MCN 250LE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 544,
+   "model": "MCN 250LLE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 545,
+   "model": "MCN 320SE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 546,
+   "model": "MCN 320ME-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 547,
+   "model": "MCN 320LE-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + eco",
+   "booster": false
+  },
+  {
+   "row": 548,
+   "model": "MCN 125S(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 549,
+   "model": "MCN 125L(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 550,
+   "model": "MCN 160S(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 551,
+   "model": "MCN 160M(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 552,
+   "model": "MCN 160L(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 553,
+   "model": "MCN 200S(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 554,
+   "model": "MCN 200M(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 555,
+   "model": "MCN 200L(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 556,
+   "model": "MCN 250S(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 557,
+   "model": "MCN 250M(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 558,
+   "model": "MCN 250L(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 559,
+   "model": "MCN 250LL(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 560,
+   "model": "MCN 320S(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 561,
+   "model": "MCN 320M(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 562,
+   "model": "MCN 320L(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": false
+  },
+  {
+   "row": 563,
+   "model": "MCN 125SB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 564,
+   "model": "MCN 125LB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 565,
+   "model": "MCN 160SB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 566,
+   "model": "MCN 160MB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 567,
+   "model": "MCN 160LB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 568,
+   "model": "MCN 200SB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 569,
+   "model": "MCN 200MB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 570,
+   "model": "MCN 200LB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 571,
+   "model": "MCN 250SB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 572,
+   "model": "MCN 250MB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 573,
+   "model": "MCN 250LB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 574,
+   "model": "MCN 250LLB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 575,
+   "model": "MCN 320SB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 576,
+   "model": "MCN 320MB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 577,
+   "model": "MCN 320LB(E)-L/61",
+   "Vsw_1": null,
+   "Vsw_2": null,
+   "loai": "1 cấp + ecoport",
+   "booster": true
+  },
+  {
+   "row": 578,
+   "model": "MCN 170JS-V",
+   "Vsw_1": 390,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 579,
+   "model": "MCN 170JM-V",
+   "Vsw_1": 506,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 580,
+   "model": "MCN 170JL-V",
+   "Vsw_1": 659,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 581,
+   "model": "MCN 220JS-V",
+   "Vsw_1": 856,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 582,
+   "model": "MCN 220JM-V",
+   "Vsw_1": 1110,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 583,
+   "model": "MCN 220JL-V",
+   "Vsw_1": 1450,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 584,
+   "model": "MCN 280JS-V",
+   "Vsw_1": 1890,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 585,
+   "model": "MCN 280JM-V",
+   "Vsw_1": 2450,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 586,
+   "model": "MCN 280JL-V",
+   "Vsw_1": 3190,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 587,
+   "model": "MCN 280JS-VL",
+   "Vsw_1": 1890,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 588,
+   "model": "MCN 280JM-VL",
+   "Vsw_1": 2450,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 589,
+   "model": "MCN 280JL-VL",
+   "Vsw_1": 3190,
+   "Vsw_2": null,
+   "loai": "1 cấp",
+   "booster": false
+  },
+  {
+   "row": 590,
+   "model": "MCN 1612SSC-L/51",
+   "Vsw_1": 415,
+   "Vsw_2": 197,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 591,
+   "model": "MCN 1612MSC-L/51",
+   "Vsw_1": 519,
+   "Vsw_2": 197,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 592,
+   "model": "MCN 1612LSC-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": 197,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 593,
+   "model": "MCN 1612LLC-L/51",
+   "Vsw_1": 622,
+   "Vsw_2": 295,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 594,
+   "model": "MCN 2016SSC-L/51",
+   "Vsw_1": 810,
+   "Vsw_2": 415,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 595,
+   "model": "MCN 2016MSC-L/51",
+   "Vsw_1": 1020,
+   "Vsw_2": 415,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 596,
+   "model": "MCN 2016LSC-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": 415,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 597,
+   "model": "MCN 2016LLC-L/51",
+   "Vsw_1": 1210,
+   "Vsw_2": 622,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 598,
+   "model": "MCN 2520SSC-L/51",
+   "Vsw_1": 1580,
+   "Vsw_2": 810,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 599,
+   "model": "MCN 2520MSC-L/51",
+   "Vsw_1": 1980,
+   "Vsw_2": 810,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 600,
+   "model": "MCN 2520LSC-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": 810,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 601,
+   "model": "MCN 2520LLC-L/51",
+   "Vsw_1": 2360,
+   "Vsw_2": 415,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 602,
+   "model": "MCN 2016SSC-L/61",
+   "Vsw_1": 975,
+   "Vsw_2": 499,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 603,
+   "model": "MCN 2016MSC-L/61",
+   "Vsw_1": 1220,
+   "Vsw_2": 499,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 604,
+   "model": "MCN 2016LSC-L/61",
+   "Vsw_1": 1460,
+   "Vsw_2": 499,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 605,
+   "model": "MCN 2016LLC-L/61",
+   "Vsw_1": 1460,
+   "Vsw_2": 749,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 606,
+   "model": "MCN 2520SSC-L/61",
+   "Vsw_1": 1900,
+   "Vsw_2": 975,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 607,
+   "model": "MCN 2520MSC-L/61",
+   "Vsw_1": 2380,
+   "Vsw_2": 975,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 608,
+   "model": "MCN 2520LSC-L/61",
+   "Vsw_1": 2840,
+   "Vsw_2": 975,
+   "loai": "2 cấp",
+   "booster": false
+  },
+  {
+   "row": 609,
+   "model": "MCN 2520LLC-L/61",
+   "Vsw_1": 2840,
+   "Vsw_2": 1460,
+   "loai": "2 cấp",
+   "booster": false
+  }
+ ]
+}

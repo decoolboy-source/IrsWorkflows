@@ -15,7 +15,12 @@ Bộ test `tests/e2e/regression.spec.js` so kết quả 3 trạm web với NASA-
 | 3 | `python3 .../l02_demo.py 35` và `... 40` | `l02_expected_Tc35.json`, `l02_expected_Tc40.json` |
 | 4 | `node .../st2run.js st2_out.json` | bình LPR Trạm 2 chọn cho 3 trạm demo |
 | 5 | `python3 .../l03_demo.py` | `l03_expected.json` — đưa đúng bình đó vào L03 |
-| 6 | `python3 .../build_fixtures.py` | ghi 3 file fixture |
+| 6 | `node .../st2run_types.js st2_types_out.json` | bình Trạm 2 kiểu tràn dịch, DX, trung gian booster |
+| 7 | `python3 .../l03_demo_types.py` | `l03_expected_types.json` — đưa 3 bình đó vào L03 (TD, DX, IE) |
+| 8 | lọc catalog thành `st1cat_2cap_booster.json` (4 máy), rồi `python3 .../l02_demo_2cap_booster.py st1cat_2cap_booster.json` và `... -5` | máy 2 cấp/booster tại điểm catalog và Te − 5 K |
+| 9 | `python3 .../build_fixtures.py` | ghi các file fixture (bước 6–8 có thì ghi thêm) |
+
+Catalog máy nén dùng chung: `tools/catalog/export_catalog.js` (Trạm 1 → `data/catalog/compressors.json`) và `tools/catalog/build_l02_dm_maynen.py` (L02 DM_ThietBi Bảng 5 → fixture).
 
 Node cần `NODE_PATH=$(npm root -g)` nếu Playwright cài toàn cục.
 

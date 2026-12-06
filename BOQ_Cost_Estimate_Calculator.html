@@ -180,7 +180,7 @@ td input.price{width:100px;text-align:right}
   </div>
   <div class="sec-title" id="t_secProject">Thông tin dự án</div>
   <div class="field"><div class="flabel" id="t_lblProjectName">Tên dự án</div><input type="text" id="projectName" value="Dự án chưa đặt tên" oninput="AppBOQ.calc.run()"></div>
-  <div class="field"><div class="flabel" id="t_lblCustomer">Khách hàng</div><input type="text" id="customerName"></div>
+  <div class="field"><div class="flabel" id="t_lblCustomer">Khách hàng</div><input type="text" id="customerName" oninput="AppBOQ.calc.run()"></div>
 
   <div class="sec-title green"><i data-lucide="link-2" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập từ trạm trước</span></div>
   <button class="btn btn-cyan btn-full" onclick="AppBOQ.handoff.openImportModal()" style="margin-bottom:10px"><i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnImportSide">Nhập dữ liệu (RDN3 / Vessel)</span></button>
@@ -1121,7 +1121,7 @@ function renderTabGroup(tabName, hostId){
 // ── Autosave — trước đây BOQ KHÔNG lưu gì cả (chỉ localStorage cho ngôn ngữ),
 // mất trắng dữ liệu khi F5/đóng nhầm tab. Lưu debounce vào localStorage sau
 // mỗi lần tính lại (calc.run() là điểm chạm chung của mọi thao tác đổi dữ liệu). ──
-const FORM_FIELD_IDS = ['projectName','inpElecPrice','inpRunH','inpLF','inpMaintPct','inpYears','inpContingencyPct','inpVatPct','inpLaborPct','inpTransportPct'];
+const FORM_FIELD_IDS = ['projectName','customerName','inpElecPrice','inpRunH','inpLF','inpMaintPct','inpYears','inpContingencyPct','inpVatPct','inpLaborPct','inpTransportPct'];
 let _autosaveTimer = null;
 function captureFormFields(){
   const out = {};
@@ -1314,8 +1314,8 @@ const report = {
     const pageW = 210, pageH = 297, margin = 14;
     let y = 18;
 
-    const projectName = document.getElementById('inpProjectName') ? document.getElementById('inpProjectName').value : '';
-    const customer = document.getElementById('inpCustomer') ? document.getElementById('inpCustomer').value : '';
+    const projectName = document.getElementById('projectName') ? document.getElementById('projectName').value : '';
+    const customer = document.getElementById('customerName') ? document.getElementById('customerName').value : '';
 
     // ── 1. Thông tin dự án ──
     doc.setFontSize(16); doc.setFont('Roboto','bold');

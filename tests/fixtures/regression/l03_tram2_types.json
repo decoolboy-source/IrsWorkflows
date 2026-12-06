@@ -1,0 +1,149 @@
+{
+ "_nguon": "Bình Trạm 2 kiểu tràn dịch, DX, trung gian booster nhập vào NASA-CALC-L03 (kiểu TD, DX, IE), tính lại bằng LibreOffice.",
+ "_gia_dinh": "DX: mức cấp dịch thiết kế 40 % (Trạm 2 chưa có ô nhập); IE: Hc = 0 (Trạm 2 không mô hình ống xoắn); IE: lưu lượng hơi ghi đè = ṁ trung gian Trạm 2 ÷ ρ″(Ti).",
+ "cases": [
+  {
+   "input": {
+    "name": "Demo TD Te-30 tràn dịch",
+    "l03": "TD",
+    "Te": -30,
+    "Q": 100,
+    "Vevap": 300,
+    "cycle": "1-stage-eco",
+    "orient": "horizontal",
+    "feed": "flooded",
+    "Lsuc": 30,
+    "Lliq": 30
+   },
+   "l03_type": "TD",
+   "l03_nhap": {
+    "32": "TD-1",
+    "33": "Tràn dịch (flooded)",
+    "34": "Nằm",
+    "35": -30,
+    "36": 1,
+    "37": 1120,
+    "38": 10,
+    "39": 3510,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": "15A",
+    "44": 30,
+    "45": "350A",
+    "46": 30,
+    "47": 1,
+    "48": "1 luồng: hồi 1 đầu - hút đầu kia"
+   },
+   "vessel_st2": {
+    "Do_mm": 1120,
+    "L_total_mm": 3510,
+    "orientation": "horizontal"
+   },
+   "expected": {
+    "H_mm": 1100,
+    "h_LL": null,
+    "h_HL": 366.6667,
+    "h_HHL": 432.4304,
+    "h_MaxSC": 490,
+    "V_start_L": 238.5891,
+    "V_surge_L": 234,
+    "ket_luan": "ĐẠT"
+   }
+  },
+  {
+   "input": {
+    "name": "Demo DX Te-10",
+    "l03": "DX",
+    "Te": -10,
+    "Q": 80,
+    "Vevap": 100,
+    "cycle": "1-stage-eco",
+    "orient": "vertical",
+    "feed": "dx",
+    "Lsuc": 30,
+    "Lliq": 30
+   },
+   "l03_type": "DX",
+   "l03_nhap": {
+    "32": "DX-2",
+    "33": "Tiết lưu trực tiếp (DX) — bình tách lỏng",
+    "34": "Đứng",
+    "35": -10,
+    "36": 1,
+    "37": 620,
+    "38": 8,
+    "39": 1530,
+    "40": 1,
+    "41": 1,
+    "42": 1,
+    "43": "15A",
+    "44": 30,
+    "45": "65A",
+    "46": 30,
+    "47": 1,
+    "50": 0.4
+   },
+   "vessel_st2": {
+    "Do_mm": 620,
+    "L_total_mm": 1530,
+    "orientation": "vertical"
+   },
+   "expected": {
+    "H_mm": 1522,
+    "h_LL": 301,
+    "h_HL": 618.8667,
+    "h_HHL": null,
+    "h_MaxSC": 912,
+    "V_start_L": 82.5891,
+    "V_surge_L": 78,
+    "ket_luan": "ĐẠT"
+   }
+  },
+  {
+   "input": {
+    "name": "Demo IE booster Te-40 Ti-5",
+    "l03": "IE",
+    "Te": -40,
+    "Q": 150,
+    "Vevap": 400,
+    "cycle": "booster-eco",
+    "ti": -5,
+    "orient": "vertical",
+    "feed": "pump",
+    "n": 4,
+    "Lsuc": 40,
+    "Lliq": 30,
+    "Lpump": 40
+   },
+   "l03_type": "IE",
+   "l03_nhap": {
+    "32": "IE-3",
+    "33": "Bình trung gian / Economizer (B.Inter, B.Eco)",
+    "34": "Đứng",
+    "35": -5,
+    "36": 1,
+    "37": 460,
+    "38": 6,
+    "39": 1140,
+    "53": 0,
+    "54": 168.43732810346825
+   },
+   "vessel_st2": {
+    "Do_mm": 460,
+    "L_total_mm": 1140,
+    "orientation": null
+   },
+   "expected": {
+    "H_mm": 1134,
+    "h_LL": null,
+    "h_HL": 287,
+    "h_HHL": null,
+    "h_MaxSC": 524,
+    "V_start_L": 0,
+    "V_surge_L": 0,
+    "ket_luan": "ĐẠT"
+   }
+  }
+ ]
+}

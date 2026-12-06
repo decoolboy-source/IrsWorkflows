@@ -6,6 +6,31 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.9.0] — 2026-12-06
+
+### Added — Mở rộng test so số và catalog máy nén dùng chung (cache `IrsWorkflows-v10`)
+- **Catalog máy nén dùng chung (#33)**: `data/catalog/compressors.json` (280 dòng: 279 trục vít, 1 piston), xuất từ Trạm 1 bằng
+  `tools/catalog/export_catalog.js`. `tests/e2e/catalog.spec.js`: bản nhúng Trạm 1 = JSON; thể tích quét = L02 DM_ThietBi Bảng 5
+  (fixture `l02_dm_maynen.json`); số liệu hãng so sơ tính L02 Bảng 6 (1 cấp: 131/131 dòng đạt ngưỡng 5 %/10 %).
+- **Trạm 1 ↔ L02 máy 2 cấp và booster**: 4 máy demo tại điểm catalog và tại Te − 5 K. Công thức sơ tính trong web lệch L02 ≤ 5·10⁻⁵;
+  xu hướng Qo, P trục theo Te lệch ≤ 0,1 %.
+- **Trạm 2 ↔ L03 bình tràn dịch (TD), DX, trung gian booster (IE)**: 3 bình demo, L03 kết luận ĐẠT; mức phao TD/IE khớp ≤ 1 mm.
+
+### Fixed
+- **Trạm 2 — bình tràn dịch theo L03 kiểu TD**: không có LL, HL = Di/3, bình luôn nằm, kiểm V_HL ≥ V khởi động; ô hướng đặt
+  khóa "nằm" khi chọn tràn dịch. Trước: dùng logic bình bơm (LL 100 mm, HL 214 mm) → bình demo L03 KHÔNG ĐẠT (HHL 408 > MaxSC 370 mm).
+- **Trạm 2 — bình trung gian và Eco theo L03 kiểu IE**: HL = Di/4 + 75 + Hc + 100 mm (Hc = 0, chưa mô hình ống xoắn); MaxSC = H − 610 mm;
+  nới thân tới khi HL + 50 ≤ MaxSC. Trước: HL = 45 % thể tích, MaxSC = 85 % chiều cao (bình demo: MaxSC 969 mm, L03 524 mm).
+- **Trạm 1 — dòng catalog lỗi tên** `model:'('` (Te −8 °C) sửa thành N160VLD-L, 1 cấp không eco (số liệu khớp xu hướng N160VLD-L
+  từng bước 1 K); id cũ vẫn tìm được qua ánh xạ.
+- **Trạm 1 — công suất trục khi catalog thiếu**: bỏ hệ số `motorPwr × 0,87` (không có căn cứ), thay bằng sơ tính L02 Bảng 6
+  (λ, η theo Bang_HeSoMN; k = 1,30). Danh sách chọn máy dùng Tc catalog như phần tính chính. Thêm trường `shaftPwr` cho máy piston.
+- **Trạm 4 — PDF**: tên dự án và khách hàng luôn in "—" do đọc sai id ô nhập; ô khách hàng nay được lưu cùng dự án.
+
+### Removed
+- **Trạm 2**: ô "t_HL / t_HHL (phút)" — không còn tác dụng sau khi chọn bình theo L03 (ước Di ban đầu theo thể tích L03).
+- **Trạm 1**: hàm `addToDb` (form `sc_*`/`pc_*` không còn trong giao diện).
+
 ## [1.8.0] — 2026-12-06
 
 ### Added — Test so số web ↔ Excel QTDN bằng dữ liệu demo (cache `IrsWorkflows-v9`)

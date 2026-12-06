@@ -25,6 +25,7 @@ RefrigDesignNH3   →   NH3 Vessel Calculator →  Pressure Vessel Calc →  BOQ
 * **Trạm 1 → Trạm 3**: T_vessel + mDot_coil tham khảo cho bình Trung Gian/Economizer
 * **Trạm 1 → Trạm 4**: máy nén, dàn ngưng, điện, thiết bị phụ tải đã chọn
 * **Trạm 2 → Trạm 3**: kích thước bình sơ bộ (`Do_mm` = đường kính ngoài, mm; `Di` giữ lại cùng giá trị để tương thích bundle cũ — Trạm 3 đọc `Do_mm ?? Di`; L; Pdes MPa dư; `boq01Code` HR/LR/IT/ECO/TS theo NASA-BOQ01 Bảng 5) + gas charge
+  * Từ 1.9.0: bình LPR có `typeL03` (`BOM` bơm / `TD` tràn dịch). Bình `TD` luôn nằm và `levels` **không có `LL`** (L03: tràn dịch không có mức thấp) — nơi đọc phải kiểm `levels.LL` trước khi dùng. Bình trung gian/Eco: `levels` chỉ có `HL`, `MaxSC` theo L03 kiểu IE.
 * **Trạm 3 → Trạm 4**: bình áp lực ĐÃ DUYỆT BỀN (chiều dày thật, khối lượng gia công)
 * **Trạm 4**: điểm cuối (terminal) — không xuất tiếp đi đâu
 
@@ -199,3 +200,11 @@ Mọi thay đổi trong Mục 4 chỉ **thêm** dòng `dispatchEvent`/`return bu
 cuối các hàm export/import hiện có — không đổi hành vi tải file (`.json`) hay
 copy clipboard hiện tại. Bốn app vẫn chạy độc lập 100% khi mở trực tiếp
 (không qua Hub Shell), đúng như thiết kế ban đầu.
+
+## Catalog máy nén dùng chung (#33, từ 1.9.0)
+
+`data/catalog/compressors.json` là bản trao đổi của catalog máy nén đang nhúng trong Trạm 1 (`DB.screwComps`, `DB.pistonComps`).
+Trạm 1 vẫn chạy bằng bản nhúng (offline). Quy trình sửa catalog: sửa trong Trạm 1 → chạy `tools/catalog/export_catalog.js`
+→ commit cả hai. `tests/e2e/catalog.spec.js` bắt buộc hai bản giống hệt nhau, thể tích quét khớp NASA-CALC-L02 DM_ThietBi
+Bảng 5 (`tests/fixtures/regression/l02_dm_maynen.json`) và đối chiếu số liệu hãng với sơ tính L02 Calc_MayNen Bảng 6.
+

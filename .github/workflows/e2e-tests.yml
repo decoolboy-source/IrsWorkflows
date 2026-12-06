@@ -14,6 +14,7 @@ on:
       - 'BOQ_Cost_Estimate_Calculator.html'
       - 'tests/e2e/**'
       - 'tests/fixtures/**'
+      - 'data/**'
       - 'playwright.config.js'
       - 'package.json'
       - 'package-lock.json'
@@ -28,6 +29,7 @@ on:
       - 'BOQ_Cost_Estimate_Calculator.html'
       - 'tests/e2e/**'
       - 'tests/fixtures/**'
+      - 'data/**'
   workflow_dispatch: {}
 
 jobs:

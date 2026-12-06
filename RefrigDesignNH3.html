@@ -2147,7 +2147,7 @@ screwComps:[
   {id:'c-mycom-n2520lsc-mbm-1-m47',brand:'Mycom',model:'N2520LSC-MBM-*1',lubeType:'screw',type:'2-stage',sweptVol:2360.0,shaftPwr:224.4,motorPwr:315,qOil:163.2,tEDes:-47.0,tCDes:35.0,tDis:76.5,qNom:319.5,ecoPortPe:0.248,origin:'Japan'},
   {id:'c-mycom-n2520lsc-mbm-1-m46',brand:'Mycom',model:'N2520LSC-MBM-*1',lubeType:'screw',type:'2-stage',sweptVol:2360.0,shaftPwr:229.5,motorPwr:315,qOil:165.0,tEDes:-46.0,tCDes:35.0,tDis:76.9,qNom:337.7,ecoPortPe:0.261,origin:'Japan'},
   // ══════════ NHÓM: N160VLD ══════════
-  {id:'c-mycom-(-m8',brand:'Mycom',model:'(',lubeType:'screw',type:'1-stage-eco',sweptVol:622.0,shaftPwr:107.0,motorPwr:132,qOil:47.6,tEDes:-8.0,tCDes:35.0,tDis:74.4,qNom:445.0,compressionRatio:4.29,origin:'Japan'},
+  {id:'c-mycom-n160vld-l-m8',brand:'Mycom',model:'N160VLD-L',lubeType:'screw',type:'1-stage-no-eco',sweptVol:622.0,shaftPwr:107.0,motorPwr:132,qOil:47.6,tEDes:-8.0,tCDes:35.0,tDis:74.4,qNom:445.0,compressionRatio:4.29,origin:'Japan'},
   {id:'c-mycom-n160vld-h-m35',brand:'Mycom',model:'N160VLD-H',lubeType:'screw',type:'1-stage-eco',sweptVol:622.0,shaftPwr:80.9,motorPwr:110,qOil:55.8,tEDes:-35.0,tCDes:35.0,tDis:75.2,qNom:147.1,ecoPortPe:0.201,compressionRatio:14.5,origin:'Japan'},
   {id:'c-mycom-n160vld-h-m34',brand:'Mycom',model:'N160VLD-H',lubeType:'screw',type:'1-stage-eco',sweptVol:622.0,shaftPwr:81.8,motorPwr:110,qOil:55.6,tEDes:-34.0,tCDes:35.0,tDis:75.2,qNom:154.8,ecoPortPe:0.21,compressionRatio:13.8,origin:'Japan'},
   {id:'c-mycom-n160vld-h-m33',brand:'Mycom',model:'N160VLD-H',lubeType:'screw',type:'1-stage-eco',sweptVol:622.0,shaftPwr:82.8,motorPwr:110,qOil:55.5,tEDes:-33.0,tCDes:35.0,tDis:75.3,qNom:162.7,ecoPortPe:0.219,compressionRatio:13.1,origin:'Japan'},
@@ -2718,7 +2718,7 @@ function runCalc(){
         // Công suất trục: catalog × f_rhoV × (w_thực/w_catalog) — xem shaftPowerRatio (L02).
         // Công điện = công trục / η động cơ 0,93 (chỉ để báo cáo điện năng, KHÔNG vào Qk).
         const etaMotor=0.93;
-        const Psh_unit=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*shaftPowerRatio(s.Te,Pdis,Te_des,Pdis_des)*cc.qty;
+        const Psh_unit=shaftPwrCatalog(comp)*f_rhoV*shaftPowerRatio(s.Te,Pdis,Te_des,Pdis_des)*cc.qty;
         Pshaft_comp+=Psh_unit;
         Pe_comp+=Psh_unit/etaMotor;
       });
@@ -2803,7 +2803,7 @@ function runCalc(){
       const f_rhoV=rhoV_hs/Math.max(0.001,rhoV_des);
       const f_qo=qo_hs/Math.max(1,qo_des);
       Qact_hs+=(comp.qNom||0)*f_rhoV*f_qo*cc.qty;
-      const Psh=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*shaftPowerRatio(Ti_hs,Pc,Te_des,R717.getPsat(Tc_des))*cc.qty;
+      const Psh=shaftPwrCatalog(comp)*f_rhoV*shaftPowerRatio(Ti_hs,Pc,Te_des,R717.getPsat(Tc_des))*cc.qty;
       Pshaft_hs+=Psh; Pe_comp_hs+=Psh/0.93;
     });
     Qact_hs=Math.max(0,Qact_hs);
@@ -2912,7 +2912,11 @@ function suggestFeedType(s){
   if(feeds.length===1) return {value:feeds[0], mixed:false};
   return {value:'pump', mixed:true};
 }
+// 06/12/2026: id cũ của dòng catalog bị đọc lỗi tên khi nhập ('(' → N160VLD-L @ Te −8 °C; số liệu
+// khớp xu hướng N160VLD-L từng bước 1 K). Giữ ánh xạ để dự án đã lưu vẫn tìm được máy nén.
+const COMP_ID_ALIAS = {'c-mycom-(-m8':'c-mycom-n160vld-l-m8'};
 function findComp(id){
+  id = COMP_ID_ALIAS[id] || id;
   return [...DB.screwComps,...DB.pistonComps].find(c=>c.id===id);
 }
 function getFilteredComps(cycle){
@@ -2951,14 +2955,14 @@ function getFilteredCompsForStation(s){
     const hLiq_des = is2Stage ? R717.getHl(Ti_local)
                     : (isBooster && hasEco) ? R717.getHl(Ti_local-5)
                     : isBooster ? R717.getHl(Ti_local)
-                    : R717.getHl(Tc);
+                    : R717.getHl(Tc_des); // đồng bộ calc chính (L02 Bảng 6)
     const qo_des = Math.max(1, R717.getHv(Te_des)-hLiq_des);
     const f_rhoV = rhoV_actual/Math.max(0.001,rhoV_des);
     const f_qo = qo_actual/Math.max(1,qo_des);
     const Qact_unit1 = Math.max(0,(c.qNom||0)*f_rhoV*f_qo);
     const etaMotor=0.93;
     const Pdis_act = R717.getPsat(isBooster ? Ti_local : Tc);
-    const Pe_unit1 = Math.max(0,(c.shaftPwr||c.motorPwr*0.87)*f_rhoV*shaftPowerRatio(s.Te,Pdis_act,Te_des,R717.getPsat(Tc_des))/etaMotor);
+    const Pe_unit1 = Math.max(0,shaftPwrCatalog(c)*f_rhoV*shaftPowerRatio(s.Te,Pdis_act,Te_des,R717.getPsat(Tc_des))/etaMotor);
     return { ...c, Qact_unit1, Pe_unit1, teDiff: Math.abs(Te_des - s.Te) };
   });
   scored.sort((a,b)=>a.teDiff-b.teDiff);
@@ -2977,6 +2981,32 @@ function wIsenNH3(Te, Pdis_MPa){
   const pi = Math.max(1, Pdis_MPa*1000/p1);
   const k = K_NH3_ISEN;
   return k/(k-1)*p1*v1*(Math.pow(pi,(k-1)/k)-1); // kJ/kg
+}
+// Hệ số λ (cấp hơi) và η (hiệu suất nén) theo kiểu máy — NASA-CALC-L02 Nhap_ThamSo A7:C10 (Bang_HeSoMN).
+const L02_HESO_MN = {
+  '1-stage-no-eco':{lam:0.96,eta:0.84}, 'recip-1stage':{lam:0.96,eta:0.84},
+  '1-stage-eco':{lam:1.02,eta:0.75},
+  '2-stage':{lam:1.08,eta:0.74}, 'recip-2stage':{lam:1.08,eta:0.74},
+  'booster':{lam:1.03,eta:0.73}
+};
+function l02HeSoMN(type){
+  if(!type) return L02_HESO_MN['1-stage-no-eco'];
+  if(type.includes('booster')) return L02_HESO_MN.booster;
+  return L02_HESO_MN[type] || L02_HESO_MN['1-stage-no-eco'];
+}
+// Sơ tính Qo và công suất trục từ thể tích quét — L02 Calc_MayNen Bảng 6:
+// ṁ = Vsw·λ/v″(Te)/3600; Qo = ṁ·(h″(Te) − h′(Tc)); P_trục = ṁ·w/η, w theo wIsenNH3 (k = 1,30).
+function l02CompEstimate(c, Te, Tdis){
+  const k = l02HeSoMN(c.type);
+  const m = (c.sweptVol||0)*k.lam*R717.getRhoV(Te)/3600; // kg/s
+  return { mDot:m, Qo:m*Math.max(0,R717.getHv(Te)-R717.getHl(Tdis)), Psh:m*wIsenNH3(Te,R717.getPsat(Tdis))/k.eta };
+}
+// Công suất trục tại điều kiện catalog: số liệu hãng; khi catalog thiếu thì sơ tính theo L02 Bảng 6
+// (thay hệ số motorPwr × 0,87 trước đây — không có căn cứ).
+function shaftPwrCatalog(c){
+  if(c.shaftPwr>0) return c.shaftPwr;
+  if(c.sweptVol>0 && c.tEDes!=null && c.tCDes!=null) return l02CompEstimate(c, c.tEDes, c.tCDes).Psh;
+  return 0;
 }
 function shaftPowerRatio(Te, Pdis_MPa, Te_des, Pdis_des_MPa){
   const wd = wIsenNH3(Te_des, Pdis_des_MPa);
@@ -3188,7 +3218,7 @@ function renderNormalStationBody(s,allCatItems,cycleColor){
 function renderCompRow(stId,cc,idx,cycle,station){
   const comp=findComp(cc.compId);
   const D = NS.i18n.D;
-  const sortedComps = station ? getFilteredCompsForStation(station) : getFilteredComps(cycle).map(c=>({...c,Qact_unit1:c.qNom,Pe_unit1:c.shaftPwr||c.motorPwr}));
+  const sortedComps = station ? getFilteredCompsForStation(station) : getFilteredComps(cycle).map(c=>({...c,Qact_unit1:c.qNom,Pe_unit1:shaftPwrCatalog(c)/0.93}));
   const isFuture=cc.future||false;
   const selectedInfo = sortedComps.find(c=>c.id===cc.compId);
   const specHtml = comp ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding:5px 7px;background:var(--bg0);border-radius:var(--r);font-size:8.5px">
@@ -3733,47 +3763,7 @@ function runAudit(){
 // ═══════════════════════════════════════════════════════════════
 //  ADMIN DB FUNCTIONS
 // ═══════════════════════════════════════════════════════════════
-function addToDb(type){
-  const g=id=>el(id)?.value;
-  const n=id=>+(el(id)?.value||0);
-  if(type==='screw'){
-    const item={id:'sc-'+Date.now(),brand:g('sc_brand'),model:g('sc_model'),type:g('sc_type'),
-      sweptVol:n('sc_vol'),shaftPwr:n('sc_shaft'),motorPwr:n('sc_motor'),qOil:n('sc_qoil'),
-      tEDes:n('sc_te'),tCDes:n('sc_tc'),qNom:n('sc_qnom')};
-    DB.screwComps.push(item);
-  } else if(type==='piston'){
-    DB.pistonComps.push({id:'pc-'+Date.now(),brand:g('pc_brand'),model:g('pc_model'),type:g('pc_type'),
-      cyl:n('pc_cyl'),sweptVol:n('pc_vol'),motorPwr:n('pc_motor'),qOil:n('pc_qoil'),
-      tEDes:n('pc_te'),tCDes:n('pc_tc'),qNom:n('pc_qnom')});
-  } else if(type==='condenser'){
-    const k=g('co_flow')==='counter'?1.90:1.37;
-    DB.condensers.push({id:'cd-'+Date.now(),brand:g('co_brand'),model:g('co_model'),
-      flowType:g('co_flow'),qBase:n('co_qbase'),k,fanQty:n('co_fanQty'),fanPwr:n('co_fanPwr'),
-      pumpQty:n('co_pumpQty'),pumpPwr:n('co_pumpPwr'),tCDes:n('co_tc'),tWbDes:n('co_twb')});
-  } else if(type==='freezer'){
-    DB.freezers.push({id:'fz-'+Date.now(),brand:g('fz_brand'),model:g('fz_model'),type:g('fz_type'),
-      q:n('fz_q'),motorPwr:n('fz_motor'),feed:g('fz_feed'),vEvap:n('fz_vevap'),te:n('fz_te'),
-      cap:n('fz_cap'),origin:g('fz_origin'),filterGroup:g('fz_filterGroup')||'fast_freezing',name:g('fz_brand')+' '+g('fz_model')});
-  } else if(type==='evaporator'){
-    DB.evaporators.push({id:'ev-'+Date.now(),brand:g('ev_brand'),model:g('ev_model'),
-      q:n('ev_q'),motorPwr:n('ev_motor'),feed:g('ev_feed'),vEvap:n('ev_vevap'),te:n('ev_te'),
-      app:g('ev_app'),origin:g('ev_origin'),filterGroup:g('ev_app')});
-  } else if(type==='icemaker'){
-    DB.icemakers.push({id:'ice-'+Date.now(),brand:g('ice_brand'),model:g('ice_model'),
-      iceType:g('ice_type'),cap:n('ice_cap'),q:n('ice_q'),motorPwr:n('ice_motor'),
-      vEvap:n('ice_vevap'),te:n('ice_te'),feed:g('ice_feed'),filterGroup:'cold_storage_ice'});
-  } else if(type==='heatex'){
-    DB.heatexchangers.push({id:'hx-'+Date.now(),brand:g('hx_brand'),model:g('hx_model'),
-      hxType:g('hx_type'),q:n('hx_q'),motorPwr:n('hx_motor'),
-      tGin:n('hx_tgin'),tGout:n('hx_tgout'),tWin:n('hx_twin'),tWout:n('hx_twout'),
-      flow:n('hx_flow'),vEvap:n('hx_vevap'),filterGroup:'chiller_glycol'});
-  } else if(type==='pump'){
-    DB.pumps.push({id:'pu-'+Date.now(),brand:g('pu_brand'),model:g('pu_model'),
-      pumpType:g('pu_type'),flow:n('pu_flow'),head:n('pu_head'),npsh:n('pu_npsh'),
-      motorPwr:n('pu_motor'),temp:n('pu_temp'),mat:g('pu_mat')});
-  }
-  renderAdminTables();window.renderAll();
-}
+// addToDb() đã xóa 06/12/2026 — form sc_*/pc_* không còn; thêm thiết bị qua bảng quản trị (af_*).
 function delFromDb(type,id){
   if(type==='screw')DB.screwComps=DB.screwComps.filter(x=>x.id!==id);
   else if(type==='piston')DB.pistonComps=DB.pistonComps.filter(x=>x.id!==id);
@@ -4061,8 +4051,8 @@ NS.calc = {
   get condGroups(){ return condGroups; }, set condGroups(v){ condGroups = v; NS.state.inputs.condGroups = v; },
   get calcState(){ return calcState; },
   runCalc, getAllLoadsForStation, suggestFeedType,
-  findComp, getFilteredComps,
-  addToDb, delFromDb, updateCondK,
+  findComp, getFilteredComps, l02CompEstimate, shaftPwrCatalog, L02_HESO_MN,
+  delFromDb, updateCondK,
   stSet, addCompRow, removeCompRow, setCompId, setCompQty, setCompNote, setCompFuture,
   addLoad, loadQty, removeLoad, removeStation, autoSetCycleForStation,
   getValidCyclesForTe, getTeThresholds, updateNsCycleOptions, CYCLE_LABELS,
@@ -4715,7 +4705,7 @@ NS.admin = (function(){
   // Field schema cho mỗi nhóm — dùng để parse file import và build form
   const SCHEMA = {
     screwComps:['id','brand','model','lubeType','type','sweptVol','shaftPwr','motorPwr','qOil','tEDes','tCDes','tDis','qNom','ecoPortPe','origin'],
-    pistonComps:['id','brand','model','lubeType','type','cyl','sweptVol','motorPwr','qOil','tEDes','tCDes','tDis','qNom','origin'],
+    pistonComps:['id','brand','model','lubeType','type','cyl','sweptVol','shaftPwr','motorPwr','qOil','tEDes','tCDes','tDis','qNom','origin'],
     condensers:['id','brand','model','flowType','qBase','k_base','fanQty','fanPwr','fanFlow','pumpQty','pumpPwr','tCDes','tWbDes','nh3Charge','origin'],
     freezers:['id','brand','model','type','filterGroup','q','motorPwr','feed','vEvap','te','cap','origin'],
     evaporators:['id','brand','model','app','q','motorPwr','feed','vEvap','te','origin'],

@@ -9,6 +9,7 @@ const { test, expect } = require('@playwright/test');
 const L04 = require('../fixtures/regression/l04_tram3.json');
 const L02 = require('../fixtures/regression/l02_tram1.json');
 const L03 = require('../fixtures/regression/l03_tram2.json');
+const L02B = require('../fixtures/regression/l02_tram1_2cap_booster.json');
 
 const relErr = (a, e) => Math.abs(a - e) / Math.abs(e);
 
@@ -101,6 +102,42 @@ test.describe('So số Trạm 1 ↔ NASA-CALC-L02 (tính chất NH3, Qo, công s
   });
 });
 
+test.describe('So số Trạm 1 ↔ NASA-CALC-L02 (máy 2 cấp và booster)', () => {
+  test('2 máy 2 cấp + 2 máy booster: tại điểm catalog và Te − 5 K', async ({ page }) => {
+    const errs = watchErrors(page);
+    await page.goto('/RefrigDesignNH3.html');
+    await page.waitForFunction(() => window.RefrigDesignNH3 && window.RefrigDesignNH3.calc && window.RefrigDesignNH3.calc.l02CompEstimate);
+    const run = (cases) => page.evaluate((cases) => cases.map((c) => {
+      const C = RefrigDesignNH3.calc;
+      document.getElementById('slTc').value = '35';
+      C.stations = [{ id: 'st-reg', name: 'REG', code: 'REG', filterGroup: 'cold_storage_ice', enabled: true, Te: c.Te,
+        cycle: c.st1.type, tiLocal: c.Tdis, comps: [{ compId: c.st1.id, qty: 1, note: '' }], loads: [] }];
+      C.runCalc();
+      const s = C.calcState.cSt[0];
+      return { Qact: s.Qact, Psh: s.Pshaft_comp, est: C.l02CompEstimate(c.st1, c.Te, c.Tdis) };
+    }), cases);
+    const a = await run(L02B.catalog), b = await run(L02B.Te_tru_5K);
+    L02B.catalog.forEach((c, k) => {
+      const tag = `${c.st1.model} (${c.kieu}, Te ${c.Te})`;
+      // Công thức sơ tính Bảng 6 trong web (λ/η theo Bang_HeSoMN, h′ tại nhiệt độ đẩy, k = 1,30) = L02.
+      for (const [r, x] of [[a[k], c], [b[k], L02B.Te_tru_5K[k]]]) {
+        expect(relErr(r.est.Qo, x.Qo_calc), tag + ' Qo sơ tính').toBeLessThan(1e-3);
+        expect(relErr(r.est.Psh, x.Pe_calc), tag + ' P trục sơ tính').toBeLessThan(1e-3);
+      }
+      // Tại điểm catalog Trạm 1 trả đúng số liệu hãng; độ lệch so sơ tính L02 = đúng độ lệch L02 tự báo.
+      expect(relErr(a[k].Qact, c.st1.qNom), tag + ' Qo = catalog').toBeLessThan(1e-6);
+      expect(relErr(a[k].Psh, c.st1.shaftPwr), tag + ' P trục = catalog').toBeLessThan(1e-6);
+      expect(Math.abs((c.Qo_calc - a[k].Qact) / a[k].Qact - c.dQo), tag + ' δQo như L02').toBeLessThan(1e-3);
+      expect(Math.abs((c.Pe_calc - a[k].Psh) / a[k].Psh - c.dPe), tag + ' δPe như L02').toBeLessThan(1e-3);
+      // Ngoài điểm catalog: hiệu chỉnh của web theo Te phải cùng xu hướng sơ tính L02 (lệch tỷ số ≤ 0,5 %).
+      const x = L02B.Te_tru_5K[k];
+      expect(Math.abs(b[k].Qact / a[k].Qact - x.Qo_calc / c.Qo_calc), tag + ' xu hướng Qo').toBeLessThan(L02B._nguong.xu_huong);
+      expect(Math.abs(b[k].Psh / a[k].Psh - x.Pe_calc / c.Pe_calc), tag + ' xu hướng P trục').toBeLessThan(L02B._nguong.xu_huong);
+    });
+    expect(errs).toEqual([]);
+  });
+});
+
 test.describe('So số Trạm 2 ↔ NASA-CALC-L03 (bình LPR hệ bơm, mức phao)', () => {
   for (const c of L03.cases) {
     test(c.input.name, async ({ page }) => {
@@ -135,6 +172,52 @@ test.describe('So số Trạm 2 ↔ NASA-CALC-L03 (bình LPR hệ bơm, mức ph
       expect(Math.abs(r.levels.HHL.h_mm - e.h_HHL)).toBeLessThanOrEqual(1);
       expect(Math.abs(r.levels.MaxSC.h_mm - e.h_MaxSC)).toBeLessThanOrEqual(1);
       expect(Math.abs(r.levels.HHL.V_L - e.V_HHL)).toBeLessThanOrEqual(1);
+      expect(errs).toEqual([]);
+    });
+  }
+});
+
+const L03T = require('../fixtures/regression/l03_tram2_types.json');
+
+test.describe('So số Trạm 2 ↔ NASA-CALC-L03 (bình tràn dịch TD, DX, trung gian IE)', () => {
+  for (const c of L03T.cases) {
+    test(c.input.name, async ({ page }) => {
+      const errs = watchErrors(page);
+      await page.goto('/NH3_Vessel_Calculator.html');
+      await page.waitForFunction(() => window.AppNH3Vessel && window.AppNH3Vessel.calc);
+      await page.click('#t_btnAddStation');
+      const r = await page.evaluate((c) => {
+        const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
+        set('man_te_0', c.Te); set('man_q_0', c.Q); set('man_vevap_0', c.Vevap); set('man_cycle_0', c.cycle); set('man_ti_0', c.ti ?? -5);
+        AppNH3Vessel.calc.run();
+        const sid = 'st-man-0';
+        set('imp_orient_' + sid, c.orient); set('imp_feed_' + sid, c.feed); set('imp_Lsuc_' + sid, c.Lsuc); set('imp_Lliq_' + sid, c.Lliq);
+        if (c.feed === 'pump') { set('imp_feedRate_' + sid, c.n); set('imp_Lpump_' + sid, c.Lpump); }
+        AppNH3Vessel.calc.run();
+        const v = AppNH3Vessel.exportFullBackup().state.vessels.find((x) => x.id.startsWith(c.l03 === 'IE' ? 'inter' : 'lpr'));
+        return { Do: v.Di, L: v.L_total_mm, orientation: v.orientation, levels: v.levels, srfc: v.srfcCheck };
+      }, c.input);
+      const e = c.expected;
+      const near = (a, b, tag) => expect(Math.abs(a - b), tag).toBeLessThanOrEqual(1);
+      expect(e.ket_luan).toBe('ĐẠT');
+      expect(r.Do).toBe(c.vessel_st2.Do_mm);
+      expect(r.L).toBe(c.vessel_st2.L_total_mm);
+      near(r.levels.MaxSC.h_mm, e.h_MaxSC, 'MaxSC');
+      if (c.l03_type === 'TD') {
+        expect(r.orientation).toBe('horizontal'); // L03: bình tràn dịch luôn nằm
+        expect(r.levels.LL).toBeUndefined();     // L03: tràn dịch không có LL
+        near(r.levels.HL.h_mm, e.h_HL, 'HL = Di/3');
+        near(r.levels.HHL.h_mm, e.h_HHL, 'HHL');
+      }
+      if (c.l03_type === 'IE') {
+        near(r.levels.HL.h_mm, e.h_HL, 'HL = Di/4 + 75 + Hc + 100');
+        expect(r.levels.HHL).toBeUndefined();
+      }
+      if (c.l03_type === 'DX') near(r.levels.LL.h_mm, e.h_LL, 'LL'); // HL DX phụ thuộc mức cấp dịch — chưa có ô nhập ở Trạm 2
+      if (c.l03_type !== 'IE') {
+        expect(r.srfc.V_lg_L).toBeCloseTo(e.V_start_L, 1);
+        expect(r.srfc.V_d_L).toBeCloseTo(e.V_surge_L, 1);
+      }
       expect(errs).toEqual([]);
     });
   }
