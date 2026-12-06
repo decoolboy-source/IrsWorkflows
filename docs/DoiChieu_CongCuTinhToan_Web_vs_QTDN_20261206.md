@@ -146,6 +146,17 @@ Cùng bình nhưng lệch 4 mm bề dày và 395 kg thép (33 % khối lượng 
 
 ## 6. Việc cần anh chốt
 
+**Anh Đệ đã chốt ngày 06/12/2026** (cả 4 mục theo phương án đề xuất):
+
+| # | Quyết định | Việc kéo theo |
+|---|---|---|
+| 1 | Excel L02–L04 là chuẩn tham chiếu; sửa web theo Excel | Thực hiện theo thứ tự Mục 5 |
+| 2 | Ứng suất cho phép [σ] = σb/4 như L04 (tạm thời, đến khi tra được công thức nguyên văn TCVN 8366) | Trạm 2, Trạm 3 đổi mặc định sang σb/4; cần bản TCVN 8366:2010 để kiểm lại |
+| 3 | Hệ số thử thủy lực theo QCVN 01:2008/BLĐTBXH | Cần tra nguyên văn điều khoản; sau đó sửa cả L04 (đang 1,3) và Trạm 3 (đang 1,5) cho khớp |
+| 4 | Áp suất thiết kế = Psat ở nhiệt độ đứng máy + biên, không thấp hơn 13/18/12 barg | Cần chốt thêm nhiệt độ đứng máy và biên; bundle ghi rõ đơn vị barg; sửa L02/L04 và Trạm 2, Trạm 3 cùng lần |
+
+Bảng lựa chọn ban đầu:
+
 | # | Câu hỏi | Lựa chọn | Đề xuất |
 |---|---|---|---|
 | 1 | Chuẩn tham chiếu khi web và Excel khác nhau | A. Excel L02–L04 / B. Web / C. Chốt từng điểm | A |
