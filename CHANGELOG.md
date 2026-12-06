@@ -6,6 +6,23 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.6.0] — 2026-12-06
+
+### Changed — Đồng bộ hệ số tính bền và áp suất thiết kế với NASA-CALC-L02/L04 (việc P1, cache `IrsWorkflows-v7`)
+Căn cứ: quyết định anh Đệ 06/12/2026 (báo cáo đối chiếu Mục 6, Mục 9). Danh sách ô Excel cần sửa theo:
+`docs/DanhSach_SuaExcel_L02_L04_20261206.md`.
+- **Trạm 2 — áp suất thiết kế (MPa dư)**: `designPressureMPa()` = max(Psat(max(T đứng máy; T vận hành)) − 0,101325;
+  sàn 1,3 / 1,8 / 1,2 MPa) cho hạ áp / cao áp / trung áp; T đứng máy 32 / 45 / 32 °C; không cộng biên. Trước:
+  max(1,2|1,6; Psat tuyệt đối + 0,1). Bundle ghi `designPressure` đơn vị `barg`, thêm `Pdes_unit: 'MPa(g)'`.
+- **Trạm 2 — ước bề dày**: [σ] = min(σb/4; σch/1,5) (A516: 121,3 MPa), φ mặc định 0,8, C = 2 mm, dãy phôi theo L04.
+- **Trạm 3**: SF theo Rm mặc định 4,0; ba hệ số hàn riêng (mối dọc 0,80 cho ứng suất chu vi, mối vòng 0,70 cho ứng
+  suất dọc, nắp 1,00); bề dày yêu cầu chọn phôi theo L04 (D ngoài, mẫu 2[σ]φ − P và 4[σ]φ − P); đơn vị áp suất mặc
+  định bar (dư), giá trị 13; thêm ô khối lượng phụ kiện (gate WARN khi bằng 0); nhiệt độ đứng máy mặc định tab Bình
+  NH3 = 32 °C; bỏ cảnh báo "biên < 10 %" (không cộng biên). Hệ số thử thủy lực giữ 1,5, ghi "chờ QCVN".
+- **Trạm 1**: công suất trục máy nén ở điều kiện thực = catalog × f_ρ × w_thực/w_catalog, w đẳng entropy k = 1,30 như
+  L02 (trước nhân f_ρ × f_q0). Qk = Qo + công suất **trục** − Q dầu (trước dùng công điện = trục/0,93).
+- Ô nhập không bắt buộc (`data-optional`) không còn bị báo "để trống" trong chẩn đoán Trạm 3.
+
 ## [1.5.0] — 2026-12-06
 
 ### Fixed — Đồng bộ lõi tính với NASA-CALC-L02/L03/L04 (việc P0, cache `IrsWorkflows-v6`)

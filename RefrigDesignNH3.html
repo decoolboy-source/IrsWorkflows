@@ -2691,7 +2691,7 @@ function runCalc(){
     // f_rhoV = rhoV_actual / rhoV_design  (hiệu chỉnh theo mật độ hơi)
     // f_qo   = qo_actual / qo_design      (hiệu chỉnh theo hiệu lạnh riêng)
     // Đây là phương pháp chuẩn dùng trong thực tế khi có catalog data
-    let Qact=0, Pe_comp=0;
+    let Qact=0, Pe_comp=0, Pshaft_comp=0;
     const totalVg=activeComps.reduce((a,cc)=>{const cp=findComp(cc.compId);return a+(cp?cp.sweptVol*cc.qty:0);},0);
 
     if(activeComps.length>0){
@@ -2715,14 +2715,16 @@ function runCalc(){
         const f_qo=qo/Math.max(1,qo_des);
         const Qact_unit=(comp.qNom||0)*f_rhoV*f_qo*cc.qty;
         Qact+=Qact_unit;
-        // Công điện: scale từ shaftPwr catalog × (f_rhoV × f_qo) / eta_motor
+        // Công suất trục: catalog × f_rhoV × (w_thực/w_catalog) — xem shaftPowerRatio (L02).
+        // Công điện = công trục / η động cơ 0,93 (chỉ để báo cáo điện năng, KHÔNG vào Qk).
         const etaMotor=0.93;
-        const Pe_unit=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*f_qo*cc.qty/etaMotor;
-        Pe_comp+=Pe_unit;
+        const Psh_unit=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*shaftPowerRatio(s.Te,Pdis,Te_des,Pdis_des)*cc.qty;
+        Pshaft_comp+=Psh_unit;
+        Pe_comp+=Psh_unit/etaMotor;
       });
       // Clamp: Qact không âm
       Qact=Math.max(0,Qact);
-      Pe_comp=Math.max(0,Pe_comp);
+      Pe_comp=Math.max(0,Pe_comp); Pshaft_comp=Math.max(0,Pshaft_comp);
     }
 
     // Giữ lại etaV cho display/thông tin đường ống
@@ -2739,11 +2741,13 @@ function runCalc(){
 
     // ── Qk theo đúng cân bằng năng lượng, phân biệt kiểu bôi trơn máy nén ──
     // Máy TRỤC VÍT: dầu tách + giải nhiệt riêng (mạch TS/Oil Cooler độc lập, không qua
-    //   dòng môi chất chính) → Qk = Qact + Pe_comp − Qoil_screw (TRỪ, vì nhiệt dầu đã
+    //   dòng môi chất chính) → Qk = Qact + P_trục − Qoil_screw (TRỪ, vì nhiệt dầu đã
     //   bị lấy ra ngoài trước khi hơi vào dàn ngưng/tầng kế tiếp).
     // Máy PISTON: dầu không tách riêng, nhiệt dầu vẫn nằm trong dòng hơi nén
-    //   → Qk = Qact + Pe_comp + Qoil_piston (CỘNG, như công thức cũ — không đổi).
-    const QkStation = Qact + Pe_comp - qOilStation_screw + qOilStation_piston;
+    //   → Qk = Qact + P_trục + Qoil_piston (CỘNG, như công thức cũ — không đổi).
+    // Qk dùng CÔNG SUẤT TRỤC (như NASA-CALC-L02): tổn thất động cơ điện tỏa ra phòng máy, không
+    // vào môi chất. Trước 06/12/2026 dùng công điện (= trục/0,93) → Qk dư ~7 % công nén (#6).
+    const QkStation = Qact + Pshaft_comp - qOilStation_screw + qOilStation_piston;
     if(isBooster){
       boosterHeatTotal += QkStation;
       mDot_liquid_booster += mDot;
@@ -2753,7 +2757,7 @@ function runCalc(){
       mDot_liquid_1stage += mDot;
     }
 
-    return {...s,active:true,Qreq,Qact,Pe_comp,QR:QkStation,rhoL,rhoV,mDot,vEvapTot,Pel_loads,qOilStation,
+    return {...s,active:true,Qreq,Qact,Pe_comp,Pshaft_comp,QR:QkStation,rhoL,rhoV,mDot,vEvapTot,Pel_loads,qOilStation,
             qOilStation_screw,qOilStation_piston,
             dev,Vh_m3h,
             Pe_abs:Pe,Pc_abs:Pc,Pm_abs:Pm_local,Pdis,isBooster,is2Stage,hasEco,subcoolPath,qo,etaV,
@@ -2788,7 +2792,7 @@ function runCalc(){
     const qo_hs=Math.max(0,R717.getHv(Ti_hs)-R717.getHl(Tc));
 
     // Dùng catalog correction cho highstage
-    let Qact_hs=0, Pe_comp_hs=0;
+    let Qact_hs=0, Pe_comp_hs=0, Pshaft_hs=0;
     hs.comps.filter(c=>!c.future).forEach(cc=>{
       const comp=findComp(cc.compId);
       if(!comp) return;
@@ -2799,15 +2803,17 @@ function runCalc(){
       const f_rhoV=rhoV_hs/Math.max(0.001,rhoV_des);
       const f_qo=qo_hs/Math.max(1,qo_des);
       Qact_hs+=(comp.qNom||0)*f_rhoV*f_qo*cc.qty;
-      Pe_comp_hs+=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*f_qo*cc.qty/0.93;
+      const Psh=(comp.shaftPwr||comp.motorPwr*0.87)*f_rhoV*shaftPowerRatio(Ti_hs,Pc,Te_des,R717.getPsat(Tc_des))*cc.qty;
+      Pshaft_hs+=Psh; Pe_comp_hs+=Psh/0.93;
     });
     Qact_hs=Math.max(0,Qact_hs);
     Pe_comp_hs=Math.max(0,Pe_comp_hs);
     const mDot_hs=qo_hs>0?Qact_hs/qo_hs:0;
-    const QkHS=Qact_hs+Pe_comp_hs-qOilHS_screw+qOilHS_piston;
+    Pshaft_hs=Math.max(0,Pshaft_hs);
+    const QkHS=Qact_hs+Pshaft_hs-qOilHS_screw+qOilHS_piston;
     const dev_hs=QreqHS>0?((Qact_hs-QreqHS)/QreqHS)*100:0;
     const Vh_hs=rhoV_hs>0?mDot_hs/rhoV_hs*3600:0;
-    cSt[hsIdx]={...hs,active:true,Qreq:QreqHS,Qact:Qact_hs,Pe_comp:Pe_comp_hs,QR:QkHS,
+    cSt[hsIdx]={...hs,active:true,Qreq:QreqHS,Qact:Qact_hs,Pe_comp:Pe_comp_hs,Pshaft_comp:Pshaft_hs,QR:QkHS,
       rhoL:rhoL_hs,rhoV:rhoV_hs,mDot:mDot_hs,dev:dev_hs,Pe_abs:Pe_hs,Pc_abs:Pc,qo:qo_hs,
       qOilStation:qOilHS,qOilStation_screw:qOilHS_screw,qOilStation_piston:qOilHS_piston,
       Vh_m3h:Vh_hs};
@@ -2821,7 +2827,7 @@ function runCalc(){
   const totalQoil_screw=cSt.filter(s=>s.active).reduce((a,s)=>a+(s.qOilStation_screw||0),0);
   const totalQoil_piston=cSt.filter(s=>s.active).reduce((a,s)=>a+(s.qOilStation_piston||0),0);
   // ── Qk_nén toàn hệ thống = Qk(tầm cao) + Qk(2-cấp) + Qk(1-cấp) ──
-  // Mỗi QkStation đã đúng = Qact + Pe_comp − Qoil_screw + Qoil_piston (theo lubeType từng máy).
+  // Mỗi QkStation đã đúng = Qact + P_trục − Qoil_screw + Qoil_piston (theo lubeType từng máy).
   // ĐÂY LÀ NHIỆT LƯỢNG THỰC TẾ TRONG DÒNG HƠI NÉN đi vào dàn ngưng — KHÔNG bao gồm
   // nhiệt dầu máy trục vít (đã giải nhiệt riêng qua mạch TS/Oil Cooler độc lập).
   // BUG ĐÃ SỬA: trước đây cộng CẢ QR của trạm booster LOW-STAGE vào tổng — SAI, vì
@@ -2951,11 +2957,30 @@ function getFilteredCompsForStation(s){
     const f_qo = qo_actual/Math.max(1,qo_des);
     const Qact_unit1 = Math.max(0,(c.qNom||0)*f_rhoV*f_qo);
     const etaMotor=0.93;
-    const Pe_unit1 = Math.max(0,(c.shaftPwr||c.motorPwr*0.87)*f_rhoV*f_qo/etaMotor);
+    const Pdis_act = R717.getPsat(isBooster ? Ti_local : Tc);
+    const Pe_unit1 = Math.max(0,(c.shaftPwr||c.motorPwr*0.87)*f_rhoV*shaftPowerRatio(s.Te,Pdis_act,Te_des,R717.getPsat(Tc_des))/etaMotor);
     return { ...c, Qact_unit1, Pe_unit1, teDiff: Math.abs(Te_des - s.Te) };
   });
   scored.sort((a,b)=>a.teDiff-b.teDiff);
   return scored;
+}
+// ── Công nén đẳng entropy — đồng bộ NASA-CALC-L02 (06/12/2026) ──
+// L02 Nhap_ThamSo B11: k = 1,30 (lệch ≤ 1 % so với CoolProp); Calc_MayNen dòng 169:
+// w = k/(k−1)·p(Te)·v″(Te)·[π^((k−1)/k) − 1], π = p_đẩy/p(Te). Công suất trục catalog được
+// quy đổi sang điều kiện thực: P_trục = P_trục,catalog × (ṁ_thực/ṁ_catalog) × (w_thực/w_catalog),
+// với ṁ_thực/ṁ_catalog = f_rhoV (cùng thể tích quét). Trước đây nhân f_rhoV × f_qo — không phản ánh
+// tỷ số nén khác điều kiện catalog (báo cáo đối chiếu #5).
+const K_NH3_ISEN = 1.30;
+function wIsenNH3(Te, Pdis_MPa){
+  const p1 = R717.getPsat(Te)*1000;            // kPa
+  const v1 = 1/Math.max(1e-6, R717.getRhoV(Te)); // m³/kg, hơi bão hòa tại Te (như L02)
+  const pi = Math.max(1, Pdis_MPa*1000/p1);
+  const k = K_NH3_ISEN;
+  return k/(k-1)*p1*v1*(Math.pow(pi,(k-1)/k)-1); // kJ/kg
+}
+function shaftPowerRatio(Te, Pdis_MPa, Te_des, Pdis_des_MPa){
+  const wd = wIsenNH3(Te_des, Pdis_des_MPa);
+  return wd>0 ? wIsenNH3(Te, Pdis_MPa)/wd : 1;
 }
 function v(id){const e=document.getElementById(id);return e?e.value:'0';}
 function el(id){return document.getElementById(id);}
@@ -3650,7 +3675,7 @@ function runAudit(){
       r+=`      Pe = ${(s.Pe_abs||0).toFixed(3)} MPa  |  Rc = ${rcVal.toFixed(2)}${rcWarn}\n`;
       r+=`      Q_req = ${(s.Qreq||0).toFixed(1)} kW  |  Q_act = ${(s.Qact||0).toFixed(1)} kW  |  Δ = ${(s.dev||0).toFixed(1)}%  →  ${sts}\n`;
       const oilNote = (s.qOilStation_piston||0)>0 ? `(+${(s.qOilStation_piston||0).toFixed(1)}kW piston cộng vào Qk)` : `(−${(s.qOilStation_screw||0).toFixed(1)}kW trục vít trừ khỏi Qk)`;
-      r+=`      P_el_MN = ${(s.Pe_comp||0).toFixed(1)} kW  |  Q_oil = ${(s.qOilStation||0).toFixed(1)} kW ${oilNote}  |  Qk = ${(s.QR||0).toFixed(1)} kW\n\n`;
+      r+=`      P_el_MN = ${(s.Pe_comp||0).toFixed(1)} kW (P_trục = ${(s.Pshaft_comp||0).toFixed(1)} kW)  |  Q_oil = ${(s.qOilStation||0).toFixed(1)} kW ${oilNote}  |  Qk = ${(s.QR||0).toFixed(1)} kW\n\n`;
     });
     // Kiểm toán bình áp lực (cơ bền, mác thép, mức phao) đã dời hẳn sang
     // Trạm 2 — NH3 Vessel Calculator. Gas charge cũng vậy — tại đây chỉ còn

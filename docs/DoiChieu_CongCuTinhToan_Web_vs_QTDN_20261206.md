@@ -192,3 +192,27 @@ Kiểm thử: 22/22 test e2e đạt trên Chromium và mobile-chrome; không có
 **Tìm căn cứ trên Drive:** không có bản PDF TCVN 8366:2010 và QCVN 01:2008/BLĐTBXH. File `tcvn8366calc.xlsx` tham chiếu AS 1210 Bảng 3.3.1(A) với f ≈ Rm/4, phù hợp quyết định [σ] = σb/4. Hệ số thử thủy lực giữ nguyên (L04 1,3; Trạm 3 1,5) đến khi có nguyên văn QCVN.
 
 **Việc tiếp theo (P1):** áp suất thiết kế theo Psat 32/45 °C + biên (cần chốt biên); [σ] = σb/4 và hệ số hàn ở Trạm 2, Trạm 3; hệ số thử theo QCVN; khối lượng đủ phụ kiện Trạm 3.
+
+## 9. Kết quả thực hiện việc P1 (06/12/2026)
+
+Quyết định bổ sung của anh Đệ ngày 06/12/2026: **không cộng biên** áp suất; hệ số thử thủy lực **tạm 1,5**, chờ QCVN; Excel sửa bằng **danh sách ô** (file `DanhSach_SuaExcel_L02_L04_20261206.md`). Hub Shell 1.6.0, cache `IrsWorkflows-v7`.
+
+| Điểm | Đã làm | Kiểm tra |
+|---|---|---|
+| #14, #18, #31 Áp suất thiết kế, đơn vị | Trạm 2: Pdes (MPa dư) = max(Psat(max(T đứng máy; T vận hành)) − 0,101325; 1,3/1,8/1,2). Trạm 3 mặc định 13 bar dư. Bundle ghi `barg` | Tc 35 °C → 1,80 MPa; Tc 50 °C → 1,94 MPa; Te −40 °C → 1,30 MPa; trung áp → 1,20 MPa |
+| #15, #16 Ứng suất cho phép | σ = min(σb/4; σch/1,5) cả Trạm 2 và Trạm 3 | A516: 121,25 MPa = L04 |
+| #17 Hệ số hàn, ứng suất dọc | Trạm 3: φ dọc 0,80 / vòng 0,70 / nắp 1,00; kiểm cả chu vi và dọc. Trạm 2: φ 0,8 | D1200, 13 barg: chu vi 10,10 mm, dọc 6,61 mm, chọn 12 mm — khớp L04 |
+| #19 C | 2 mm cả Trạm 2, Trạm 3 | Kiểm mã |
+| #20 Thử thủy lực | Giữ 1,5 ở web, ghi "tạm, chờ QCVN"; L04 cần sửa 1,3 → 1,5 (danh sách ô) | — |
+| #24 Khối lượng | Trạm 3 thêm ô khối lượng phụ kiện; xuất Trạm 4 = vỏ + phụ kiện; WARN nếu chưa nhập | Kiểm mã |
+| #5 Công nén | Trạm 1: công trục quy đổi theo w đẳng entropy k = 1,30 (L02) | w(−10/35 °C) = 224,1 kJ/kg; w(−40/35) / w(−35/35) = 1,116 |
+| #6 Qk | Qk dùng công suất trục như L02 | Kiểm mã |
+
+Kiểm thử: 22/22 test e2e đạt (Chromium, mobile-chrome), không lỗi console.
+
+**Giả định và giới hạn:**
+- Trung áp (TG, ECO) lấy nhiệt độ đứng máy 32 °C như hạ áp — giả định của tôi vì quyết định chỉ nêu hạ áp và cao áp; với sàn 12 barg kết quả không đổi (Psat 32 °C = 11,4 barg).
+- Phía cao áp lấy max(45 °C; Tc): khi Tc > 47,4 °C, Psat vượt 18 barg và áp suất thiết kế tăng theo.
+- Hệ số thử 1,5 là tạm. Theo tôi biết, QCVN 01:2008/BLĐTBXH đã được thay bằng QCVN 01:2016/BLĐTBXH — chưa kiểm được văn bản, cần anh xác nhận.
+- Công suất trục fallback `motorPwr × 0,87` khi catalog thiếu `shaftPwr` là hệ số có sẵn trong mã, chưa có căn cứ; nên bổ sung `shaftPwr` cho mọi model trong catalog.
+- Bộ phao, mức lỏng (#10–#13), Trạm 4 (#26–#29), đổi tên trường (#30, #32, #33) thuộc P2, chưa làm.

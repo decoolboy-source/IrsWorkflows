@@ -298,8 +298,8 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <select id="sbWeldEfficiency"></select>
   </div>
   <div class="row2">
-    <div class="field"><div class="flabel">Pdes Cao áp</div><input type="number" id="sbPdesHP" step="0.1" placeholder="MPa"></div>
-    <div class="field"><div class="flabel">Pdes Thấp áp</div><input type="number" id="sbPdesLP" step="0.1" placeholder="MPa"></div>
+    <div class="field"><div class="flabel">Pdes Cao áp</div><input type="number" id="sbPdesHP" data-optional step="0.1" placeholder="MPa"></div>
+    <div class="field"><div class="flabel">Pdes Thấp áp</div><input type="number" id="sbPdesLP" data-optional step="0.1" placeholder="MPa"></div>
   </div>
   <button onclick="AppPV.vesselCards.applyGlobalToAll()" class="btn btn-cyan btn-full" style="margin-top:6px">
     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Áp dụng cho tất cả bình
@@ -397,9 +397,13 @@ td.mono{font-family:'JetBrains Mono',monospace}
                   <div class="field"><div class="flabel" id="t_lblDesignTemp">Nhiệt độ Thiết kế (°C)</div>
                     <input type="number" id="InpDesignTemp" value="20" min="-50" max="200" step="1" onchange="AppPV.calc.runFullCalculation()"></div>
                   <div class="field"><div class="flabel" id="t_lblMinMetalTemp">Nhiệt độ kim loại tối thiểu (°C) — bình hạ áp nhập Te; trống = nhiệt độ thiết kế</div>
-                    <input type="number" id="InpMinMetalTemp" value="" min="-100" max="200" step="1" placeholder="= nhiệt độ thiết kế" onchange="AppPV.calc.runFullCalculation()"></div>
-                  <div class="field"><div class="flabel">Hiệu suất Hàn (η) <span class="badge pass" style="margin-left:4px">DB</span></div>
+                    <input type="number" id="InpMinMetalTemp" data-optional value="" min="-100" max="200" step="1" placeholder="= nhiệt độ thiết kế" onchange="AppPV.calc.runFullCalculation()"></div>
+                  <div class="field"><div class="flabel">Hệ số hàn mối dọc thân φ (dùng cho ứng suất chu vi; L04: 0,80) <span class="badge pass" style="margin-left:4px">DB</span></div>
                     <select id="InpWeldEfficiency" onchange="AppPV.calc.runFullCalculation()"></select></div>
+                  <div class="field"><div class="flabel">Hệ số hàn mối vòng φ (dùng cho ứng suất dọc; L04: 0,70)</div>
+                    <select id="InpWeldEffCirc" onchange="AppPV.calc.runFullCalculation()"></select></div>
+                  <div class="field"><div class="flabel">Hệ số hàn nắp φ (L04: 1,00 — nắp dập liền)</div>
+                    <select id="InpWeldEffHead" onchange="AppPV.calc.runFullCalculation()"></select></div>
                   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px;font-size:10.5px">
                     <div style="font-weight:600;color:var(--t2)" id="t_matSpecHeader">Ứng suất cho phép (tại nhiệt độ thiết kế)</div>
                     <div class="mono">Rm(T)=<span id="result_Rm_MPa" style="color:var(--cyan)">N/A</span> MPa &nbsp; Re(T)=<span id="result_Re_MPa" style="color:var(--cyan)">N/A</span> MPa</div>
@@ -411,9 +415,9 @@ td.mono{font-family:'JetBrains Mono',monospace}
                 <!-- NHÓM: Áp suất -->
                 <div class="sec-title" style="margin-top:10px">Áp suất</div>
                 <div class="row2">
-                  <div class="field"><div class="flabel" id="t_lblPressure">Áp suất TK (P, kg/cm²)</div>
-                    <input type="number" id="InpPressure" value="13.0" min="0.01" step="0.1" onchange="AppPV.calc.runFullCalculation(); AppPV.nh3.renderPressureCheck();"></div>
-                  <div class="field"><div class="flabel" id="t_lblExtPressure">Áp suất Ngoài (P_ext, kg/cm²)</div>
+                  <div class="field"><div class="flabel"><span id="t_lblPressure">Áp suất TK (P)</span>, <span id="u_pressure1">bar</span> (g)</div>
+                    <input type="number" id="InpPressure" value="13" min="0.01" step="0.1" onchange="AppPV.calc.runFullCalculation(); AppPV.nh3.renderPressureCheck();"></div>
+                  <div class="field"><div class="flabel"><span id="t_lblExtPressure">Áp suất Ngoài (P_ext)</span>, <span id="u_pressure2">bar</span></div>
                     <input type="number" id="InpExtPressure" value="0" min="0" step="0.01" onchange="AppPV.calc.runFullCalculation()"></div>
                 </div>
 
@@ -422,7 +426,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
                 <div class="field"><div class="flabel" id="t_lblCA">Dung sai Ăn mòn (C, mm)</div>
                   <input type="number" id="InpCorrosionAllowance" value="2.0" min="0" step="0.1" onchange="AppPV.calc.runFullCalculation()"></div>
                 <div class="row2">
-                  <div class="field"><div class="flabel" id="t_lblSFu">SF theo Rm</div><input type="number" id="InpSafetyFactor" value="3.5" min="3.0" max="5.0" step="0.1" onchange="AppPV.calc.runFullCalculation()"></div>
+                  <div class="field"><div class="flabel" id="t_lblSFu">SF theo Rm</div><input type="number" id="InpSafetyFactor" value="4.0" min="3.0" max="5.0" step="0.1" onchange="AppPV.calc.runFullCalculation()"></div>
                   <div class="field"><div class="flabel" id="t_lblSFy">SF theo Re</div><input type="number" id="InpSafetyFactorYield" value="1.5" min="1.3" max="2.0" step="0.1" onchange="AppPV.calc.runFullCalculation()"></div>
                 </div>
 
@@ -433,11 +437,12 @@ td.mono{font-family:'JetBrains Mono',monospace}
               <div class="card-hdr"><span class="card-hdr-title"><i data-lucide="function-square" class="w-4 h-4" style="color:var(--cyan)"></i> <span id="t_h2">2. Tính Lý thuyết &amp; Chọn Phôi</span></span></div>
               <div class="banner warn" style="margin-bottom:8px">
                 <div><div><span id="t_minShell">Chiều dày Vỏ Tối thiểu:</span> <b class="mono" id="resultShellThickness_min">N/A</b> mm</div>
+                <div style="font-size:10.5px;color:var(--t2)">Chu vi (φ dọc): <b class="mono" id="result_t_hoop">N/A</b> mm · Dọc (φ vòng): <b class="mono" id="result_t_long">N/A</b> mm — lấy giá trị lớn hơn</div>
                 <div><span id="t_minHead">Chiều dày Đầu Tối thiểu:</span> <b class="mono" id="resultHeadThickness_min">N/A</b> mm</div></div>
               </div>
               <div id="minThicknessAdvice" class="hidden banner warn" style="margin-bottom:8px"></div>
               <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin-bottom:8px">
-                <span style="font-size:11px" id="t_hydro">Áp suất Thử thuỷ lực (P_test)</span>
+                <span style="font-size:11px"><span id="t_hydro">Áp suất Thử thuỷ lực (P_test)</span><br><span style="font-size:9.5px;color:var(--t3)">Hệ số 1,5 tạm dùng (anh Đệ chốt 06/12/2026), chờ tra nguyên văn QCVN 01 hiện hành của BLĐTBXH (bản 2008 hoặc bản thay thế)</span></span>
                 <b class="mono" style="color:var(--cyan)" id="result_Ptest">N/A</b>
               </div>
               <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin-bottom:8px">
@@ -463,6 +468,9 @@ td.mono{font-family:'JetBrains Mono',monospace}
                 <div><span style="color:var(--t2)" id="t_lblLs">Chiều dài Trụ (L_s)</span>: <b class="mono" id="result_Ls">N/A</b> mm</div>
                 <div><span style="color:var(--t2)" id="t_lblWeight">Khối lượng Ước tính</span>: <b class="mono" style="color:var(--amber)" id="resultWeight_actual">N/A</b> kg</div>
               </div>
+              <div class="field" style="margin-top:8px"><div class="flabel">Khối lượng phụ kiện (kg): chân, đai, pat, ống nối, rốn dầu, tấm chắn, ống xoắn, gia cố — theo L04 Nhap_BinhAp</div>
+                <input type="number" id="InpAccessoryKg" value="0" min="0" step="1" onchange="AppPV.calc.runFullCalculation()"></div>
+              <div style="font-size:10.5px;color:var(--t3)">Vỏ (thân + 2 nắp): <b class="mono" id="resultWeight_shell">N/A</b> kg · Phụ kiện: <b class="mono" id="resultWeight_acc">0</b> kg — khối lượng ước tính = tổng, xuất sang Trạm 4</div>
               <div style="border-top:1px solid var(--border);margin:10px 0"></div>
               <p style="text-align:center;font-weight:600;font-size:12px" id="vesselInfo">N/A</p>
             </div>
@@ -1472,7 +1480,7 @@ window.AppPV = (function(){
     db: null,            // { materials, headTypes, plates, joints }
     projects: [],         // [{id,name,createdAt,updatedAt,inputs}]
     activeProjectId: null,
-    units: { pressure:'kgcm2', length:'mm', weight:'kg', volume:'liters' },
+    units: { pressure:'bar', length:'mm', weight:'kg', volume:'liters' },
     settings: { hydroFactor:1.5, minPracticalT:3.0, fdCrownRatio:1.0, flatC:0.33 },
     lastCalc: {}          // giá trị trung gian dùng chung giữa các module (gauge, nozzle, export...)
   };
@@ -1952,7 +1960,7 @@ window.AppPV = (function(){
     },
     quickToggleSI_IP(){
       const isSI = state.units.length==='mm';
-      const target = isSI ? {pressure:'psi', length:'inch', weight:'lb', volume:'gal'} : {pressure:'kgcm2', length:'mm', weight:'kg', volume:'liters'};
+      const target = isSI ? {pressure:'psi', length:'inch', weight:'lb', volume:'gal'} : {pressure:'bar', length:'mm', weight:'kg', volume:'liters'};
       Object.assign(state.units, target);
       document.getElementById('unitPressureSel').value = target.pressure;
       document.getElementById('unitLengthSel').value   = target.length;
@@ -2053,7 +2061,17 @@ window.AppPV = (function(){
 
       const weSel = document.getElementById('InpWeldEfficiency'); const curWE = weSel.value;
       weSel.innerHTML=''; state.db.joints.forEach(j=> weSel.add(new Option(`${j.eta.toFixed(2)} — ${j.name}`, j.eta)));
-      if(curWE) weSel.value = curWE; else weSel.selectedIndex = 0;
+      // Mặc định theo NASA-CALC-L04 Nhap_DuAn: mối dọc thân 0,80 (giáp mép 2 phía, loại 2B),
+      // mối vòng 0,70 (giáp mép 1 phía không tấm lót), nắp dập liền 1,00.
+      const jointIdx = id => Math.max(0, state.db.joints.findIndex(j=>j.id===id));
+      if(curWE) weSel.value = curWE; else weSel.selectedIndex = jointIdx(3);
+      const wcSel = document.getElementById('InpWeldEffCirc');
+      if(wcSel){ const cur=wcSel.value; wcSel.innerHTML=''; state.db.joints.forEach(j=> wcSel.add(new Option(`${j.eta.toFixed(2)} — ${j.name}`, j.eta)));
+        if(cur) wcSel.value = cur; else wcSel.selectedIndex = jointIdx(9); }
+      const whSel = document.getElementById('InpWeldEffHead');
+      if(whSel){ const cur=whSel.value; whSel.innerHTML=''; whSel.add(new Option('1.00 — Nắp dập liền, không có mối hàn (L04)', 1));
+        state.db.joints.forEach(j=> whSel.add(new Option(`${j.eta.toFixed(2)} — ${j.name}`, j.eta)));
+        if(cur) whSel.value = cur; else whSel.selectedIndex = 0; }
 
       // Sidebar "Thông số chung hệ bình" — dùng CHUNG database vật liệu/hệ số hàn,
       // populate song song với select chính (giữ đồng bộ 2 nơi).
@@ -2086,6 +2104,8 @@ window.AppPV = (function(){
       const OD_input  = parseFloat(document.getElementById('Inp1').value);
       const C_input   = parseFloat(document.getElementById('InpCorrosionAllowance').value);
       const eta       = parseFloat(document.getElementById('InpWeldEfficiency').value);
+      const etaCirc   = parseFloat((document.getElementById('InpWeldEffCirc')||{}).value) || eta;
+      const etaHead   = parseFloat((document.getElementById('InpWeldEffHead')||{}).value) || eta;
       const SFu       = parseFloat(document.getElementById('InpSafetyFactor').value);
       const SFy       = parseFloat(document.getElementById('InpSafetyFactorYield').value);
       const hExt_input= parseFloat(document.getElementById('Inp3').value);
@@ -2104,9 +2124,18 @@ window.AppPV = (function(){
       const stress = lookupStress(mat.tempTable, T_design);
       const f_MPa = Math.min(stress.Rm/SFu, stress.Re/SFy);
 
-      const t_shell_calc = (P_MPa*OD_mm)/(2*f_MPa*eta + P_MPa);
+      // Ứng suất chu vi (mối dọc, φ dọc) và ứng suất dọc (mối vòng, φ vòng) — đúng như NASA-CALC-L04
+      // Calc_TinhBen dòng 15–16 (bước CHỌN PHÔI): S = P·D/(2[σ]φ − P) + C và P·D/(4[σ]φ − P) + C,
+      // dùng D NGOÀI (thiên an toàn ~1 % so với công thức theo D trong). Đồng bộ 06/12/2026 để
+      // Trạm 3 chọn cùng bề dày phôi với L04 và Trạm 2 (trước: P·Do/(2fη + P), có thể thấp hơn 1 bậc phôi).
+      const t_hoop_calc = (P_MPa*OD_mm)/(2*f_MPa*eta - P_MPa);
+      const t_long_calc = (P_MPa*OD_mm)/(4*f_MPa*etaCirc - P_MPa);
+      const t_shell_calc = Math.max(t_hoop_calc, t_long_calc);
       const t_shell_required = t_shell_calc + C_mm;
-      const t_head_calc = computeHeadTheoreticalThickness(headKey, P_MPa, OD_mm, hExt_mm, f_MPa, eta);
+      state.lastCalc.tHoopReqMM = t_hoop_calc + C_mm; state.lastCalc.tLongReqMM = t_long_calc + C_mm;
+      { const eh=document.getElementById('result_t_hoop'), el=document.getElementById('result_t_long');
+        if(eh) eh.textContent=((t_hoop_calc+C_mm)/LENGTH_TO_MM[u.length]).toFixed(2); if(el) el.textContent=((t_long_calc+C_mm)/LENGTH_TO_MM[u.length]).toFixed(2); }
+      const t_head_calc = computeHeadTheoreticalThickness(headKey, P_MPa, OD_mm, hExt_mm, f_MPa, etaHead);
       const t_head_required = t_head_calc + C_mm;
 
       state.lastCalc.tShellReqMM = t_shell_required;
@@ -2221,7 +2250,12 @@ window.AppPV = (function(){
       else if(headDef.formula==='torispherical'){ head_area_one = (headDef.param||1.16)*Math.pow(OD_m,2); }
       else { head_area_one = (headDef.param||0.785)*Math.pow(OD_m,2); }
       const total_head_volume = head_area_one*t_head_m*2;
-      const total_weight_kg = (shell_volume+total_head_volume)*mat.density;
+      const shellHeads_kg = (shell_volume+total_head_volume)*mat.density;
+      const acc_kg = Math.max(0, parseFloat((document.getElementById('InpAccessoryKg')||{}).value)||0);
+      const total_weight_kg = shellHeads_kg + acc_kg;
+      state.lastCalc.weightShellKg = shellHeads_kg; state.lastCalc.weightAccKg = acc_kg;
+      const ws=document.getElementById('resultWeight_shell'); if(ws) ws.textContent = shellHeads_kg.toFixed(0);
+      const wa=document.getElementById('resultWeight_acc'); if(wa) wa.textContent = acc_kg.toFixed(0);
       const weightDisplay = u.weight==='lb' ? total_weight_kg/WEIGHT_TO_KG.lb : total_weight_kg;
       document.getElementById('resultWeight_actual').textContent = weightDisplay.toFixed(0);
       state.lastCalc.weightKg = total_weight_kg;
@@ -2521,6 +2555,7 @@ window.AppPV = (function(){
         const min = inp.hasAttribute('min') ? parseFloat(inp.min) : null;
         const max = inp.hasAttribute('max') ? parseFloat(inp.max) : null;
         const label = findLabel(inp.parentElement);
+        if(v==='' && inp.hasAttribute('data-optional')){ inp.classList.remove('ring-2','ring-rose-500'); return; }
         if(v===''){ issues.push(`${label}: ${state.lang==='vi'?'để trống':'empty value'}`); inp.classList.add('ring-2','ring-rose-500'); return; }
         if(isNaN(num)){ issues.push(`${label}: ${state.lang==='vi'?'không phải số hợp lệ':'invalid number'}`); inp.classList.add('ring-2','ring-rose-500'); return; }
         if(min!==null && num<min){ issues.push(`${label}: ${state.lang==='vi'?'nhỏ hơn mức tối thiểu cho phép':'below allowed minimum'} (${min})`); inp.classList.add('ring-2','ring-rose-500'); return; }
@@ -2834,7 +2869,7 @@ window.AppPV = (function(){
     /* ---------- PROJECT MANAGER (modal, IndexedDB, multi-project) ---------- */
     snapshotInputs(){
       const ids = ['projectName','customerName','address','dateCreated','createdBy','model','seriesNo','OrientSel','MaterialSel','InpDesignTemp','InpMinMetalTemp',
-        'InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency',
+        'InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency','InpWeldEffCirc','InpWeldEffHead','InpAccessoryKg',
         'InpSafetyFactor','InpSafetyFactorYield','marketShellSel','marketHeadSel'];
       const snap={}; ids.forEach(id=>{ const el=document.getElementById(id); if(el) snap[id]=el.value; });
       snap.__nozzles = JSON.parse(JSON.stringify(state.nozzles||[]));
@@ -3008,7 +3043,7 @@ window.AppPV = (function(){
     vi: {
       orientation:'Kiểu bình', material:'Vật liệu', designTemp:'Nhiệt độ thiết kế', pressure:'Áp suất thiết kế',
       extPressure:'Áp suất ngoài', OD:'Đường kính ngoài (OD)', L_overall:'Chiều dài tổng thể', head:'Kiểu đầu bình',
-      h_ext:'Chiều cao đầu bình', corrosion:'Dự phòng ăn mòn (CA)', weldEff:'Hiệu suất mối hàn (η)',
+      h_ext:'Chiều cao đầu bình', corrosion:'Dự phòng ăn mòn (CA)', weldEff:'Hệ số hàn mối dọc (φ, ứng suất chu vi)', weldEffCirc:'Hệ số hàn mối vòng (φ, ứng suất dọc)', weldEffHead:'Hệ số hàn nắp (φ)', accessoryKg:'Khối lượng phụ kiện (kg)',
       SFu:'Hệ số an toàn (bền kéo)', SFy:'Hệ số an toàn (giới hạn chảy)',
       Rm:'Độ bền kéo Rm', Re:'Giới hạn chảy Re', f:'Ứng suất cho phép [σ]', t_shell_min:'Chiều dày thân tối thiểu',
       t_head_min:'Chiều dày đầu tối thiểu', Ptest:'Áp suất thử', t_shell_actual:'Chiều dày thân thực tế',
@@ -3035,7 +3070,7 @@ window.AppPV = (function(){
     en: {
       orientation:'Orientation', material:'Material', designTemp:'Design Temperature', pressure:'Design Pressure',
       extPressure:'External Pressure', OD:'Outer Diameter (OD)', L_overall:'Overall Length', head:'Head Type',
-      h_ext:'Head Height', corrosion:'Corrosion Allowance (CA)', weldEff:'Weld Efficiency (η)',
+      h_ext:'Head Height', corrosion:'Corrosion Allowance (CA)', weldEff:'Longitudinal weld factor (hoop stress)', weldEffCirc:'Circumferential weld factor (longitudinal stress)', weldEffHead:'Head weld factor', accessoryKg:'Accessory weight (kg)',
       SFu:'Safety Factor (Tensile)', SFy:'Safety Factor (Yield)',
       Rm:'Tensile Strength Rm', Re:'Yield Strength Re', f:'Allowable Stress [σ]', t_shell_min:'Min. Shell Thickness',
       t_head_min:'Min. Head Thickness', Ptest:'Test Pressure', t_shell_actual:'Actual Shell Thickness',
@@ -3075,6 +3110,7 @@ window.AppPV = (function(){
       if(state.lastCalc.utilShell>100) warnings.push(state.lang==='vi'?`Vỏ: phôi đã chọn (${val('marketShellSel')}mm) MỎNG hơn chiều dày tối thiểu yêu cầu.`:`Shell: selected plate (${val('marketShellSel')}mm) is THINNER than the minimum required.`);
       if(state.lastCalc.utilHead>100) warnings.push(state.lang==='vi'?`Đầu: phôi đã chọn (${val('marketHeadSel')}mm) MỎNG hơn chiều dày tối thiểu yêu cầu.`:`Head: selected plate (${val('marketHeadSel')}mm) is THINNER than the minimum required.`);
       if(state.lastCalc.nozzleScheduleStatus==='fail') warnings.push(state.lang==='vi'?`Bù trừ lỗ khoét KHÔNG ĐẠT tại: ${(state.lastCalc.nozzleFailedTags||[]).join(', ')} (xem tab Lỗ khoét & Áp suất ngoài).`:`Nozzle reinforcement FAILED at: ${(state.lastCalc.nozzleFailedTags||[]).join(', ')} (see Nozzle & External Pressure tab).`);
+      if(!(state.lastCalc.weightAccKg>0)) warnings.push(state.lang==='vi'?'Chưa nhập khối lượng phụ kiện — khối lượng xuất sang Trạm 4 chỉ gồm thân + 2 nắp.':'Accessory weight not entered — weight exported to Station 4 covers shell + heads only.');
       if(state.lastCalc.mdmtStatus==='FAIL'||state.lastCalc.mdmtStatus==='WARN') warnings.push((state.lang==='vi'?'Nhiệt độ kim loại tối thiểu (MDMT): ':'Min. design metal temperature (MDMT): ')+(state.lastCalc.mdmtMsg||state.lastCalc.mdmtStatus));
       if(state.lastCalc.extOK===false) warnings.push(state.lang==='vi'?'Kiểm tra áp suất ngoài/oằn KHÔNG ĐẠT (xem tab Lỗ khoét & Áp suất ngoài).':'External pressure/buckling check FAILED (see Nozzle & External Pressure tab).');
       const eta = parseFloat(val('InpWeldEfficiency'));
@@ -3106,7 +3142,7 @@ window.AppPV = (function(){
       return {
         meta:{ projectName:val('projectName'), customer:val('customerName'), address:val('address'), date:val('dateCreated'), createdBy:val('createdBy'), model:val('model'), seriesNo:val('seriesNo') },
         inputs:{ orientation:selTxt('OrientSel'), material:selTxt('MaterialSel'), designTemp:val('InpDesignTemp')+' °C', pressure:val('InpPressure'), extPressure:val('InpExtPressure'), OD:val('Inp1'),
-                 L_overall:val('Inp2'), head:selTxt('HeadSel'), h_ext:val('Inp3'), corrosion:val('InpCorrosionAllowance'), weldEff:val('InpWeldEfficiency'), SFu:val('InpSafetyFactor'), SFy:val('InpSafetyFactorYield') },
+                 L_overall:val('Inp2'), head:selTxt('HeadSel'), h_ext:val('Inp3'), corrosion:val('InpCorrosionAllowance'), weldEff:val('InpWeldEfficiency'), weldEffCirc:val('InpWeldEffCirc'), weldEffHead:val('InpWeldEffHead'), accessoryKg:val('InpAccessoryKg'), SFu:val('InpSafetyFactor'), SFy:val('InpSafetyFactorYield') },
         results:{ Rm:txt('result_Rm_MPa'), Re:txt('result_Re_MPa'), f:txt('result_f_MPa'), t_shell_min:txt('resultShellThickness_min'), t_head_min:txt('resultHeadThickness_min'),
                   Ptest:txt('result_Ptest'), t_shell_actual:txt('selected_t_shell'), t_head_actual:txt('selected_t_head'), ID:txt('result_ID'), hi:txt('result_hi'), Ls:txt('result_Ls'),
                   weight:txt('resultWeight_actual'), volume:txt('totalVolumeResult'), Hmax:txt('totalInternalHeightValue') },
@@ -3466,8 +3502,8 @@ window.AppPV = (function(){
   const NH3_LS_KEY = APP_PREFIX + 'nh3_state';
   function nh3Defaults(type){
     return type==='TG'
-      ? { tVessel:-5, dT:5, tLiquidIn:33, qHex:0, mDotCoil:2414.3, headerDN:'DN40', coilDN:'DN25', passes:3, pitch:20, bendD:1, fouling:0.0008, vSep:0.4, qSep:0, method:'classic', chfSafety:0.6, soudersK:0.107, tStandby:50 }
-      : { tVessel:-41, dT:5, tLiquidIn:0, qHex:0, mDotCoil:2117, headerDN:'DN40', coilDN:'DN25', passes:3, pitch:25, bendD:0.85, fouling:0.0008, vSep:0.4, qSep:0, method:'classic', chfSafety:0.6, soudersK:0.107, tStandby:50 };
+      ? { tVessel:-5, dT:5, tLiquidIn:33, qHex:0, mDotCoil:2414.3, headerDN:'DN40', coilDN:'DN25', passes:3, pitch:20, bendD:1, fouling:0.0008, vSep:0.4, qSep:0, method:'classic', chfSafety:0.6, soudersK:0.107, tStandby:32 }
+      : { tVessel:-41, dT:5, tLiquidIn:0, qHex:0, mDotCoil:2117, headerDN:'DN40', coilDN:'DN25', passes:3, pitch:25, bendD:0.85, fouling:0.0008, vSep:0.4, qSep:0, method:'classic', chfSafety:0.6, soudersK:0.107, tStandby:32 };
   }
   const NH3_FIELD_MAP = {
     Nh3TVessel:'tVessel', Nh3DT:'dT', Nh3TLiquidIn:'tLiquidIn', Nh3QHex:'qHex', Nh3MDotCoil:'mDotCoil',
@@ -3690,12 +3726,8 @@ window.AppPV = (function(){
           ? `⚠️ KHÔNG ĐẠT — P thiết kế (${P_design_bar.toFixed(2)} barg) THẤP HƠN P bão hòa ở nhiệt độ đứng máy (${PsatStandby_gauge.toFixed(2)} barg). Cần tăng P thiết kế ở tab Cơ khí hoặc giảm nhiệt độ đứng máy giả định (vd. thêm bảo ôn/làm mát phòng máy).`
           : `⚠️ FAIL — Design P (${P_design_bar.toFixed(2)} barg) is LOWER than the standby saturation pressure (${PsatStandby_gauge.toFixed(2)} barg). Increase Design P on the Mechanical tab or reduce the assumed standby temperature (e.g. better insulation/plant-room cooling).`;
         state.lastCalc.pressureCheckStatus = 'fail';
-      } else if(marginPct < 10){
-        banner.className = 'banner warn';
-        banner.textContent = state.lang==='vi'
-          ? `⚠️ Biên an toàn mỏng (+${marginPct.toFixed(1)}%) — P thiết kế chỉ cao hơn P bão hòa đứng máy dưới 10%. Nên xem lại lựa chọn P thiết kế.`
-          : `⚠️ Thin safety margin (+${marginPct.toFixed(1)}%) — Design P exceeds standby saturation pressure by less than 10%. Reconsider the chosen Design P.`;
-        state.lastCalc.pressureCheckStatus = 'warn';
+      // Quyết định 06/12/2026: Pdes = max(Psat đứng máy; 13/18/12 barg), KHÔNG cộng biên —
+      // biên mỏng không còn là cảnh báo, chỉ hiển thị trong thông báo ĐẠT.
       } else {
         banner.className = 'banner pass';
         banner.textContent = state.lang==='vi'
@@ -3744,7 +3776,7 @@ window.AppPV = (function(){
      =========================================================================== */
   const vesselCards = {
     list: [],
-    _fieldIds: ['OrientSel','MaterialSel','InpDesignTemp','InpMinMetalTemp','InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency','InpSafetyFactor','InpSafetyFactorYield'],
+    _fieldIds: ['OrientSel','MaterialSel','InpDesignTemp','InpMinMetalTemp','InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency','InpWeldEffCirc','InpWeldEffHead','InpAccessoryKg','InpSafetyFactor','InpSafetyFactorYield'],
     _fieldIdsNh3: ['Nh3TVessel','Nh3DT','Nh3TLiquidIn','Nh3QHex','Nh3MDotCoil'],
 
     captureCurrentInputs(){
@@ -4632,7 +4664,7 @@ window.AppPV = (function(){
       let html = `<div style="font-size:11px;color:var(--t3);margin-bottom:8px">Dự án: <strong style="color:var(--t1)">${bundle.projectName||'—'}</strong> · Xuất lúc: ${bundle.exportedAt||'—'} · Tổng <strong style="color:var(--t1)">${totalCount}</strong> bình</div>`;
       html += `<div class="twrap"><table>
         <thead><tr>
-          <th>Bình</th><th>Loại</th><th>Di (mm)</th><th>L (mm)</th><th>Pdes (MPa)</th>
+          <th>Bình</th><th>Loại</th><th>Di (mm)</th><th>L (mm)</th><th>Pdes (MPa g)</th>
         </tr></thead><tbody>`;
       mechVessels.forEach(v=>{
         html += `<tr>
@@ -4810,7 +4842,7 @@ window.AppPV = (function(){
         { fieldId:'pv.nozzle.reinforcement.status', label:'Kiểm tra bù trừ nozzle (UG-37)', unit:'—', value_calc:null, value_selected:nozzleStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:nozzleStatus, note:nozzleStatus==='FAIL'?('Không đạt tại: '+((lc.nozzleFailedTags||[]).join(', '))):'', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false },
         { fieldId:'pv.external.pressure_check', label:'Kiểm tra áp suất ngoài/buckling', unit:'—', value_calc:null, value_selected:extStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:extStatus, note:'', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false },
         { fieldId:'pv.material.mdmt_check', label:'Kiểm tra nhiệt độ kim loại tối thiểu (MDMT)', unit:'—', value_calc:null, value_selected:mdmtStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:mdmtStatus, note:String(lc.mdmtMsg||'') },
-        { fieldId:'cost.vessel.weight_kg', label:'Khối lượng bình (để tính chi phí gia công)', unit:'kg', value_calc:weightKg, value_selected:weightKg, selectionSource:'calculated', deviationPercent:null, gateStatus:'PASS', note:'Dùng cho cost.vessel.fabricationCost = weight × đơn giá gia công/kg', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false }
+        { fieldId:'cost.vessel.weight_kg', label:'Khối lượng bình (để tính chi phí gia công)', unit:'kg', value_calc:weightKg, value_selected:weightKg, selectionSource:'calculated', deviationPercent:null, gateStatus:(lc.weightAccKg>0?'PASS':'WARN'), note:(lc.weightAccKg>0?'Vỏ '+(lc.weightShellKg||0).toFixed(0)+' kg + phụ kiện '+lc.weightAccKg.toFixed(0)+' kg. ':'CHƯA nhập khối lượng phụ kiện — chỉ gồm thân + 2 nắp, chi phí gia công sẽ thiếu. ')+'Dùng cho cost.vessel.fabricationCost = weight × đơn giá gia công/kg', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false }
       ];
       if(headG) fields.push({ fieldId:'pv.head.thickness_selected', label:'Chiều dày đầu đã chọn (phôi thật)', unit:'mm', value_calc:t_head_calc, value_selected:t_head_actual, selectionSource:'catalog', deviationPercent:headG.dev, gateStatus:headG.gate, note:headG.note, sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:true });
 
