@@ -396,6 +396,8 @@ td.mono{font-family:'JetBrains Mono',monospace}
                     <select id="MaterialSel" onchange="AppPV.calc.runFullCalculation()"></select></div>
                   <div class="field"><div class="flabel" id="t_lblDesignTemp">Nhiệt độ Thiết kế (°C)</div>
                     <input type="number" id="InpDesignTemp" value="20" min="-50" max="200" step="1" onchange="AppPV.calc.runFullCalculation()"></div>
+                  <div class="field"><div class="flabel" id="t_lblMinMetalTemp">Nhiệt độ kim loại tối thiểu (°C) — bình hạ áp nhập Te; trống = nhiệt độ thiết kế</div>
+                    <input type="number" id="InpMinMetalTemp" value="" min="-100" max="200" step="1" placeholder="= nhiệt độ thiết kế" onchange="AppPV.calc.runFullCalculation()"></div>
                   <div class="field"><div class="flabel">Hiệu suất Hàn (η) <span class="badge pass" style="margin-left:4px">DB</span></div>
                     <select id="InpWeldEfficiency" onchange="AppPV.calc.runFullCalculation()"></select></div>
                   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px;font-size:10.5px">
@@ -403,6 +405,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
                     <div class="mono">Rm(T)=<span id="result_Rm_MPa" style="color:var(--cyan)">N/A</span> MPa &nbsp; Re(T)=<span id="result_Re_MPa" style="color:var(--cyan)">N/A</span> MPa</div>
                     <div class="mono">[f] = min(Rm/SFu, Re/SFy) = <span id="result_f_MPa" style="color:var(--amber);font-weight:700">N/A</span> MPa</div>
                   </div>
+                  <div id="mdmt_result" class="banner" style="margin-top:8px;font-size:10.5px"></div>
                 </div>
 
                 <!-- NHÓM: Áp suất -->
@@ -1974,6 +1977,39 @@ window.AppPV = (function(){
   /* ---------------------------------------------------------------------------
      CALC ENGINE
      --------------------------------------------------------------------------- */
+  /* ── Kiểm tra vật liệu ở nhiệt độ thấp (MDMT) — đồng bộ NASA-CALC-L04 (06/12/2026) ──
+     Số liệu lấy ĐÚNG theo L04 DM_TraCuu Bảng 4; vật liệu chưa có trong L04 thì KHÔNG tự đặt
+     số — báo WARN "chưa có dữ liệu MDMT" khi nhiệt độ kim loại tối thiểu < 0 °C.
+     mdmt:null = vật liệu không có yêu cầu thử va đập → KHÔNG dùng dưới 0 °C (quy tắc L04). */
+  const MDMT_DB = {
+    A516:  { mdmt:-46,  note:'SA-516 Gr.70N (chuẩn hóa), đặt hàng kèm thử va đập Charpy ở −46 °C — ASME VIII-1 UCS-66/UG-84 (theo NASA-CALC-L04)' },
+    SS400: { mdmt:null, note:'JIS G3101 thép kết cấu, không có yêu cầu thử va đập — không phải thép bình áp lực (theo NASA-CALC-L04)' }
+  };
+  const VACUUM_TSAT_NH3 = -33.3;   // NH3 sôi ở −33,3 °C tại 101,325 kPa (L04 Calc_TinhBen dòng 48)
+  const P_VACUUM_MPA    = 0.101;   // áp suất ngoài khi chân không toàn phần (L04 Nhap_DuAn C26)
+  function getMinMetalTemp(){
+    const raw = (document.getElementById('InpMinMetalTemp')||{}).value;
+    const v = parseFloat(raw);
+    if(raw!==undefined && raw!=='' && !isNaN(v)) return v;
+    return parseFloat(document.getElementById('InpDesignTemp').value);
+  }
+  function evalMDMT(matKey, Tmin){
+    if(isNaN(Tmin)) return { status:'NOT_EVALUATED', msg:'Chưa có nhiệt độ kim loại tối thiểu.' };
+    const rec = MDMT_DB[matKey];
+    if(!rec){
+      return Tmin < 0
+        ? { status:'WARN', msg:`Vật liệu chưa có dữ liệu MDMT trong NASA-CALC-L04 — nhiệt độ ${Tmin} °C < 0 °C: cần xác nhận yêu cầu thử va đập trước khi dùng.` }
+        : { status:'PASS', msg:`Nhiệt độ kim loại tối thiểu ${Tmin} °C ≥ 0 °C.` };
+    }
+    if(rec.mdmt===null){
+      return Tmin < 0
+        ? { status:'FAIL', msg:`KHÔNG ĐẠT — vật liệu không dùng dưới 0 °C (Tmin = ${Tmin} °C). ${rec.note}` }
+        : { status:'PASS', msg:`Đạt (Tmin = ${Tmin} °C ≥ 0 °C). ${rec.note}` };
+    }
+    return Tmin >= rec.mdmt
+      ? { status:'PASS', msg:`Đạt — Tmin ${Tmin} °C ≥ MDMT ${rec.mdmt} °C. ${rec.note}` }
+      : { status:'FAIL', msg:`KHÔNG ĐẠT — Tmin ${Tmin} °C < MDMT ${rec.mdmt} °C: đổi vật liệu. ${rec.note}` };
+  }
   function getHeadK(D_mm, h_mm){
     if(h_mm<=0) return 1;
     const ratio = D_mm/(2*h_mm);
@@ -2038,7 +2074,7 @@ window.AppPV = (function(){
       document.getElementById('settingFlatC').value         = state.settings.flatC;
     },
 
-    runFullCalculation(){ calc.calculateTheoreticalDesign(); calc.calculateActualSpecs(); calc.calculateExternalPressure(); nozzleSched.runAll(); relief.compute(); },
+    runFullCalculation(){ calc.calculateTheoreticalDesign(); calc.checkMDMT(); calc.calculateActualSpecs(); calc.calculateExternalPressure(); nozzleSched.runAll(); relief.compute(); },
 
     calculateTheoreticalDesign(){
       const materialKey = document.getElementById('MaterialSel').value;
@@ -2270,6 +2306,15 @@ window.AppPV = (function(){
       document.getElementById('vesselInfo').textContent = `${orientText} ${withText} ${headDef.name}`;
     },
 
+    checkMDMT(){
+      const matKey = document.getElementById('MaterialSel').value;
+      const r = evalMDMT(matKey, getMinMetalTemp());
+      state.lastCalc.mdmtStatus = r.status; state.lastCalc.mdmtMsg = r.msg;
+      const el = document.getElementById('mdmt_result'); if(!el) return;
+      el.className = 'banner' + (r.status==='PASS'?' pass':r.status==='FAIL'?' fail':'');
+      el.textContent = 'Vật liệu nhiệt độ thấp (MDMT): ' + r.msg;
+    },
+
     /* -------- EXTERNAL PRESSURE / BUCKLING (UG-28, Windenburg–Trilling approx) -------- */
     calculateExternalPressure(){
       const u = state.units;
@@ -2292,7 +2337,12 @@ window.AppPV = (function(){
       const Pc_MPa = denom>0 ? (2.42*E_MPa*Math.pow(t_over_Do,2.5))/denom : 0;
       const Pa_MPa = Pc_MPa/3;
       const Pa_display = Pa_MPa / PRESSURE_TO_MPA[u.pressure];
-      const P_ext_MPa = P_ext_input*PRESSURE_TO_MPA[u.pressure];
+      // Tự bật kiểm chân không toàn phần khi nhiệt độ kim loại tối thiểu < −33,3 °C (NH3 sôi dưới
+      // áp suất khí quyển) — đồng bộ NASA-CALC-L04 Calc_TinhBen dòng 48–50 (06/12/2026).
+      const Tmin_vac = getMinMetalTemp();
+      const vacuumAuto = !isNaN(Tmin_vac) && Tmin_vac < VACUUM_TSAT_NH3;
+      const P_ext_MPa = Math.max(P_ext_input*PRESSURE_TO_MPA[u.pressure], vacuumAuto ? P_VACUUM_MPA : 0);
+      const P_ext_show = (P_ext_MPa/PRESSURE_TO_MPA[u.pressure]).toFixed(3) + (vacuumAuto && P_ext_input*PRESSURE_TO_MPA[u.pressure] < P_VACUUM_MPA ? (state.lang==='vi'?' — tự bật chân không toàn phần vì Tmin < −33,3 °C':' — full vacuum auto-applied, Tmin < −33.3 °C') : '');
 
       document.getElementById('ext_L').textContent = (L_mm/LENGTH_TO_MM[u.length]).toFixed(1);
       document.getElementById('ext_Dot').textContent = Dot.toFixed(1);
@@ -2302,17 +2352,17 @@ window.AppPV = (function(){
       document.getElementById('ext_Pa').textContent = Pa_display.toFixed(3);
 
       const resEl = document.getElementById('ext_result'); const lang = state.lang;
-      if(P_ext_input<=0){
+      if(P_ext_MPa<=0){
         resEl.className = 'banner';
         resEl.textContent = lang==='vi' ? 'Chưa thiết kế chịu áp suất ngoài (P_ext=0) — bỏ qua kiểm tra oằn.' : 'No external pressure design case (P_ext=0) — buckling check skipped.';
         state.lastCalc.extOK = true;
       } else if(Pa_MPa >= P_ext_MPa){
         resEl.className = 'banner pass';
-        resEl.textContent = lang==='vi' ? `✅ ĐẠT — Pa (${Pa_display.toFixed(3)}) ≥ P_ext (${P_ext_input}).` : `✅ PASS — Pa (${Pa_display.toFixed(3)}) ≥ P_ext (${P_ext_input}).`;
+        resEl.textContent = lang==='vi' ? `✅ ĐẠT — Pa (${Pa_display.toFixed(3)}) ≥ P_ext (${P_ext_show}).` : `✅ PASS — Pa (${Pa_display.toFixed(3)}) ≥ P_ext (${P_ext_show}).`;
         state.lastCalc.extOK = true;
       } else {
         resEl.className = 'banner fail';
-        resEl.textContent = lang==='vi' ? `⚠️ KHÔNG ĐẠT — Pa (${Pa_display.toFixed(3)}) < P_ext (${P_ext_input}). Cần tăng chiều dày vỏ hoặc bổ sung vòng tăng cứng (stiffening ring).` : `⚠️ FAIL — Pa (${Pa_display.toFixed(3)}) < P_ext (${P_ext_input}). Increase shell thickness or add stiffening rings.`;
+        resEl.textContent = lang==='vi' ? `⚠️ KHÔNG ĐẠT — Pa (${Pa_display.toFixed(3)}) < P_ext (${P_ext_show}). Cần tăng chiều dày vỏ hoặc bổ sung vòng tăng cứng (stiffening ring).` : `⚠️ FAIL — Pa (${Pa_display.toFixed(3)}) < P_ext (${P_ext_show}). Increase shell thickness or add stiffening rings.`;
         state.lastCalc.extOK = false;
       }
     },
@@ -2783,7 +2833,7 @@ window.AppPV = (function(){
 
     /* ---------- PROJECT MANAGER (modal, IndexedDB, multi-project) ---------- */
     snapshotInputs(){
-      const ids = ['projectName','customerName','address','dateCreated','createdBy','model','seriesNo','OrientSel','MaterialSel','InpDesignTemp',
+      const ids = ['projectName','customerName','address','dateCreated','createdBy','model','seriesNo','OrientSel','MaterialSel','InpDesignTemp','InpMinMetalTemp',
         'InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency',
         'InpSafetyFactor','InpSafetyFactorYield','marketShellSel','marketHeadSel'];
       const snap={}; ids.forEach(id=>{ const el=document.getElementById(id); if(el) snap[id]=el.value; });
@@ -3025,6 +3075,7 @@ window.AppPV = (function(){
       if(state.lastCalc.utilShell>100) warnings.push(state.lang==='vi'?`Vỏ: phôi đã chọn (${val('marketShellSel')}mm) MỎNG hơn chiều dày tối thiểu yêu cầu.`:`Shell: selected plate (${val('marketShellSel')}mm) is THINNER than the minimum required.`);
       if(state.lastCalc.utilHead>100) warnings.push(state.lang==='vi'?`Đầu: phôi đã chọn (${val('marketHeadSel')}mm) MỎNG hơn chiều dày tối thiểu yêu cầu.`:`Head: selected plate (${val('marketHeadSel')}mm) is THINNER than the minimum required.`);
       if(state.lastCalc.nozzleScheduleStatus==='fail') warnings.push(state.lang==='vi'?`Bù trừ lỗ khoét KHÔNG ĐẠT tại: ${(state.lastCalc.nozzleFailedTags||[]).join(', ')} (xem tab Lỗ khoét & Áp suất ngoài).`:`Nozzle reinforcement FAILED at: ${(state.lastCalc.nozzleFailedTags||[]).join(', ')} (see Nozzle & External Pressure tab).`);
+      if(state.lastCalc.mdmtStatus==='FAIL'||state.lastCalc.mdmtStatus==='WARN') warnings.push((state.lang==='vi'?'Nhiệt độ kim loại tối thiểu (MDMT): ':'Min. design metal temperature (MDMT): ')+(state.lastCalc.mdmtMsg||state.lastCalc.mdmtStatus));
       if(state.lastCalc.extOK===false) warnings.push(state.lang==='vi'?'Kiểm tra áp suất ngoài/oằn KHÔNG ĐẠT (xem tab Lỗ khoét & Áp suất ngoài).':'External pressure/buckling check FAILED (see Nozzle & External Pressure tab).');
       const eta = parseFloat(val('InpWeldEfficiency'));
       if(eta<0.65||eta>1.0) warnings.push(state.lang==='vi'?'Hiệu suất hàn nằm ngoài khoảng hợp lệ (0.65–1.0).':'Weld efficiency outside valid range (0.65–1.0).');
@@ -3693,7 +3744,7 @@ window.AppPV = (function(){
      =========================================================================== */
   const vesselCards = {
     list: [],
-    _fieldIds: ['OrientSel','MaterialSel','InpDesignTemp','InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency','InpSafetyFactor','InpSafetyFactorYield'],
+    _fieldIds: ['OrientSel','MaterialSel','InpDesignTemp','InpMinMetalTemp','InpPressure','InpExtPressure','Inp1','Inp2','HeadSel','Inp3','InpKnuckleRatio','InpCorrosionAllowance','InpWeldEfficiency','InpSafetyFactor','InpSafetyFactorYield'],
     _fieldIdsNh3: ['Nh3TVessel','Nh3DT','Nh3TLiquidIn','Nh3QHex','Nh3MDotCoil'],
 
     captureCurrentInputs(){
@@ -4748,15 +4799,17 @@ window.AppPV = (function(){
       const headG = t_head_calc && !isNaN(t_head_actual) ? thicknessGate(t_head_calc, t_head_actual) : null;
       const nozzleStatus = lc.nozzleOK===false ? 'FAIL' : lc.nozzleOK===true ? 'PASS' : 'NOT_EVALUATED';
       const extStatus = lc.extOK===false ? 'FAIL' : lc.extOK===true ? 'PASS' : 'NOT_EVALUATED';
+      const mdmtStatus = lc.mdmtStatus || 'NOT_EVALUATED';
 
       const gateRank = {PASS:0,WARN:1,NOT_EVALUATED:1,FAIL:2};
-      const worstGate = [shellG.gate, headG?headG.gate:'PASS', nozzleStatus, extStatus].reduce(function(w,g){ return gateRank[g]>gateRank[w]?g:w; }, 'PASS');
+      const worstGate = [shellG.gate, headG?headG.gate:'PASS', nozzleStatus, extStatus, mdmtStatus].reduce(function(w,g){ return gateRank[g]>gateRank[w]?g:w; }, 'PASS');
 
       const fields = [
         { fieldId:'pv.shell.thickness_calc', label:'Chiều dày vỏ tính toán', unit:'mm', value_calc:t_shell_calc, value_selected:null, selectionSource:'calculated', deviationPercent:null, gateStatus:'PASS', note:'', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false },
         { fieldId:'pv.shell.thickness_selected', label:'Chiều dày vỏ đã chọn (phôi thật)', unit:'mm', value_calc:t_shell_calc, value_selected:t_shell_actual, selectionSource:'catalog', deviationPercent:shellG.dev, gateStatus:shellG.gate, note:shellG.note, sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:true },
         { fieldId:'pv.nozzle.reinforcement.status', label:'Kiểm tra bù trừ nozzle (UG-37)', unit:'—', value_calc:null, value_selected:nozzleStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:nozzleStatus, note:nozzleStatus==='FAIL'?('Không đạt tại: '+((lc.nozzleFailedTags||[]).join(', '))):'', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false },
         { fieldId:'pv.external.pressure_check', label:'Kiểm tra áp suất ngoài/buckling', unit:'—', value_calc:null, value_selected:extStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:extStatus, note:'', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false },
+        { fieldId:'pv.material.mdmt_check', label:'Kiểm tra nhiệt độ kim loại tối thiểu (MDMT)', unit:'—', value_calc:null, value_selected:mdmtStatus, selectionSource:'calculated', deviationPercent:null, gateStatus:mdmtStatus, note:String(lc.mdmtMsg||'') },
         { fieldId:'cost.vessel.weight_kg', label:'Khối lượng bình (để tính chi phí gia công)', unit:'kg', value_calc:weightKg, value_selected:weightKg, selectionSource:'calculated', deviationPercent:null, gateStatus:'PASS', note:'Dùng cho cost.vessel.fabricationCost = weight × đơn giá gia công/kg', sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:false }
       ];
       if(headG) fields.push({ fieldId:'pv.head.thickness_selected', label:'Chiều dày đầu đã chọn (phôi thật)', unit:'mm', value_calc:t_head_calc, value_selected:t_head_actual, selectionSource:'catalog', deviationPercent:headG.dev, gateStatus:headG.gate, note:headG.note, sourceApp:'PressureVesselCalculator', sourceAppVersion:'26.07.02.01', timestamp:new Date().toISOString(), locked:true });

@@ -6,6 +6,26 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.5.0] — 2026-12-06
+
+### Fixed — Đồng bộ lõi tính với NASA-CALC-L02/L03/L04 (việc P0, cache `IrsWorkflows-v6`)
+Căn cứ: báo cáo `docs/DoiChieu_CongCuTinhToan_Web_vs_QTDN_20261206.md`, Excel L02–L04 là chuẩn tham chiếu.
+- **Trạm 1 + Trạm 2 — bảng R717**: thay bảng cũ (5 K, mốc enthalpy lệch +104…+114 kJ/kg) bằng bảng CoolProp 8.0.0
+  mốc IIR chép từ L02/L03, −60…+132 °C bước 1 K. Ví dụ Te −40 °C / Tc 35 °C: q0 = 1042,3 kJ/kg (khớp CoolProp).
+- **Trạm 1 + Trạm 2 — ρ hơi hút**: `getRhoV(T, P)` tính hơi quá nhiệt tại Pe (hiệu chỉnh theo nhiệt độ tuyệt đối từ
+  ρ" bão hòa tại Pe), không còn lấy ρ" bão hòa tại Te + ΔTsh. Te −40 °C, quá nhiệt 5 K: 0,630 kg/m³ (cách cũ ≈ 0,82 kg/m³,
+  cao hơn ~30 % → lưu lượng khối lượng qua máy nén bị tính dư).
+- **Trạm 2 — Souders-Brown**: K = 0,055 m/s theo L03 (GPSA) cho LPR; TS, HPR giữ 0,12 m/s truyền tường minh.
+- **Trạm 3 — MDMT**: thêm ô "Nhiệt độ kim loại tối thiểu" (bỏ trống = lấy nhiệt độ thiết kế); kiểm theo bảng vật liệu L04:
+  SA-516 Gr.70N MDMT −46 °C; SS400 không dùng dưới 0 °C (FAIL); vật liệu chưa có trong L04 báo WARN khi < 0 °C.
+  Kết quả vào chẩn đoán và gate `pv.material.mdmt_check` của bundle xuất sang Trạm 4.
+- **Trạm 3 — chân không**: khi nhiệt độ kim loại tối thiểu < −33,3 °C (NH3 sôi ở 101,325 kPa) tự kiểm áp suất ngoài
+  với tối thiểu 0,101 MPa (chân không toàn phần, theo L04), kể cả khi ô áp suất ngoài để 0.
+
+### Chưa làm (P1, chờ căn cứ)
+- Áp suất thiết kế theo Psat ở 32 °C (hạ áp) / 45 °C (cao áp) + biên, tối thiểu 13/18/12 barg.
+- [σ] = σb/4 và hệ số hàn ở Trạm 2, Trạm 3; hệ số thử thủy lực chờ tra nguyên văn QCVN 01:2008/BLĐTBXH.
+
 ## [1.4.0] — 2026-11-15
 
 ### Changed — Chuẩn hóa để chạy chung origin với các PWA khác (cache `IrsWorkflows-v5`)

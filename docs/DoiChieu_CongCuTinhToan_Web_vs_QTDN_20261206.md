@@ -153,7 +153,7 @@ Cùng bình nhưng lệch 4 mm bề dày và 395 kg thép (33 % khối lượng 
 | 1 | Excel L02–L04 là chuẩn tham chiếu; sửa web theo Excel | Thực hiện theo thứ tự Mục 5 |
 | 2 | Ứng suất cho phép [σ] = σb/4 như L04 (tạm thời, đến khi tra được công thức nguyên văn TCVN 8366) | Trạm 2, Trạm 3 đổi mặc định sang σb/4; cần bản TCVN 8366:2010 để kiểm lại |
 | 3 | Hệ số thử thủy lực theo QCVN 01:2008/BLĐTBXH | Cần tra nguyên văn điều khoản; sau đó sửa cả L04 (đang 1,3) và Trạm 3 (đang 1,5) cho khớp |
-| 4 | Áp suất thiết kế = Psat ở nhiệt độ đứng máy + biên, không thấp hơn 13/18/12 barg | Cần chốt thêm nhiệt độ đứng máy và biên; bundle ghi rõ đơn vị barg; sửa L02/L04 và Trạm 2, Trạm 3 cùng lần |
+| 4 | Áp suất thiết kế = Psat ở nhiệt độ đứng máy + biên, không thấp hơn 13/18/12 barg | Nhiệt độ đứng máy đã chốt: hạ áp 32 °C, cao áp 45 °C. Còn chốt biên; bundle ghi rõ đơn vị barg; sửa L02/L04 và Trạm 2, Trạm 3 cùng lần |
 
 Bảng lựa chọn ban đầu:
 
@@ -170,3 +170,25 @@ Bảng lựa chọn ban đầu:
 - **Giả định:** bảng CoolProp trong L03 là đúng (chưa đối chiếu độc lập với ASHRAE bản giấy); khối lượng riêng hơi quá nhiệt ước theo khí lý tưởng khi định lượng #3.
 - **Ý kiến:** xếp mức độ, phương án đề xuất, ước tính ngày công.
 - **Chưa kiểm:** quy định về hệ số thử thủy lực trong QCVN 01:2008/BLĐTBXH; mức VAT áp dụng từ 01/01/2027; áp suất thiết kế tối thiểu theo IIAR 2 / ASHRAE 15 cho NH3 (nên đối chiếu khi chốt mục 6.4).
+
+## 8. Kết quả thực hiện việc P0 (06/12/2026)
+
+Thực hiện trên nhánh `claude/amazing-ramanujan-hddopc`; Hub Shell 1.5.0, cache PWA `IrsWorkflows-v6`.
+
+| Việc P0 | Điểm | Đã làm | Kiểm tra |
+|---|---|---|---|
+| Bảng R717 Trạm 1, Trạm 2 | #1, #2, #4 | Thay bằng bảng CoolProp 8.0.0 mốc IIR của L02/L03, −60…+132 °C bước 1 K (193 dòng), dùng chung cho 2 trạm | Te −40 °C / Tc 35 °C: q0 = 1042,3 kJ/kg; Te −10 / Tc 35: 1084,4 kJ/kg; Tsat(Psat) trả đúng nhiệt độ |
+| ρ hơi hút | #3 | `getRhoV(T, P)`: hơi quá nhiệt tại Pe = ρ"(Pe)·(Ts+273,15)/(T+273,15) | Te −40 °C, quá nhiệt 5 K: 0,630 kg/m³ (cách cũ ≈ 0,82 kg/m³, dư ~30 %) |
+| K Souders-Brown Trạm 2 | #8 | LPR dùng K = 0,055 m/s như L03; TS, HPR giữ 0,12 m/s | Kiểm mã |
+| MDMT và chân không Trạm 3 | #21, #22 | Ô "Nhiệt độ kim loại tối thiểu"; bảng vật liệu theo L04; tự kiểm áp suất ngoài ≥ 0,101 MPa khi Tmin < −33,3 °C; gate `pv.material.mdmt_check` trong bundle | SA-516 ở −40 °C: PASS; −50 °C: FAIL; SS400 ở −40 °C: FAIL; Q345R, SUS304 ở −40 °C: WARN (chưa có số liệu L04) |
+
+Kiểm thử: 22/22 test e2e đạt trên Chromium và mobile-chrome; không có lỗi console. Mobile-safari (WebKit) không chạy được trong môi trường này, CI sẽ chạy.
+
+**Giới hạn còn lại (giả định đã chấp nhận):**
+- ρ hơi quá nhiệt dùng hiệu chỉnh khí lý tưởng từ trạng thái bão hòa tại Pe; sai số nhỏ ở quá nhiệt vài K, chưa đối chiếu bảng quá nhiệt CoolProp.
+- SUS304, Q235B, Q345R chưa có MDMT trong L04 nên web chỉ báo WARN, không tự đặt số. Cần bổ sung vào L04 Bảng 4 nếu dùng.
+- Trạm 3 chưa tự nhận Te từ Trạm 2 làm nhiệt độ kim loại tối thiểu; người dùng nhập tay (để trống = nhiệt độ thiết kế).
+
+**Tìm căn cứ trên Drive:** không có bản PDF TCVN 8366:2010 và QCVN 01:2008/BLĐTBXH. File `tcvn8366calc.xlsx` tham chiếu AS 1210 Bảng 3.3.1(A) với f ≈ Rm/4, phù hợp quyết định [σ] = σb/4. Hệ số thử thủy lực giữ nguyên (L04 1,3; Trạm 3 1,5) đến khi có nguyên văn QCVN.
+
+**Việc tiếp theo (P1):** áp suất thiết kế theo Psat 32/45 °C + biên (cần chốt biên); [σ] = σb/4 và hệ số hàn ở Trạm 2, Trạm 3; hệ số thử theo QCVN; khối lượng đủ phụ kiện Trạm 3.
