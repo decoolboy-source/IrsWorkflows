@@ -6,6 +6,20 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.7.0] — 2026-12-06
+
+### Changed — Mức phao, Trạm 4 và tên trường theo NASA-CALC-L03 / PM01 / BOQ01 (việc P2, cache `IrsWorkflows-v8`)
+Căn cứ: báo cáo đối chiếu Mục 3 (#10–#13, #26–#28, #30, #32), Mục 10.
+- **Trạm 2 — mức lỏng (L03 Nhap_DuAn)**: đệm hành trình phao 50 mm (trước 150 mm); H_LL bình nằm 100 mm, bình
+  đứng Di_trong/4 + 150 mm (trước 400 mm); khoảng tách 610 mm; HL/HHL tính theo thể tích (HL = V_LL + V lỏng hồi,
+  HHL = V_HL + V xả), factor = min(0,75 + 0,03n; 0,90) — bỏ tỷ lệ cố định 22/32/55 % Di; tỷ lệ lỏng bình cao áp 21 %
+  (trước 25 %).
+- **Trạm 4**: VAT theo từng dòng (cột "VAT %", trống = mặc định); nhân công 1,5 % và vận chuyển 1,2 % trên giá thiết
+  bị/vật tư (chỉ tự cộng khi không có dòng nhân công/vận chuyển nhập tay); nhập file NASA-PM01 (.xlsx), tra đơn giá
+  theo Mã VT, cảnh báo khi giá chênh ≥ 10 % hoặc mã ngừng dùng (như QT-05). Sửa lỗi biểu đồ CAPEX/OPEX vẽ NaN.
+- **Bundle Trạm 2 → Trạm 3**: thêm `Do_mm` (đường kính ngoài, giữ `Di` để tương thích) và `boq01Code`
+  (HR/LR/IT/ECO/TS). Trạm 3 đọc `Do_mm ?? Di`, nhãn "D ngoài (mm)".
+
 ## [1.6.0] — 2026-12-06
 
 ### Changed — Đồng bộ hệ số tính bền và áp suất thiết kế với NASA-CALC-L02/L04 (việc P1, cache `IrsWorkflows-v7`)

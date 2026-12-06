@@ -24,7 +24,7 @@ RefrigDesignNH3   →   NH3 Vessel Calculator →  Pressure Vessel Calc →  BOQ
 * **Trạm 1 → Trạm 2**: chu trình lạnh (Te, Tc, mDot, Vh, feed type gợi ý…)
 * **Trạm 1 → Trạm 3**: T_vessel + mDot_coil tham khảo cho bình Trung Gian/Economizer
 * **Trạm 1 → Trạm 4**: máy nén, dàn ngưng, điện, thiết bị phụ tải đã chọn
-* **Trạm 2 → Trạm 3**: kích thước bình sơ bộ (Di, L, Pdes) + gas charge
+* **Trạm 2 → Trạm 3**: kích thước bình sơ bộ (`Do_mm` = đường kính ngoài, mm; `Di` giữ lại cùng giá trị để tương thích bundle cũ — Trạm 3 đọc `Do_mm ?? Di`; L; Pdes MPa dư; `boq01Code` HR/LR/IT/ECO/TS theo NASA-BOQ01 Bảng 5) + gas charge
 * **Trạm 3 → Trạm 4**: bình áp lực ĐÃ DUYỆT BỀN (chiều dày thật, khối lượng gia công)
 * **Trạm 4**: điểm cuối (terminal) — không xuất tiếp đi đâu
 

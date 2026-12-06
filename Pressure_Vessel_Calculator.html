@@ -4664,13 +4664,13 @@ window.AppPV = (function(){
       let html = `<div style="font-size:11px;color:var(--t3);margin-bottom:8px">Dự án: <strong style="color:var(--t1)">${bundle.projectName||'—'}</strong> · Xuất lúc: ${bundle.exportedAt||'—'} · Tổng <strong style="color:var(--t1)">${totalCount}</strong> bình</div>`;
       html += `<div class="twrap"><table>
         <thead><tr>
-          <th>Bình</th><th>Loại</th><th>Di (mm)</th><th>L (mm)</th><th>Pdes (MPa g)</th>
+          <th>Bình</th><th>Loại</th><th>D ngoài (mm)</th><th>L (mm)</th><th>Pdes (MPa g)</th>
         </tr></thead><tbody>`;
       mechVessels.forEach(v=>{
         html += `<tr>
           <td style="font-weight:600;color:var(--t1)">${v.name}</td>
           <td style="color:var(--t3)">Cơ khí</td>
-          <td class="mono">${v.Di}</td>
+          <td class="mono">${v.Do_mm ?? v.Di}</td>
           <td class="mono">${v.L_total_mm||v.L}</td>
           <td class="mono">${v.Pdes.toFixed(2)}</td>
         </tr>`;
@@ -4679,7 +4679,7 @@ window.AppPV = (function(){
         html += `<tr>
           <td style="font-weight:600;color:var(--cyan)">${v.name}</td>
           <td style="color:var(--t3)">NH3 · Trung Gian</td>
-          <td class="mono">${v.Di}</td>
+          <td class="mono">${v.Do_mm ?? v.Di}</td>
           <td class="mono">${v.L_total_mm||v.L}</td>
           <td class="mono">${v.Pdes.toFixed(2)}</td>
         </tr>`;
@@ -4688,7 +4688,7 @@ window.AppPV = (function(){
         html += `<tr>
           <td style="font-weight:600;color:var(--cyan)">${v.name}</td>
           <td style="color:var(--t3)">NH3 · Economizer</td>
-          <td class="mono">${v.Di}</td>
+          <td class="mono">${v.Do_mm ?? v.Di}</td>
           <td class="mono">${v.L_total_mm||v.L}</td>
           <td class="mono">${v.Pdes.toFixed(2)}</td>
         </tr>`;
@@ -4734,7 +4734,7 @@ window.AppPV = (function(){
       const mechVessels = stage.vessels.filter(v=>!v.id.startsWith('inter-') && !v.id.startsWith('eco-'));
       for(const v of mechVessels){
         const inputsRaw = vesselCards.captureCurrentInputs();
-        inputsRaw.Inp1 = (v.Di / LENGTH_TO_MM[u.length]).toFixed(1);
+        inputsRaw.Inp1 = ((v.Do_mm ?? v.Di) / LENGTH_TO_MM[u.length]).toFixed(1);
         inputsRaw.Inp2 = ((v.L_total_mm||v.L) / LENGTH_TO_MM[u.length]).toFixed(1);
         inputsRaw.InpPressure = (v.Pdes / PRESSURE_TO_MPA[u.pressure]).toFixed(3);
         inputsRaw.OrientSel = v.orientation==='horizontal' ? '1' : '2';
@@ -4792,7 +4792,7 @@ window.AppPV = (function(){
       const v = bundle.stages.vesselSizing.vessels.find(x=>x.id===vesselId);
       if(!v) return;
       const u = state.units;
-      document.getElementById('Inp1').value = (v.Di / LENGTH_TO_MM[u.length]).toFixed(1);
+      document.getElementById('Inp1').value = ((v.Do_mm ?? v.Di) / LENGTH_TO_MM[u.length]).toFixed(1);
       document.getElementById('Inp2').value = ((v.L_total_mm||v.L) / LENGTH_TO_MM[u.length]).toFixed(1);
       document.getElementById('InpPressure').value = (v.Pdes / PRESSURE_TO_MPA[u.pressure]).toFixed(3);
       document.getElementById('model').value = v.name;
@@ -4802,7 +4802,7 @@ window.AppPV = (function(){
       calc.runFullCalculation();
       ui.showTab('tab-calc');
       const warnNote = stageStatus==='WARN' ? ' ⚠️ Dữ liệu nguồn có cảnh báo WARN — kiểm tra kỹ trước khi dùng.' : '';
-      admin.toast('✅ Đã nhập '+v.name+' — OD='+v.Di+'mm, L='+(v.L_total_mm||v.L)+'mm, Pdes='+v.Pdes.toFixed(2)+'MPa. Kiểm tra lại vật liệu/đầu bình rồi lưu.'+warnNote);
+      admin.toast('✅ Đã nhập '+v.name+' — OD='+(v.Do_mm ?? v.Di)+'mm, L='+(v.L_total_mm||v.L)+'mm, Pdes='+v.Pdes.toFixed(2)+'MPa. Kiểm tra lại vật liệu/đầu bình rồi lưu.'+warnNote);
     },
 
     // ── Xuất bình đã kiểm bền cơ khí thật (thickness_selected, weight) sang BOQ (Trạm 4) ──

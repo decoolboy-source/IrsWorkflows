@@ -215,4 +215,31 @@ Kiểm thử: 22/22 test e2e đạt (Chromium, mobile-chrome), không lỗi cons
 - Phía cao áp lấy max(45 °C; Tc): khi Tc > 47,4 °C, Psat vượt 18 barg và áp suất thiết kế tăng theo.
 - Hệ số thử 1,5 là tạm. Theo tôi biết, QCVN 01:2008/BLĐTBXH đã được thay bằng QCVN 01:2016/BLĐTBXH — chưa kiểm được văn bản, cần anh xác nhận.
 - Công suất trục fallback `motorPwr × 0,87` khi catalog thiếu `shaftPwr` là hệ số có sẵn trong mã, chưa có căn cứ; nên bổ sung `shaftPwr` cho mọi model trong catalog.
-- Bộ phao, mức lỏng (#10–#13), Trạm 4 (#26–#29), đổi tên trường (#30, #32, #33) thuộc P2, chưa làm.
+- Bộ phao, mức lỏng (#10–#13), Trạm 4 (#26–#29), đổi tên trường (#30, #32, #33) thuộc P2 — kết quả ở Mục 10.
+
+## 10. Kết quả thực hiện việc P2 (06/12/2026)
+
+Hub Shell 1.7.0, cache `IrsWorkflows-v8`. Kiểm thử: 22/22 test e2e đạt (Chromium, mobile-chrome), không lỗi console.
+
+| Điểm | Đã làm | Kiểm tra |
+|---|---|---|
+| #10 Đệm phao | 50 mm (L03) | Hiển thị "HHL + đệm phao 50 mm" |
+| #11 H_LL bình đứng | Di_trong/4 + 150 mm; bình nằm 100 mm | Bình LPR đứng: H_LL = 326 mm |
+| #12 Mức phao phương pháp 1 | HL, HHL theo thể tích; factor = min(0,75 + 0,03n; 0,90); MaxSC = H − 610 mm | Factor 0,90 khi n ≥ 5 |
+| #13 Tỷ lệ lỏng bình cao áp | 21 % | HPR mẫu: HL = 162 mm |
+| #26 Đơn giá PM01 | Nhập file PM01 .xlsx, tra theo Mã VT, cảnh báo chênh ≥ 10 % / mã ngừng dùng | BIN-TC-0265 → 251.000.000 VNĐ chưa VAT |
+| #27 Nhân công, vận chuyển | 1,5 % và 1,2 % trên giá TB/VT (như PM01 cột M, N) | Giá TB/VT 271.000.000 → nhân công 4.065.000, vận chuyển 3.252.000 VNĐ chưa VAT |
+| #28 VAT | Theo từng dòng; dòng trống dùng VAT mặc định; dự phòng chịu VAT bình quân gia quyền | Kiểm mã |
+| #30 Tên trường | Bundle thêm `Do_mm` (giữ `Di`); Trạm 3 đọc `Do_mm ?? Di`, nhãn "D ngoài (mm)" | Xuất mẫu: LPR 720 mm, HPR 600 mm |
+| #32 Ký hiệu bình | Bundle thêm `boq01Code` HR/LR/IT/ECO/TS | Xuất mẫu: LR, HR |
+| Lỗi phát sinh | Biểu đồ CAPEX/OPEX Trạm 4 vẽ NaN (40 lỗi console) — đã chặn | 0 lỗi console |
+
+**Chưa làm:**
+- #29 Dự phòng: giữ 5 % trên tổng, chưa áp BM06/HSCG01 (mức ưu tiên thấp, cần anh chốt cách tính).
+- #33 Catalog máy nén dùng chung: chưa làm. Đề xuất: tách catalog MYCOM ra một file JSON dùng chung cho Trạm 1, đối chiếu với L02 `DM_ThietBi`, bổ sung `shaftPwr` cho mọi model để bỏ hệ số fallback 0,87 chưa có căn cứ.
+
+**Giả định và giới hạn:**
+- Thể tích lỏng hồi khi dừng (ΣVi_hồi) lấy bằng tổng thể tích lỏng dàn bay hơi — giả định của tôi theo cách L03 dùng; nếu L03 có hệ số riêng cho đường ống thì cần đối chiếu lại.
+- Nhân công, vận chuyển dạng % chỉ tự cộng khi BOQ chưa có dòng nhân công / vận chuyển nhập tay, để tránh tính hai lần.
+- VAT mặc định 8 % là mức giảm tạm thời; kiểm tra văn bản hiện hành trước khi dùng cho báo giá năm 2027.
+- Mã BOQ01 Bảng 5 chỉ ánh xạ 5 loại bình đang có ở Trạm 2; loại khác trả `null`.
