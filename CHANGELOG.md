@@ -6,6 +6,15 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.4.1] — 2026-12-08
+
+### Changed — Trạm 1/2/3 thống nhất với bảng tính NASA-CALC L02–L04 (cache `IrsWorkflows-v6`)
+- Trạm 2: áp suất thiết kế mặc định cao áp 18 / hạ áp 13 / trung áp 12 barg; chỉ lấy Psat + 0,1 MPa khi lớn hơn.
+- Trạm 2: ứng suất cho phép [σ] = Rm/4 (TCVN 8366, SFu mặc định 4), ăn mòn Cc mặc định 2 mm.
+- Trạm 2: hệ số nạp dàn bay hơi (0,75 + 0,03n) giới hạn tối đa 0,9.
+- Trạm 3: hệ số an toàn theo Rm mặc định 4.
+- Trạm 1: ghi rõ COP hệ thống (gồm quạt, bơm) và COP máy nén; sửa nhãn PDF "COP hệ thống (chỉ máy nén)" bị ngược nghĩa.
+
 ## [1.4.0] — 2026-11-15
 
 ### Changed — Chuẩn hóa để chạy chung origin với các PWA khác (cache `IrsWorkflows-v5`)

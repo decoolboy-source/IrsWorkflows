@@ -229,13 +229,13 @@ td.mono{font-family:'JetBrains Mono',monospace}
   <div class="field">
     <div class="flabel" id="t_lblSteel">Vật liệu chế tạo</div>
     <select id="selSteel" onchange="AppNH3Vessel.calc.run()">
-      <option value="SS400">SS400 (JIS G3101) — σ≈115 MPa</option>
-      <option value="Q235B">Q235B (GB/T 700) — σ≈106 MPa</option>
-      <option value="Q345R">Q345R (GB713, chuyên bình áp lực) — σ≈146 MPa</option>
-      <option value="SUS304">SUS304 (Inox 304) — σ≈137 MPa</option>
-      <option value="A516" selected>A516 Gr.70 (ASTM) — σ≈139 MPa</option>
+      <option value="SS400">SS400 (JIS G3101) — σ≈100 MPa</option>
+      <option value="Q235B">Q235B (GB/T 700) — σ≈92,5 MPa</option>
+      <option value="Q345R">Q345R (GB713, chuyên bình áp lực) — σ≈127,5 MPa</option>
+      <option value="SUS304">SUS304 (Inox 304) — σ≈128,8 MPa</option>
+      <option value="A516" selected>A516 Gr.70 (ASTM) — σ≈121,3 MPa</option>
     </select>
-    <div style="font-size:8px;color:var(--t3);margin-top:2px" id="t_steelNote">Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ tính theo ASME min(Rm/3.5, Re/1.5), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).</div>
+    <div style="font-size:8px;color:var(--t3);margin-top:2px" id="t_steelNote">Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).</div>
   </div>
 
   <div class="row2">
@@ -249,7 +249,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     </div>
     <div class="field">
       <div class="flabel" id="t_lblCc">Hệ số ăn mòn Cc (mm)</div>
-      <input type="number" id="inpCc" value="1.5" min="0" max="5" step="0.5" oninput="AppNH3Vessel.calc.run()">
+      <input type="number" id="inpCc" value="2" min="0" max="5" step="0.5" oninput="AppNH3Vessel.calc.run()">
     </div>
   </div>
 
@@ -1037,7 +1037,7 @@ const I18N = {
     t_topTitle:'NH₃ Vessel Calculator', t_topSub:'Trạm 2 — Sizing bình áp lực hệ lạnh NH₃',
     t_btnImportTop:'Nhập từ RefrigDesignNH3', t_btnExportPDF:'↓ Xuất PDF',
     t_secMaterial:'Thông số vật liệu & thiết kế', t_lblSteel:'Vật liệu chế tạo',
-    t_steelNote:'Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ tính theo ASME min(Rm/3.5, Re/1.5), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).',
+    t_steelNote:'Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).',
     t_lblPhi:'Hệ số mối hàn φ', t_lblCc:'Hệ số ăn mòn Cc (mm)',
     t_secLPRTime:'Thời gian vận hành bình LPR', t_lblHL:'t_HL (phút)', t_lblHLsmall:'mức cao',
     t_lblHHL:'t_HHL (phút)', t_lblHHLsmall:'mức nguy hiểm',
@@ -1084,7 +1084,7 @@ const I18N = {
     t_topTitle:'NH₃ Vessel Calculator', t_topSub:'Station 2 — NH₃ System Pressure Vessel Sizing',
     t_btnImportTop:'Import from RefrigDesignNH3', t_btnExportPDF:'↓ Export PDF',
     t_secMaterial:'Material & Design Parameters', t_lblSteel:'Construction Material',
-    t_steelNote:'Synced with Station 3 (Pressure Vessel Calculator) — σ calculated per ASME min(Rm/3.5, Re/1.5), displayed value is reference only (calculated precisely at runtime per actual temperature/material).',
+    t_steelNote:'Synced with Station 3 (Pressure Vessel Calculator) — σ = Rm/4 per TCVN 8366 (as NASA-CALC-L04), displayed value is reference only (calculated precisely at runtime per actual temperature/material).',
     t_lblPhi:'Weld Efficiency φ', t_lblCc:'Corrosion Allowance Cc (mm)',
     t_secLPRTime:'LPR Vessel Operating Time', t_lblHL:'t_HL (min)', t_lblHLsmall:'high level',
     t_lblHHL:'t_HHL (min)', t_lblHHLsmall:'danger level',
@@ -1313,8 +1313,7 @@ const R717 = {
 // bền/chảy, MPa) và công thức ASME σ=min(Rm/SFu, Re/SFy) thay vì bảng σ cố định
 // trước đây (đã kiểm chứng: 3/5 vật liệu khớp gần đúng số cũ <1%, riêng Q235B/Q345R
 // lệch 12-14% — số liệu Rm0/Re0 mới xác minh qua GB/T700 và GB713 chính xác hơn).
-// SFu=3.5/SFy=1.5 là hệ số an toàn mặc định chuẩn ASME VIII Div.1, khớp mặc định
-// Trạm 3. Với nhiệt độ thiết kế bình NH3 (luôn âm, ≤50°C), Rm/Re KHÔNG suy giảm
+// SFu=4 theo TCVN 8366 (giá trị NASA, như NASA-CALC-L04), khớp mặc định Trạm 3. Với nhiệt độ thiết kế bình NH3 (luôn âm, ≤50°C), Rm/Re KHÔNG suy giảm
 // theo nhiệt độ (chỉ suy giảm khi T>50°C) nên dùng thẳng Rm0/Re0 gốc.
 const STEEL_RM_RE_DB={
   SS400:{Rm0:400,Re0:245,name:'SS400 (JIS G3101)'},
@@ -1323,7 +1322,9 @@ const STEEL_RM_RE_DB={
   SUS304:{Rm0:515,Re0:205,name:'SUS304 (Inox 304)'},
   A516:{Rm0:485,Re0:260,name:'A516 Gr.70 (ASTM)'}
 };
-const STEEL_SFU_DEFAULT=3.5, STEEL_SFY_DEFAULT=1.5;
+// NASA-CALC-L04 (TCVN 8366:2010): [σ] = σb/n, n = 4 (giá trị NASA) — SFu mặc định 4.
+// Với các mác thép trong bảng, Rm/4 luôn nhỏ hơn Re/1,5 nên kết quả = Rm/4 như L04.
+const STEEL_SFU_DEFAULT=4, STEEL_SFY_DEFAULT=1.5;
 function steelSigma(key, SFu, SFy){
   const m = STEEL_RM_RE_DB[key]; if(!m) return 138;
   SFu = SFu||STEEL_SFU_DEFAULT; SFy = SFy||STEEL_SFY_DEFAULT;
@@ -1337,6 +1338,8 @@ Object.keys(STEEL_RM_RE_DB).forEach(function(k){
 // bộ với Trạm 3) để không phá vỡ dữ liệu project cũ đã chọn "A316".
 STEEL_DB.A316 = STEEL_DB.A516;
 const THICK_STD=[6,8,10,12,14,16,18,20,22,24,26,28,30];
+// Áp suất thiết kế mặc định NASA, MPa (gauge): HP 18 barg, LP 13 barg, MP (trung gian/eco) 12 barg
+const PDES_NASA={HP:1.8, LP:1.3, MP:1.2};
 // ASME B36.10M Schedule 40 — tất cả ID tính bằng mm
 const PIPING={
   DN15: {id:15.80},   // OD 21.3mm,  Wall 2.77mm
@@ -1684,7 +1687,7 @@ function sizeVesselASHRAE(Di_i_mm, L_shell_mm, Vh_m3s, rhoL, rhoV, Te, sepDist_m
 // ═══════════════════════════════════════════════════════════════
 //  ĐỐI CHỨNG THEO QUY ĐỊNH NỘI BỘ SRFC — mức lỏng + vị trí van phao
 //  (KHÔNG áp dụng phần áp suất thiết kế/độ dày vách của SRFC — Trạm 2 vẫn dùng
-//  đúng phương pháp hiện có Pdes=Psat(Te)+0.1, theo yêu cầu giữ nguyên).
+//  áp suất thiết kế mặc định NASA 13/18/12 barg — xem PDES_NASA).
 //  V_lg (mức cấp dịch hoạt động) = ΣVi_cấp × (0.75+0.03n), ΣVi_cấp = thể tích
 //    tải bay hơi khởi động đồng thời + thể tích ống cấp dịch.
 //  V_d (mức hồi dịch dâng) = ΣVi_hồi × (0.75+0.03n), ΣVi_hồi ≈ thể tích tải
@@ -1694,7 +1697,7 @@ function sizeVesselASHRAE(Di_i_mm, L_shell_mm, Vh_m3s, rhoL, rhoV, Te, sepDist_m
 //  H_max = H_min + chiều cao ứng với V_d + khoảng đệm hành trình phao 50-300mm.
 // ═══════════════════════════════════════════════════════════════
 function sizeVesselSRFC(vEvapTot_L, pipeVolLiq_L, n, orientation, Di_i_mm, L_shell_mm){
-  const factor = 0.75 + 0.03*n;
+  const factor = Math.min(0.9, 0.75 + 0.03*n); // giới hạn 0,9 như NASA-CALC-L03
   const V_lg = (vEvapTot_L + pipeVolLiq_L) * factor;
   const V_d = vEvapTot_L * factor;
   const Ri = Di_i_mm/2/1000, Lm = L_shell_mm/1000;
@@ -2234,13 +2237,15 @@ const _calc = {
       const Tc=_state.importedTc||this._nv('manTc',35);
       const steel=this._gv('selSteel')||'A516';
       const phi=parseFloat(this._gv('selPhi'))||1.0;
-      const Cc=this._nv('inpCc',1.5);
+      const Cc=this._nv('inpCc',2);
       const durHL=this._nv('inpDurHL',5), durHHL=this._nv('inpDurHHL',3);
       const sg=STEEL_DB[steel]||{sigma:138};
       const vessels=[];
-      const Pdes_HP=Math.max(1.6,Math.ceil((R717.getPsat(Tc)+0.10)*10)/10);
+      // Áp suất thiết kế mặc định NASA (NASA-CALC-L02/L04 Nhap_DuAn): cao áp 18, hạ áp 13,
+      // trung áp 12 barg (≈ MPa × 10). Chỉ lấy Psat + 0,1 MPa khi giá trị này lớn hơn.
+      const Pdes_HP=Math.max(PDES_NASA.HP,Math.ceil((R717.getPsat(Tc)+0.10)*10)/10);
       const Te_min=Math.min(...cSt.filter(s=>s.active&&!s.isHighStage).map(s=>s.Te||0),-50);
-      const Pdes_LP=Math.max(1.2,Math.ceil((R717.getPsat(Te_min)+0.10)*10)/10);
+      const Pdes_LP=Math.max(PDES_NASA.LP,Math.ceil((R717.getPsat(Te_min)+0.10)*10)/10);
       const rhoLHPR=R717.getRhoL(Tc), rhoVHPR=R717.getRhoV(Tc,R717.getPsat(Tc));
       const totalMlt=cSt.filter(s=>s.active&&!s.isHighStage).reduce((a,s)=>a+(s.mDot||0),0);
       // ── Tính TRƯỚC lượng lỏng Thermosiphon (V_TS_liq) — cần dùng NGAY khi
@@ -2300,7 +2305,7 @@ const _calc = {
         // (1 khối duy nhất, hút Te đẩy thẳng Tc) đã có làm mát trung gian ngay tại
         // cụm máy (bộ làm mát trung gian tích hợp/side-port), không cần bình ngoài
         // như hệ booster (2 cụm máy riêng biệt cần bình trung gian nối giữa chúng).
-        const Pdes_lpr=Math.max(1.2,Math.ceil((R717.getPsat(s.Te)+0.10)*10)/10);
+        const Pdes_lpr=Math.max(PDES_NASA.LP,Math.ceil((R717.getPsat(s.Te)+0.10)*10)/10);
         const Vh_lpr_m3s=(s.Vh_m3h||0)/3600;
         const G_liq_lpr=(s.mDot||0)/Math.max(0.1,s.rhoL||600);
         // Hệ số điền đầy dàn lạnh (alpha) khi dừng khẩn cấp — theo ĐÚNG chế độ cấp
@@ -2424,7 +2429,7 @@ const _calc = {
           const Ti_v=s.tiLocal||s.Ti_local||-10;
           const Psat_Ti=R717.getPsat(Ti_v);
           const rhoLI=R717.getRhoL(Ti_v), rhoVI=Math.max(0.01,R717.getRhoV(Ti_v,Psat_Ti));
-          const Pdes_inter=Math.max(1.2,Math.ceil((Psat_Ti+0.10)*10)/10);
+          const Pdes_inter=Math.max(PDES_NASA.MP,Math.ceil((Psat_Ti+0.10)*10)/10);
           const mDot_inter=(s.mDot||0)*1.25;
           const Vh_inter_m3s=mDot_inter/rhoVI;
           const V_liq_inter=mDot_inter*120/rhoLI*1000;
@@ -2460,7 +2465,7 @@ const _calc = {
             const Ti_eco = Ti_v - 5;
             const Psat_eco = R717.getPsat(Ti_eco);
             const rhoL_eco = R717.getRhoL(Ti_eco), rhoV_eco = Math.max(0.01,R717.getRhoV(Ti_eco,Psat_eco));
-            const Pdes_eco = Math.max(1.2,Math.ceil((Psat_eco+0.10)*10)/10);
+            const Pdes_eco = Math.max(PDES_NASA.MP,Math.ceil((Psat_eco+0.10)*10)/10);
             // Cân bằng năng lượng: nhiệt rút để subcool lỏng thêm 5K dưới Ti_local
             // được lấy đi bằng cách bốc hơi 1 phần lỏng (flash gas) tại Ti_eco.
             const mDot_liquid_eco = s.mDot||0; // lưu lượng lỏng cấp LPR, đi qua Eco để subcool thêm

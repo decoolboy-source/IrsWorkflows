@@ -614,7 +614,7 @@ function setupVietnameseFont(doc){
     <div class="kpi red" style="padding:7px 9px"><div class="kpi-lbl" id="t_lblPc">Pc cao áp</div><div class="kpi-val mono" id="sPc" style="font-size:14px">—</div><div class="kpi-unit">MPa</div></div>
     <div class="kpi green" style="padding:7px 9px"><div class="kpi-lbl" id="t_lblTotalQ">Tổng Q yêu cầu</div><div class="kpi-val mono" id="sTotalQ" style="font-size:14px">—</div><div class="kpi-unit">kW</div></div>
     <div class="kpi cyan" style="padding:7px 9px"><div class="kpi-lbl" id="t_lblTotalQact">Tổng Q thực nén</div><div class="kpi-val mono" id="sTotalQact" style="font-size:14px">—</div><div class="kpi-unit">kW</div></div>
-    <div class="kpi purple" style="padding:7px 9px"><div class="kpi-lbl">COP hệ thống</div><div class="kpi-val mono" id="sCOP" style="font-size:14px">—</div><div class="kpi-unit">—</div></div>
+    <div class="kpi purple" style="padding:7px 9px"><div class="kpi-lbl">COP hệ thống (gồm quạt, bơm)</div><div class="kpi-val mono" id="sCOP" style="font-size:14px">—</div><div class="kpi-unit">—</div></div>
   </div>
 
   <!-- Input ẩn — ngưỡng dải Te phân loại chu trình máy nén, sửa tại Tab Cài Đặt.
@@ -1341,7 +1341,7 @@ NS.i18n = (function(){
       t_secClimate:'Khí hậu địa phương', t_lblProvince:'Tỉnh / Thành phố (QCVN 02:2022/BXD)',
       t_optProvince:'— Chọn tỉnh/thành —', t_climateNote:'Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD. Có thể chỉnh tay sau khi áp dụng.',
       t_secExport:'Xuất dữ liệu', t_btnExportVessel:'Xuất → NH3 Vessel Calc (Trạm 2)', t_btnExportBOQ:'Xuất → BOQ & Cost Estimate (Trạm 4)',
-      t_secThermoResult:'Kết quả nhiệt động', t_lblPeMin:'Pe thấp nhất', t_lblPc:'Pc cao áp', t_lblTotalQ:'Tổng Q yêu cầu', t_lblTotalQact:'Tổng Q thực nén', t_lblCOP:'COP hệ thống',
+      t_secThermoResult:'Kết quả nhiệt động', t_lblPeMin:'Pe thấp nhất', t_lblPc:'Pc cao áp', t_lblTotalQ:'Tổng Q yêu cầu', t_lblTotalQact:'Tổng Q thực nén', t_lblCOP:'COP hệ thống (gồm quạt, bơm)',
       t_aiHeader:'AI Tư vấn nhiệt lạnh', t_aiWelcome:'Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, gas charge... — không cần API key, không kết nối ra ngoài.',
       t_modalProjectsTitle:'Quản lý Dự án', t_btnNewProject:'+ Tạo dự án mới',
       t_modalNewProjectTitle:'+ Dự án mới', t_lblProjectName:'Tên dự án', t_lblClient:'Khách hàng', t_lblAddress:'Địa chỉ', t_lblEngineer:'Người thực hiện',
@@ -1365,7 +1365,7 @@ NS.i18n = (function(){
       t_btnCreateStation:'✓ Tạo trạm', t_modalEditCatalogTitle:'Sửa thiết bị', t_btnSaveChanges:'✓ Lưu thay đổi',
       t_calcTabTitle:'Tổng Quan — Kiểm tra dữ liệu trước khi tính toán',
       t_calcTabDesc:'Thiết bị tải (dàn lạnh/tủ đông/cối đá/HX) chọn trực tiếp từ catalog nội bộ tại đây. Bấm "+ Thêm trạm tính toán" để tạo trạm mới và gán thiết bị.',
-      t_kpiQreq:'∑ Q yêu cầu', t_kpiQact:'∑ Q thực nén', t_kpiElec:'∑ Điện tổng', t_kpiQR:'∑ Qk dàn ngưng', t_kpiCOP:'COP hệ thống',
+      t_kpiQreq:'∑ Q yêu cầu', t_kpiQact:'∑ Q thực nén', t_kpiElec:'∑ Điện tổng', t_kpiQR:'∑ Qk dàn ngưng', t_kpiCOP:'COP hệ thống (gồm quạt, bơm)',
       t_calcTabFootNote:'Dùng khi cần bổ sung 1 hệ/trạm mới, hoặc lên kế hoạch mở rộng.', t_btnAddStation:'+ Thêm trạm tính toán',
       t_compTabTitle:'Matching máy nén — Catalog Correction Method',
       t_condGroupTitle:'♨ Dàn ngưng tụ bốc hơi — k_base: Counter=1/1.9, Combined=1/1.37', t_btnAddCondGroup:'+ Cụm dàn ngưng',
@@ -1386,7 +1386,7 @@ NS.i18n = (function(){
       t_secClimate:'Local Climate', t_lblProvince:'Province / City (QCVN 02:2022/BXD)',
       t_optProvince:'— Select province/city —', t_climateNote:'Climate data referenced per QCVN 02:2022/BXD. Can be adjusted manually after applying.',
       t_secExport:'Export Data', t_btnExportVessel:'Export → NH3 Vessel Calc (Station 2)', t_btnExportBOQ:'Export → BOQ & Cost Estimate (Station 4)',
-      t_secThermoResult:'Thermodynamic Results', t_lblPeMin:'Min Pe', t_lblPc:'High-side Pc', t_lblTotalQ:'Total Q required', t_lblTotalQact:'Total Q actual', t_lblCOP:'System COP',
+      t_secThermoResult:'Thermodynamic Results', t_lblPeMin:'Min Pe', t_lblPc:'High-side Pc', t_lblTotalQ:'Total Q required', t_lblTotalQact:'Total Q actual', t_lblCOP:'System COP (incl. fans, pumps)',
       t_aiHeader:'AI Refrigeration Advisor', t_aiWelcome:'Hello! I answer basic technical questions offline about COP, Booster cycles, TCVN 8366 pressure vessels, condensers, gas charge... — no API key needed, no external connection.',
       t_modalProjectsTitle:'Project Management', t_btnNewProject:'+ Create New Project',
       t_modalNewProjectTitle:'+ New Project', t_lblProjectName:'Project name', t_lblClient:'Customer', t_lblAddress:'Address', t_lblEngineer:'Engineer',
@@ -1410,7 +1410,7 @@ NS.i18n = (function(){
       t_btnCreateStation:'✓ Create Station', t_modalEditCatalogTitle:'Edit Equipment', t_btnSaveChanges:'✓ Save Changes',
       t_calcTabTitle:'Overview — Check Data Before Calculation',
       t_calcTabDesc:'Load equipment (evaporators/freezers/ice makers/HX) is selected directly from the internal catalog here. Click "+ Add Calculation Station" to create a new station and assign equipment.',
-      t_kpiQreq:'∑ Q required', t_kpiQact:'∑ Q actual', t_kpiElec:'∑ Total Power', t_kpiQR:'∑ Qk Condenser', t_kpiCOP:'System COP',
+      t_kpiQreq:'∑ Q required', t_kpiQact:'∑ Q actual', t_kpiElec:'∑ Total Power', t_kpiQR:'∑ Qk Condenser', t_kpiCOP:'System COP (incl. fans, pumps)',
       t_calcTabFootNote:'Use when adding a new system/station, or for expansion planning.', t_btnAddStation:'+ Add Calculation Station',
       t_compTabTitle:'Compressor Matching — Catalog Correction Method',
       t_condGroupTitle:'♨ Evaporative Condenser — k_base: Counter=1/1.9, Combined=1/1.37', t_btnAddCondGroup:'+ Condenser Group',
@@ -4340,7 +4340,7 @@ NS.ui = (function(){
       <div class="kpi green"><div class="kpi-lbl" id="t_kpiQact">∑ Q thực nén</div><div class="kpi-val" id="g2">0</div><div class="kpi-unit">kW</div></div>
       <div class="kpi amber"><div class="kpi-lbl" id="t_kpiElec">∑ Điện tổng</div><div class="kpi-val" id="g3">0</div><div class="kpi-unit">kW</div></div>
       <div class="kpi indigo"><div class="kpi-lbl" id="t_kpiQR">∑ Qk dàn ngưng</div><div class="kpi-val" id="g4">0</div><div class="kpi-unit">kW</div></div>
-      <div class="kpi purple"><div class="kpi-lbl" id="t_kpiCOP">COP hệ thống</div><div class="kpi-val" id="g5">—</div><div class="kpi-unit">—</div></div>
+      <div class="kpi purple"><div class="kpi-lbl" id="t_kpiCOP">COP hệ thống (gồm quạt, bơm)</div><div class="kpi-val" id="g5">—</div><div class="kpi-unit">—</div></div>
     </div>
     <div id="stationGrid"></div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
@@ -5141,7 +5141,8 @@ NS.report = (function(){
       `∑ P điện máy nén (thực tế): ${cs.totalPe?.toFixed(1)} kW  ·  ∑ P động cơ (định mức): ${totalMotorPwr.toFixed(1)} kW`,
       `∑ P điện dàn ngưng (quạt+bơm): ${condElecTotal.toFixed(1)} kW  ·  ∑ P điện thiết bị tải (quạt/bơm dàn lạnh): ${totalPelLoads.toFixed(1)} kW`,
       `∑ Qk dàn ngưng: ${cs.totalQR?.toFixed(1)} kW`,
-      `COP hệ thống (chỉ máy nén): ${cs.cop?.toFixed(2)}`,
+      `COP máy nén (∑ Q thực nén / ∑ P điện máy nén): ${(cs.totalPe>0 ? cs.totalQact/cs.totalPe : 0).toFixed(2)}`,
+      `COP hệ thống (Q yêu cầu / P điện máy nén + quạt, bơm): ${cs.cop?.toFixed(2)}`,
       `COP toàn bộ thiết bị (máy nén + quạt/bơm dàn ngưng + thiết bị tải): ${copEquipment.toFixed(2)}`,
     ];
     sysLines.forEach(l=>{ doc.text(l, marginX, y); y+=5.5; });
@@ -5151,7 +5152,7 @@ NS.report = (function(){
     doc.setFont('Roboto','bold'); doc.setFontSize(12);
     doc.text('2. CHI TIẾT TỪNG TRẠM', marginX, y); y+=7;
     doc.setFontSize(7);
-    const stHead = ['Mã','Tên trạm','Te(°C)','Q lạnh','CS điện','CS motor','Q_oil','Qk ngưng','%dư tải','COP c.trình'];
+    const stHead = ['Mã','Tên trạm','Te(°C)','Q lạnh','CS điện','CS motor','Q_oil','Qk ngưng','%dư tải','COP máy nén'];
     const colX = [marginX, marginX+12, marginX+52, marginX+66, marginX+82, marginX+98, marginX+114, marginX+128, marginX+144, marginX+162];
     doc.setFont('Roboto','bold');
     stHead.forEach((h,i)=>doc.text(h, colX[i], y));
