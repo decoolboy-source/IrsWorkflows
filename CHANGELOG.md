@@ -6,6 +6,15 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.4.2] — 2026-12-08
+
+### Changed — Trạm 2 mức phao theo thể tích như NASA-CALC-L03 (cache `IrsWorkflows-v7`)
+- Đối chứng Phương pháp 1 (ASHRAE): HL = LL + V cấp dịch khởi động, HHL = HL + V hồi dịch dâng,
+  MaxSC = H − khoảng tách hơi; bỏ tỷ lệ cố định 22 / 32 / 55 % Di. Kiểm HHL + đệm van phao ≤ MaxSC
+  và vận tốc hơi lớn nhất tại HL / HHL / MaxSC; c_ASHRAE nội suy theo Te và theo khoảng tách 250–910 mm.
+- Thêm lượng lỏng ống hồi / hút ướt theo Zivi × 1,2 (hệ bơm, n > 1) vào V hồi dịch dâng của cả hai phép đối chứng.
+- Đối chứng SRFC bình đứng: chiều cao trong = thân + Di/2 (2 đáy elip 2:1), trước đây tính thân + Di.
+
 ## [1.4.1] — 2026-12-08
 
 ### Changed — Trạm 1/2/3 thống nhất với bảng tính NASA-CALC L02–L04 (cache `IrsWorkflows-v6`)
