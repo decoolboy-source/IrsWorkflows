@@ -6,6 +6,17 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.4.3] — 2026-12-08
+
+### Changed — Trạm 2 bình thấp áp thống nhất quy ước NASA-CALC-L03 (cache `IrsWorkflows-v8`)
+- Mức LL: bình nằm 100 mm; bình đứng Di/4 + 150 mm (trước đây 200 mm, và 100 / 400 mm ở đối chứng SRFC).
+- Đệm hành trình van phao 50 mm (trước đây 150 mm).
+- Vận tốc hơi bình nằm tính trên tiết diện ngang phía trên mặt lỏng (hơi đi dọc bình), thay cho mặt thoáng dây cung × L.
+- Chọn kích thước LPR: ống hồi / hút ướt chỉ cộng phần lỏng (Zivi × 1,2 hệ bơm; 27 % tràn dịch; 0 % DX) thay cho
+  100 % thể tích ống; chiều cao trong bình đứng = thân + Di/2; bình phải đạt mức phao L03
+  (HHL + đệm ≤ MaxSC, vận tốc ≤ c_ASHRAE), không đạt thì tăng Di.
+- 4 mức phao hiển thị của LPR lấy theo L03 (trùng phép đối chứng PP1); t_HL / t_HHL chỉ còn dùng để chọn thể tích bình.
+
 ## [1.4.2] — 2026-12-08
 
 ### Changed — Trạm 2 mức phao theo thể tích như NASA-CALC-L03 (cache `IrsWorkflows-v7`)
