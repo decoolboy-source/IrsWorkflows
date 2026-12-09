@@ -1484,8 +1484,8 @@ NS.i18n = (function(){
     kwPerUnit:{vi:'kW/máy',en:'kW/unit'}, noteLbl:{vi:'Ghi chú',en:'Note'}, reserveFuture:{vi:'Dự phòng/Tương lai',en:'Reserve/Future'},
     invalidAtTe:{vi:'(không hợp lệ ở Te này)',en:'(invalid at this Te)'},
     kpiQact2:{vi:'Q thực nén',en:'Q actual'}, kpiPelComp:{vi:'P điện máy nén',en:'Compressor electrical P'},
-    kpiQoil:{vi:'Q_oil giải nhiệt',en:'Q_oil rejection'}, qoilPiston:{vi:'(+ vào Qk, piston)',en:'(+ into Qk, piston)'},
-    qoilScrew:{vi:'(− khỏi Qk, trục vít)',en:'(− out of Qk, screw)'}, kpiQR2:{vi:'Qk thải ngưng tụ',en:'Qk condenser heat rejection'},
+    kpiQoil:{vi:'Q_oil giải nhiệt',en:'Q_oil rejection'}, qoilPiston:{vi:'(đã gồm trong Qk)',en:'(included in Qk)'},
+    qoilScrew:{vi:'(− khỏi Qđẩy booster, cộng vào dàn ngưng)',en:'(− out of booster discharge, added to condenser)'}, kpiQR2:{vi:'Qk thải ngưng tụ',en:'Qk condenser heat rejection'},
     compConfig:{vi:'Cấu hình máy nén',en:'Compressor Configuration'}, btnAddCompGroup:{vi:'+ Thêm cụm máy nén',en:'+ Add Compressor Group'},
     kpiQRreq:{vi:'Q ngưng yêu cầu (∑Qk)',en:'Condenser Q required (∑Qk)'}, kpiQRact:{vi:'Q ngưng thực tế (dàn)',en:'Condenser Q actual'},
     kpiDiff:{vi:'Chênh lệch',en:'Difference'},
@@ -2544,9 +2544,11 @@ function runCalc(){
       Pe_comp=Math.max(0,Pe_comp);
     }
 
-    // Giữ lại etaV cho display/thông tin đường ống
+    // λ tương đương theo kiểu máy — như NASA-CALC-L02 Nhap_ThamSo Bảng 1 (hiệu chỉnh từ phần mềm
+    // MYCOM, anh Đệ chốt 02/12/2026; D142): 1 cấp 0,96; 1 cấp + eco 1,02; 2 cấp 1,08; Booster 1,03.
+    // Chỉ dùng hiển thị/sơ tính; Qact vẫn quy đổi từ catalogue hãng.
     const Pi=Pdis/Pe;
-    const etaV=Math.max(0.55,0.97-0.034*Pi);
+    const etaV = isBooster ? 1.03 : is2Stage ? 1.08 : hasEco ? 1.02 : 0.96;
     // mDot từ Qact (ngược từ Qact → mDot, dùng cho ống và bình)
     const mDot=qo>0?Qact/qo:0;
     const dev=Qreq>0?((Qact-Qreq)/Qreq)*100:0;
@@ -2562,7 +2564,9 @@ function runCalc(){
     //   bị lấy ra ngoài trước khi hơi vào dàn ngưng/tầng kế tiếp).
     // Máy PISTON: dầu không tách riêng, nhiệt dầu vẫn nằm trong dòng hơi nén
     //   → Qk = Qact + Pe_comp + Qoil_piston (CỘNG, như công thức cũ — không đổi).
-    const QkStation = Qact + Pe_comp - qOilStation_screw + qOilStation_piston;
+    // Như NASA-CALC-L02 Calc_MayNen W27 (D142): máy chạy Booster Qđẩy = Qo + Pe − Qoil (dầu giải
+    // nhiệt riêng, không vào bình trung gian); máy khác Qc = Qo + Pe (nhiệt dầu về dàn ngưng/TS).
+    const QkStation = isBooster ? (Qact + Pe_comp - qOilStation) : (Qact + Pe_comp);
     if(isBooster){
       boosterHeatTotal += QkStation;
       mDot_liquid_booster += mDot;
@@ -2623,7 +2627,7 @@ function runCalc(){
     Qact_hs=Math.max(0,Qact_hs);
     Pe_comp_hs=Math.max(0,Pe_comp_hs);
     const mDot_hs=qo_hs>0?Qact_hs/qo_hs:0;
-    const QkHS=Qact_hs+Pe_comp_hs-qOilHS_screw+qOilHS_piston;
+    const QkHS=Qact_hs+Pe_comp_hs; // như L02 W27: máy tầm cao Qc = Qo + Pe
     const dev_hs=QreqHS>0?((Qact_hs-QreqHS)/QreqHS)*100:0;
     const Vh_hs=rhoV_hs>0?mDot_hs/rhoV_hs*3600:0;
     cSt[hsIdx]={...hs,active:true,Qreq:QreqHS,Qact:Qact_hs,Pe_comp:Pe_comp_hs,QR:QkHS,
@@ -2655,7 +2659,10 @@ function runCalc(){
   // Cộng lại ĐÚNG 1 LẦN DUY NHẤT phần nhiệt dầu máy trục vít — vì dầu vẫn cần giải nhiệt
   // (qua dàn ngưng/TS chung), chỉ là tách dòng riêng trước khi hòa vào dòng hơi nén chính.
   // Không cộng lại Qoil_piston vì đã nằm sẵn trong Qk_nén (không tách dòng).
-  const totalQR=totalQk_nen+totalQoil_screw;
+  // Như NASA-CALC-L02 Calc_MayNen W24: ∑Qc máy không booster + ∑Qoil máy booster
+  // (Qđẩy booster đã là tải của máy tầm cao, trừ ra để không tính hai lần).
+  const totalQoil_booster=cSt.filter(s=>s.active && s.isBooster).reduce((a,s)=>a+(s.qOilStation||0),0);
+  const totalQR=totalQk_nen+totalQoil_booster;
 
   // Condenser — hiệu chỉnh theo approach temperature (gần với CTI Std 201 hơn)
   const condCalc=condGroups.map(cg=>{
@@ -2694,7 +2701,7 @@ function runCalc(){
   const massBalanceOk = Math.abs(massBalanceDiff) < 15; // ngưỡng audit — khớp dev% chuẩn của hệ thống
 
   calcState = {Tc,Tsh,Twb,Pc,cSt,totalQreq,totalQact,totalPe,totalPel,totalQoil,totalQR,
-        totalQk_nen,totalQoil_screw,totalQoil_piston,
+        totalQk_nen,totalQoil_screw,totalQoil_piston,totalQoil_booster,
         totalFanPwr,totalPumpPwr,totalPowerAll,cop,condCalc,totalCondQ,boosterHeatTotal,
         activeBoosters,
         massBalance:{
@@ -3060,7 +3067,7 @@ function renderCompMatch(){
         <div class="kpi purple" style="padding:6px 8px">
           <div class="kpi-lbl">${D('kpiQoil')}</div>
           <div class="kpi-val mono" style="font-size:14px">${(s.qOilStation||0).toFixed(0)}</div>
-          <div class="kpi-unit">kW ${(s.qOilStation_piston||0)>0?D('qoilPiston'):D('qoilScrew')}</div>
+          <div class="kpi-unit">kW ${s.isBooster?D('qoilScrew'):D('qoilPiston')}</div>
         </div>
         <div class="kpi amber" style="padding:6px 8px">
           <div class="kpi-lbl">${D('kpiQR2')}</div>
@@ -3449,14 +3456,12 @@ function runAudit(){
     r+=`   ∑ P điện máy nén:   ${totalPe.toFixed(1)} kW\n`;
     r+=`   ∑ P điện thiết bị:  ${totalPel.toFixed(1)} kW\n\n`;
     r+=`   ── CÂN BẰNG NĂNG LƯỢNG THEO KIỂU BÔI TRƠN MÁY NÉN ──\n`;
-    r+=`   Máy TRỤC VÍT: dầu tách + giải nhiệt riêng (mạch TS/Oil Cooler độc lập)\n`;
-    r+=`     → Qk từng tầng = Qo + Ne − Qoil_trục_vít (TRỪ khỏi dòng hơi nén)\n`;
-    r+=`   Máy PISTON: dầu không tách riêng, vẫn nằm trong dòng hơi nén\n`;
-    r+=`     → Qk từng tầng = Qo + Ne + Qoil_piston (CỘNG vào dòng hơi nén)\n\n`;
-    r+=`   ∑ Q_oil máy trục vít (giải nhiệt riêng): ${totalQoil_screw.toFixed(1)} kW\n`;
-    r+=`   ∑ Q_oil máy piston (trong dòng hơi nén): ${totalQoil_piston.toFixed(1)} kW\n`;
-    r+=`   ∑ Qk_nén toàn hệ thống (=Qk tầm cao+Qk 2-cấp+Qk 1-cấp): ${totalQk_nen.toFixed(1)} kW\n`;
-    r+=`   ∑ Qk_dàn ngưng tổng (=Qk_nén + ΣQoil_trục_vít):        ${totalQR.toFixed(1)} kW\n`;
+    r+=`   Theo NASA-CALC-L02 Calc_MayNen (W27, W24):\n`;
+    r+=`     → Máy tầm cao, 2 cấp, 1 cấp: Qc = Qo + Ne (nhiệt dầu về dàn ngưng/TS)\n`;
+    r+=`     → Máy Booster: Qđẩy = Qo + Ne − Qoil (vào bình trung gian, là tải máy tầm cao)\n\n`;
+    r+=`   ∑ Q_oil máy booster (cộng về dàn ngưng): ${(calcState.totalQoil_booster||0).toFixed(1)} kW\n`;
+    r+=`   ∑ Qc máy không booster (=tầm cao + 2 cấp + 1 cấp): ${totalQk_nen.toFixed(1)} kW\n`;
+    r+=`   ∑ Qk dàn ngưng tổng (=∑Qc + ∑Qoil booster):        ${totalQR.toFixed(1)} kW\n`;
     r+=`   COP hệ thống:       ${totalPe>0?(totalQreq/totalPe).toFixed(2):'—'}\n\n`;
     r+=`B. TRẠM PHỤ TẢI — MATCHING MÁY NÉN\n`;
     cSt.forEach(s=>{
@@ -3468,7 +3473,7 @@ function runAudit(){
       r+=`      Te = ${s.Te}°C  |  Chu trình: ${s.cycle.toUpperCase()}\n`;
       r+=`      Pe = ${(s.Pe_abs||0).toFixed(3)} MPa  |  Rc = ${rcVal.toFixed(2)}${rcWarn}\n`;
       r+=`      Q_req = ${(s.Qreq||0).toFixed(1)} kW  |  Q_act = ${(s.Qact||0).toFixed(1)} kW  |  Δ = ${(s.dev||0).toFixed(1)}%  →  ${sts}\n`;
-      const oilNote = (s.qOilStation_piston||0)>0 ? `(+${(s.qOilStation_piston||0).toFixed(1)}kW piston cộng vào Qk)` : `(−${(s.qOilStation_screw||0).toFixed(1)}kW trục vít trừ khỏi Qk)`;
+      const oilNote = s.isBooster ? `(trừ khỏi Qđẩy, cộng về dàn ngưng)` : `(đã gồm trong Qk)`;
       r+=`      P_el_MN = ${(s.Pe_comp||0).toFixed(1)} kW  |  Q_oil = ${(s.qOilStation||0).toFixed(1)} kW ${oilNote}  |  Qk = ${(s.QR||0).toFixed(1)} kW\n\n`;
     });
     // Kiểm toán bình áp lực (cơ bền, mác thép, mức phao) đã dời hẳn sang

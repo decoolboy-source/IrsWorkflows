@@ -6,6 +6,16 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.4.4] — 2026-12-09
+
+### Changed — Trạm 1 và Trạm 3 thống nhất hệ số với NASA-CALC L02, L04 (cache `IrsWorkflows-v9`, D142)
+- Trạm 1: λ tương đương theo kiểu máy như L02 Nhap_ThamSo Bảng 1 (1 cấp 0,96; 1 cấp + eco 1,02; 2 cấp 1,08;
+  Booster 1,03), thay cho ηv = 0,97 − 0,034·π (chỉ hiển thị, Qact vẫn quy đổi từ catalogue).
+- Trạm 1: nhiệt thải như L02 Calc_MayNen W27, W24: máy Booster Qđẩy = Qo + Pe − Qoil; máy khác Qc = Qo + Pe;
+  tổng dàn ngưng = ∑Qc máy không booster + ∑Qoil máy booster (bỏ cách cộng/trừ theo kiểu bôi trơn).
+- Trạm 3: hệ số thử thủy lực mặc định 1,3 (trước 1,5); danh mục tôn mặc định 4–30 mm như L04
+  (chỉ áp cho cơ sở dữ liệu mới); nắp tự chọn ≥ T vỏ + 2 mm.
+
 ## [1.4.3] — 2026-12-08
 
 ### Changed — Trạm 2 bình thấp áp thống nhất quy ước NASA-CALC-L03 (cache `IrsWorkflows-v8`)
