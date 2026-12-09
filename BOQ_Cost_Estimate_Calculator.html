@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOQ & Cost Estimate — Trạm 4</title>
+<title>Trạm 4 · Khái toán chi phí — IRS</title>
 <style>
 :root{
   --bg0:#020617;--bg1:#0f172a;--bg2:#1e293b;--bg3:#334155;
@@ -45,30 +45,30 @@ body{font-family:'Inter',sans-serif;background:var(--bg0);color:var(--t1);font-s
   .tab-bar{overflow-x:auto;flex-wrap:nowrap}
   .tab-btn{white-space:nowrap;padding:8px 10px;min-height:40px}
   .topbar-right{gap:4px}
-  .topbar-right .btn{padding:6px 8px;font-size:9.5px}
+  .topbar-right .btn{padding:6px 8px;font-size:13px}
   .btn,button{min-height:40px}
-  table{font-size:10px}
+  table{font-size:13px}
   .eq-table select,.eq-table input{min-width:0}
 }
 @media (max-width: 420px){
   .kpi-grid{grid-template-columns:1fr !important}
-  .topbar-title{font-size:12px}
+  .topbar-title{font-size:13px}
 }
 .topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg1);border-bottom:1px solid var(--border)}
-.topbar-title{font-size:14px;font-weight:700;color:var(--green)}
-.topbar-sub{font-size:10px;color:var(--t3);margin-left:4px}
-.topbar-badge{padding:3px 8px;border-radius:4px;background:var(--green2);border:1px solid rgba(16,185,129,.3);color:var(--green);font-size:9px;font-weight:700;letter-spacing:.06em}
+.topbar-title{font-size:15px;font-weight:700;color:var(--t1)}
+.topbar-sub{font-size:13px;color:var(--t3);margin-left:4px}
+.topbar-badge{padding:3px 8px;border-radius:4px;background:var(--green2);border:1px solid rgba(16,185,129,.3);color:var(--green);font-size:13px;font-weight:700;letter-spacing:.06em}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .sidebar{background:var(--bg1);border-right:1px solid var(--border);overflow-y:auto;padding:12px}
 .main{overflow-y:auto;padding:16px;background:var(--bg0)}
-.sec-title{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
 .sec-title.green{color:var(--green)}
 .field{margin-bottom:8px}
-.flabel{font-size:9px;color:var(--t2);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-input[type=number],input[type=text],select{width:100%;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:5px;color:var(--t1);font-size:11px;outline:none}
+.flabel{font-size:13px;color:var(--t2);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+input[type=number],input[type=text],select{width:100%;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:5px;color:var(--t1);font-size:13px;outline:none}
 input:focus,select:focus{border-color:var(--green)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.btn{padding:7px 12px;border-radius:6px;border:none;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn{padding:7px 12px;border-radius:6px;border:none;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn-green{background:var(--green2);border:1px solid var(--green);color:var(--green)}
 .btn-green:hover{background:rgba(16,185,129,.22)}
 .btn-cyan{background:var(--cyan3);border:1px solid var(--cyan2);color:var(--cyan)}
@@ -79,7 +79,7 @@ input:focus,select:focus{border-color:var(--green)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px}
 .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.card-hdr-title{font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.card-hdr-title{font-size:13px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .kpi{padding:12px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);text-align:center}
 .kpi.green{border-color:var(--green);background:var(--green2)}
@@ -87,30 +87,30 @@ input:focus,select:focus{border-color:var(--green)}
 .kpi.amber{border-color:var(--amber);background:var(--amber2)}
 .kpi.violet{border-color:var(--violet);background:var(--violet2)}
 .kpi.red{border-color:var(--red);background:var(--red2)}
-.kpi-lbl{font-size:9px;color:var(--t2);margin-bottom:4px;font-weight:600}
+.kpi-lbl{font-size:13px;color:var(--t2);margin-bottom:4px;font-weight:600}
 .kpi-val{font-size:19px;font-weight:800;font-family:'JetBrains Mono',monospace}
-.kpi-unit{font-size:9px;color:var(--t3);margin-top:2px}
+.kpi-unit{font-size:13px;color:var(--t3);margin-top:2px}
 .twrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
-table{width:100%;border-collapse:collapse;font-size:11px}
-th{padding:7px 10px;background:var(--bg2);color:var(--t2);font-weight:700;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:7px 10px;background:var(--bg2);color:var(--t2);font-weight:700;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 td{padding:6px 10px;border-top:1px solid var(--border);vertical-align:middle}
 tr:hover td{background:rgba(255,255,255,.015)}
 .r{text-align:right}.c{text-align:center}
-td input,td select{background:var(--bg0);border:1px solid var(--border);border-radius:5px;font-size:10.5px;padding:4px 6px;color:var(--t1)}
+td input,td select{background:var(--bg0);border:1px solid var(--border);border-radius:5px;font-size:13px;padding:4px 6px;color:var(--t1)}
 td input.qty{width:56px;text-align:center}
 td input.price{width:100px;text-align:right}
 .amount{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--t1)}
-.src-tag{font-size:8px;padding:1px 6px;border-radius:999px;font-weight:700;letter-spacing:.03em}
+.src-tag{font-size:13px;padding:1px 6px;border-radius:999px;font-weight:700;letter-spacing:.03em}
 .src-manual{background:var(--bg3);color:var(--t3)}
 .src-rdn3{background:var(--cyan3);color:var(--cyan);border:1px solid rgba(6,182,212,.3)}
 .src-cshl{background:var(--violet2);color:var(--violet);border:1px solid rgba(167,139,250,.3)}
 .src-vessel{background:var(--amber2);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
 .rm-btn{background:none;border:none;color:var(--t3);cursor:pointer;font-size:13px;padding:3px}
 .rm-btn:hover{color:var(--red)}
-.add-row-btn{margin-top:8px;padding:7px 14px;border-radius:7px;border:1.5px dashed rgba(16,185,129,.4);background:transparent;color:var(--green);font-size:10.5px;font-weight:700;cursor:pointer}
+.add-row-btn{margin-top:8px;padding:7px 14px;border-radius:7px;border:1.5px dashed rgba(16,185,129,.4);background:transparent;color:var(--green);font-size:13px;font-weight:700;cursor:pointer}
 .add-row-btn:hover{background:var(--green2)}
 .tab-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
-.tab-btn{padding:9px 14px;font-size:11px;font-weight:700;color:var(--t3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab-btn{padding:9px 14px;font-size:13px;font-weight:700;color:var(--t3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab-btn.active{color:var(--green);border-color:var(--green)}
 .tab-btn:hover:not(.active){color:var(--t1)}
 .tab-pane{display:none}.tab-pane.active{display:block}
@@ -120,16 +120,16 @@ td input.price{width:100px;text-align:right}
 .modal{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px;max-width:640px;width:92%;max-height:82vh;overflow-y:auto}
 .modal h3{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--green)}
 .modal-actions{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
-.banner{padding:9px 12px;border-radius:7px;font-size:10.5px;margin-bottom:10px}
+.banner{padding:9px 12px;border-radius:7px;font-size:13px;margin-bottom:10px}
 .banner.info{background:var(--cyan3);border:1px solid rgba(6,182,212,.3);color:var(--cyan)}
 .banner.warn{background:var(--amber2);border:1px solid rgba(245,158,11,.3);color:var(--amber)}
 .toast-wrap{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:6px;z-index:200}
-.toast{padding:8px 14px;border-radius:7px;font-size:11px;font-weight:600;max-width:340px}
+.toast{padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;max-width:340px}
 .toast.ok{background:#065f46;border:1px solid var(--green);color:var(--green)}
 .toast.err{background:#7f1d1d;border:1px solid var(--red);color:var(--red)}
 .toast.warn{background:#78350f;border:1px solid var(--amber);color:var(--amber)}
 .bignum{font-size:38px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-.02em}
-.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:10.5px}
+.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:13px}
 .pie-legend .dot{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:6px}
 
 /* ═══════════════════════════════════════════════════════════════
@@ -139,7 +139,7 @@ td input.price{width:100px;text-align:right}
    ═══════════════════════════════════════════════════════════════ */
 
 /* Gate badge PASS/WARN/FAIL/NOT_EVALUATED — 1 chuẩn duy nhất theo CONTRACT */
-.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .gate-badge.pass{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399}
 .gate-badge.warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24}
 .gate-badge.fail{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fb7185}
@@ -147,27 +147,29 @@ td input.price{width:100px;text-align:right}
 
 /* KPI card chuẩn — alias, tương thích ngược với .kpi/.summary-card đang có */
 .kpi-std{padding:11px 13px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--bg2,#1e293b);text-align:center}
-.kpi-std .kpi-std-lbl{font-size:9px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi-std .kpi-std-lbl{font-size:13px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .kpi-std .kpi-std-val{font-size:17px;font-weight:800;font-family:var(--mono,'JetBrains Mono',monospace)}
-.kpi-std .kpi-std-unit{font-size:9px;color:var(--t3,#64748b);margin-top:2px}
+.kpi-std .kpi-std-unit{font-size:13px;color:var(--t3,#64748b);margin-top:2px}
 
 /* Nút primary chuẩn — alias cho .btn-cyan/.btn-primary, dùng để bất kỳ app nào cũng gọi được */
-.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn-std-primary:hover{background:rgba(34,211,238,.2)}
 .langbtn.active{border-color:var(--cyan2);background:var(--cyan3);color:var(--cyan)}
 
 </style>
+<link rel="stylesheet" href="assets/nasa-ui/irs-theme.css">
+<script src="assets/nasa-ui/nasa-ui.js"></script>
+<script src="assets/nasa-ui/irs-station.js"></script>
 </head>
 <body>
 <div class="app">
 <div class="topbar">
   <button class="hamburger" id="hamburgerBtn" onclick="AppBOQ.ui.toggleSidebar()">☰</button>
-  <span class="topbar-title" id="t_topTitle">BOQ &amp; Cost Estimate</span>
+  <span class="topbar-title" id="t_topTitle">Trạm 4 · Khái toán chi phí</span>
   <span class="topbar-sub" id="t_topSub">Trạm 4 — Khái toán chi phí đầu tư &amp; vận hành</span>
-  <span class="topbar-badge">TRẠM 6 / 6</span>
   <div class="topbar-right">
-    <button class="btn btn-cyan" onclick="AppBOQ.handoff.openImportModal()"><i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnImportTop">Nhập từ trạm trước</span></button>
-    <button class="btn btn-outline" onclick="AppBOQ.report.exportPDF()"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> <span id="t_btnPrint">Xuất PDF</span></button>
+    <button class="btn btn-cyan" onclick="AppBOQ.handoff.openImportModal()"><i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportTop">Nhận từ Trạm 1/3</span></button>
+    <button class="btn btn-outline" onclick="AppBOQ.report.exportPDF()"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> <span id="t_btnPrint">Báo cáo PDF</span></button>
   </div>
 </div>
 
@@ -182,8 +184,8 @@ td input.price{width:100px;text-align:right}
   <div class="field"><div class="flabel" id="t_lblProjectName">Tên dự án</div><input type="text" id="projectName" value="Dự án chưa đặt tên" oninput="AppBOQ.calc.run()"></div>
   <div class="field"><div class="flabel" id="t_lblCustomer">Khách hàng</div><input type="text" id="customerName"></div>
 
-  <div class="sec-title green"><i data-lucide="link-2" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập từ trạm trước</span></div>
-  <button class="btn btn-cyan btn-full" onclick="AppBOQ.handoff.openImportModal()" style="margin-bottom:10px"><i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnImportSide">Nhập dữ liệu (RDN3 / Vessel)</span></button>
+  <div class="sec-title green"><i data-lucide="inbox" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhận từ Trạm 1/3</span></div>
+  <button class="btn btn-cyan btn-full" onclick="AppBOQ.handoff.openImportModal()" style="margin-bottom:10px"><i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportSide">Nhận dữ liệu</span></button>
   <div id="handoffBanner" style="display:none;margin-bottom:10px"></div>
 
   <div class="sec-title" id="t_secOpex">Thông số OPEX</div>
@@ -235,14 +237,14 @@ td input.price{width:100px;text-align:right}
   <div class="modal">
     <h3><i data-lucide="link-2" class="w-4 h-4"></i> <span id="t_modalImportTitle">Nhập dữ liệu từ trạm trước</span></h3>
     <div id="importStep1">
-      <p style="font-size:11px;color:var(--t2);margin-bottom:10px" id="t_modalImportDesc">Dán JSON đã xuất từ <strong>RefrigDesignNH3</strong> (máy nén/dàn ngưng/điện/thiết bị phụ tải) hoặc <strong>NH3 Vessel Calculator</strong> (bình áp lực). Có thể nhập nhiều lần từ nhiều trạm khác nhau.</p>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:10px" id="t_modalImportDesc">Dán JSON đã xuất từ <strong>RefrigDesignNH3</strong> (máy nén/dàn ngưng/điện/thiết bị phụ tải) hoặc <strong>NH3 Vessel Calculator</strong> (bình áp lực). Có thể nhập nhiều lần từ nhiều trạm khác nhau.</p>
       <div style="display:flex;gap:8px;margin-bottom:8px">
         <button class="btn btn-cyan" style="flex:1" onclick="AppBOQ.handoff.pasteClipboard()"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> <span id="t_btnPaste">Dán từ Clipboard</span></button>
         <label class="btn btn-outline" style="flex:1;justify-content:center;cursor:pointer"><i data-lucide="folder-open" class="w-3.5 h-3.5"></i> <span id="t_btnChooseFile">Chọn File JSON</span>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="AppBOQ.handoff.loadFile(this)">
         </label>
       </div>
-      <textarea id="importJson" placeholder="Dán JSON ở đây..." data-i18n-placeholder="t_importPlaceholder" style="width:100%;height:130px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--t1);padding:8px;font-family:monospace;font-size:10px;resize:vertical"></textarea>
+      <textarea id="importJson" placeholder="Dán JSON ở đây..." data-i18n-placeholder="t_importPlaceholder" style="width:100%;height:130px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--t1);padding:8px;font-family:monospace;font-size:13px;resize:vertical"></textarea>
       <div id="importErr" style="display:none;margin-top:6px" class="banner warn"></div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="AppBOQ.ui.closeModal('modalImport')" id="t_btnClose">Đóng</button>
@@ -794,10 +796,10 @@ const _state = {
 // ── I18N — nhãn tĩnh (id="t_xxx") + DICT cho text sinh động trong JS ──
 const I18N = {
   vi: {
-    t_topTitle:'BOQ & Cost Estimate', t_topSub:'Trạm 4 — Khái toán chi phí đầu tư & vận hành',
-    t_btnImportTop:'Nhập từ trạm trước', t_btnPrint:'Xuất PDF',
+    t_topTitle:'Trạm 4 · Khái toán chi phí', t_topSub:'Trạm 4 — Khái toán chi phí đầu tư & vận hành',
+    t_btnImportTop:'Nhận từ Trạm 1/3', t_btnPrint:'Báo cáo PDF',
     t_secProject:'Thông tin dự án', t_lblProjectName:'Tên dự án', t_lblCustomer:'Khách hàng',
-    t_secImport:'Nhập từ trạm trước', t_btnImportSide:'Nhập dữ liệu (RDN3 / Vessel)',
+    t_secImport:'Nhận từ Trạm 1/3', t_btnImportSide:'Nhận dữ liệu',
     t_secOpex:'Thông số OPEX', t_lblElecPrice:'Giá điện (VNĐ/kWh)', t_lblRunH:'Giờ chạy/ngày',
     t_lblLF:'Hệ số tải', t_lblMaintPct:'Bảo trì (%CAPEX/năm)', t_lblYears:'Số năm dự phóng',
     t_secContingency:'Hệ số dự phòng', t_lblContingencyPct:'Chi phí phát sinh/dự phòng (%CAPEX)', t_lblVat:'VAT (%)',
@@ -809,10 +811,10 @@ const I18N = {
     t_importPlaceholder:'Dán JSON ở đây...'
   },
   en: {
-    t_topTitle:'BOQ & Cost Estimate', t_topSub:'Station 4 — Investment & Operating Cost Estimate',
-    t_btnImportTop:'Import from previous station', t_btnPrint:'Export PDF',
+    t_topTitle:'Station 4 · Cost estimate', t_topSub:'Station 4 — Investment & Operating Cost Estimate',
+    t_btnImportTop:'Receive from Station 1/3', t_btnPrint:'PDF report',
     t_secProject:'Project Information', t_lblProjectName:'Project name', t_lblCustomer:'Customer',
-    t_secImport:'Import from previous station', t_btnImportSide:'Import data (RDN3 / Vessel)',
+    t_secImport:'Receive from Station 1/3', t_btnImportSide:'Receive data',
     t_secOpex:'OPEX Parameters', t_lblElecPrice:'Electricity price (VND/kWh)', t_lblRunH:'Run hours/day',
     t_lblLF:'Load factor', t_lblMaintPct:'Maintenance (%CAPEX/year)', t_lblYears:'Projection years',
     t_secContingency:'Contingency Factor', t_lblContingencyPct:'Contingency (%CAPEX)', t_lblVat:'VAT (%)',
@@ -981,13 +983,13 @@ function renderCategoryTable(category){
   const rowsHtml = rows.map(function(it){
     return '<tr>' +
       '<td>'+srcTag(it.source)+'</td>' +
-      '<td><input type="text" value="'+(it.origin||'').replace(/"/g,'&quot;')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'origin\',this.value)" style="width:70px;font-size:9.5px;color:var(--t3)" placeholder="—"></td>' +
+      '<td><input type="text" value="'+(it.origin||'').replace(/"/g,'&quot;')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'origin\',this.value)" style="width:70px;font-size:13px;color:var(--t3)" placeholder="—"></td>' +
       '<td><input type="text" value="'+(it.name||'').replace(/"/g,'&quot;')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'name\',this.value)" style="width:200px"></td>' +
       '<td><input type="number" class="qty" value="'+it.qty+'" min="0" step="1" onchange="AppBOQ.updateItem(\''+it.id+'\',\'qty\',this.value)"></td>' +
       '<td><input type="text" value="'+(it.unit||'')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'unit\',this.value)" style="width:56px;text-align:center"></td>' +
       '<td><input type="number" class="price" value="'+it.unitPrice+'" min="0" step="1000" onchange="AppBOQ.updateItem(\''+it.id+'\',\'unitPrice\',this.value)"></td>' +
       '<td class="r amount">'+_fmtVND(it.qty*it.unitPrice)+'</td>' +
-      '<td><input type="text" value="'+(it.note||'').replace(/"/g,'&quot;')+'" placeholder="'+_D('placeholderNote')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'note\',this.value)" style="width:120px;font-size:9.5px;color:var(--t3)"></td>' +
+      '<td><input type="text" value="'+(it.note||'').replace(/"/g,'&quot;')+'" placeholder="'+_D('placeholderNote')+'" onchange="AppBOQ.updateItem(\''+it.id+'\',\'note\',this.value)" style="width:120px;font-size:13px;color:var(--t3)"></td>' +
       '<td><button class="rm-btn" onclick="AppBOQ.removeItem(\''+it.id+'\')" title="'+_D('titleDelete')+'">✕</button></td>' +
     '</tr>';
   }).join('');
@@ -996,7 +998,7 @@ function renderCategoryTable(category){
     '<div class="mono" style="font-size:13px;font-weight:800;color:'+meta.color+'">'+_fmtVND(total)+' VNĐ</div></div>' +
     (rows.length ?
       '<div class="twrap"><table><thead><tr><th>'+_D('colSource')+'</th><th>'+_D('colOrigin')+'</th><th>'+_D('colItemName')+'</th><th class="c">'+_D('colQty')+'</th><th class="c">'+_D('colUnit')+'</th><th class="r">'+_D('colUnitPrice')+'</th><th class="r">'+_D('colAmount')+'</th><th>'+_D('colNote')+'</th><th></th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
-      : '<div style="text-align:center;padding:16px;color:var(--t3);font-size:11px;border:1.5px dashed var(--border);border-radius:8px">'+_D('noItems')+'</div>') +
+      : '<div style="text-align:center;padding:16px;color:var(--t3);font-size:13px;border:1.5px dashed var(--border);border-radius:8px">'+_D('noItems')+'</div>') +
     '<button class="add-row-btn" onclick="AppBOQ.addItem(\''+category+'\',\'\',1,\''+(category==='piping'?_D('unitM'):category==='labor'?_D('unitLabor'):_D('unitSet'))+'\',0,\'manual\',\'\');AppBOQ.calc.run()">'+_D('btnAddItem')+'</button>' +
   '</div>';
 }
@@ -1072,7 +1074,7 @@ const calc = {
 
     const barsHtml = rows.map(function(r){
       return '<div style="margin-bottom:8px">' +
-        '<div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px">' +
         '<span><span class="dot" style="background:'+r.meta.color+'"></span>'+_L(r.meta.label)+'</span>' +
         '<span class="mono">'+_fmtVND(r.val)+' ('+r.pct.toFixed(1)+'%)</span></div>' +
         '<div style="height:8px;border-radius:4px;background:var(--bg3);overflow:hidden">' +
@@ -1143,9 +1145,9 @@ const calc = {
       '<div class="kpi violet"><div class="kpi-lbl">'+_D('maintYear')+'</div><div class="kpi-val">'+_fmtVND(maintYear)+'</div><div class="kpi-unit">VNĐ</div></div>' +
       '</div>' +
       '<div style="text-align:center;padding:20px;background:var(--green2);border:1px solid var(--green);border-radius:12px;margin-bottom:14px">' +
-      '<div style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:6px">'+_D('totalOpexYear')+'</div>' +
+      '<div style="font-size:13px;color:var(--green);font-weight:700;margin-bottom:6px">'+_D('totalOpexYear')+'</div>' +
       '<div class="bignum" style="color:var(--green)">'+_fmtVND(totalOpexYear)+'</div>' +
-      '<div style="font-size:11px;color:var(--green);opacity:.85;margin-top:6px">'+_D('paybackNote')+': <strong>'+payback.toFixed(1)+' '+_D('years')+'</strong> ('+_D('basedOnCapex')+' = '+_fmtVND(capex)+')</div></div>' +
+      '<div style="font-size:13px;color:var(--green);opacity:.85;margin-top:6px">'+_D('paybackNote')+': <strong>'+payback.toFixed(1)+' '+_D('years')+'</strong> ('+_D('basedOnCapex')+' = '+_fmtVND(capex)+')</div></div>' +
       (items.length ? '<div class="card"><div class="card-hdr"><div class="card-hdr-title">'+_D('elecDetailTitle')+'</div></div>' +
       '<div class="twrap"><table><thead><tr><th>'+_D('colEquipment')+'</th><th class="r">kW</th><th class="r">%</th><th class="r">'+_D('elecCostYear')+'</th></tr></thead><tbody>'+rowsHtml+
       '<tr class="cat-total-row"><td>'+_D('colTotal')+'</td><td class="r mono">'+totalKW.toFixed(1)+'</td><td class="r">100%</td><td class="r amount">'+_fmtVND(costYear)+'</td></tr></tbody></table></div></div>' : '') +
@@ -1315,7 +1317,7 @@ function renderCapexOpexChart(capex, opexYear, years){
     grid += '<text x="'+(padL-6)+'" y="'+(gy+3).toFixed(1)+'" font-size="8" fill="#64748b" text-anchor="end">'+_fmtVND(val)+'</text>';
   }
   return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto"><g>'+grid+bars+'</g></svg>' +
-    '<div style="display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:10px">' +
+    '<div style="display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:13px">' +
     '<span><span class="dot" style="background:#f59e0b"></span>'+_D('capexInitial')+'</span>' +
     '<span><span class="dot" style="background:#10b981"></span>'+_D('opexCum')+'</span></div>';
 }
@@ -1361,7 +1363,7 @@ const handoff = {
     if(bundle.stages.load && bundle.stages.load.equipment){
       const eq = bundle.stages.load.equipment;
       count += eq.length;
-      previewHtml += '<div style="font-size:11px;font-weight:700;color:var(--violet);margin:8px 0 4px">'+_D('fromCSHL')+eq.length+' '+_D('deviceUnit')+' <span style="font-weight:400;color:var(--t3)">'+_D('oldFormat')+'</span></div>';
+      previewHtml += '<div style="font-size:13px;font-weight:700;color:var(--violet);margin:8px 0 4px">'+_D('fromCSHL')+eq.length+' '+_D('deviceUnit')+' <span style="font-weight:400;color:var(--t3)">'+_D('oldFormat')+'</span></div>';
       previewHtml += '<div class="twrap" style="margin-bottom:10px"><table><thead><tr><th>'+_D('colName')+'</th><th class="r">Q (kW)</th><th class="r">'+_D('colElec')+'</th></tr></thead><tbody>' +
         eq.map(function(e){ return '<tr><td>'+e.name+'</td><td class="r mono">'+(e.Q_selected||0).toFixed(1)+'</td><td class="r mono">'+(e.electricalPower_kW||0).toFixed(1)+'</td></tr>'; }).join('') +
         '</tbody></table></div>';
@@ -1370,7 +1372,7 @@ const handoff = {
       const sl = bundle.stages.stationLoads.equipment;
       count += sl.length;
       const CAT_LABEL = {freezer:_D('catFreezer'),evaporator:_D('catEvaporator'),icemaker:_D('catIcemaker'),heatexchanger:_D('catHX')};
-      previewHtml += '<div style="font-size:11px;font-weight:700;color:var(--violet);margin:8px 0 4px">'+_D('fromRDN3Load')+sl.length+_D('loadDeviceNote')+'</div>';
+      previewHtml += '<div style="font-size:13px;font-weight:700;color:var(--violet);margin:8px 0 4px">'+_D('fromRDN3Load')+sl.length+_D('loadDeviceNote')+'</div>';
       previewHtml += '<div class="twrap" style="margin-bottom:10px"><table><thead><tr><th>'+_D('colStation')+'</th><th>'+_D('colDevice')+'</th><th class="c">'+_D('colType')+'</th><th class="r">'+_D('colQty')+'</th><th class="r">'+_D('colQtyEach')+'</th><th class="r">'+_D('colElecEach')+'</th></tr></thead><tbody>' +
         sl.map(function(e){ return '<tr><td>'+e.station+'</td><td>'+(e.brand||'')+' '+(e.model||'')+'</td><td class="c">'+(CAT_LABEL[e.category]||e.category)+'</td><td class="r mono">'+e.qty+'</td><td class="r mono">'+(e.Q_each_kW||0).toFixed(1)+'</td><td class="r mono">'+(e.motorPwr_each_kW||0).toFixed(1)+'</td></tr>'; }).join('') +
         '</tbody></table></div>';
@@ -1379,7 +1381,7 @@ const handoff = {
       const el = bundle.stages.electrical;
       const nComp = (el.compressors||[]).length, nCond = (el.condensers||[]).length;
       count += nComp+nCond;
-      previewHtml += '<div style="font-size:11px;font-weight:700;color:var(--cyan);margin:8px 0 4px">'+_D('fromRDN3Elec')+nComp+_D('compUnit')+nCond+_D('condUnit')+'</div>';
+      previewHtml += '<div style="font-size:13px;font-weight:700;color:var(--cyan);margin:8px 0 4px">'+_D('fromRDN3Elec')+nComp+_D('compUnit')+nCond+_D('condUnit')+'</div>';
       previewHtml += '<div class="twrap" style="margin-bottom:10px"><table><thead><tr><th>'+_D('colEquipment')+'</th><th class="r">'+_D('colElec')+'</th></tr></thead><tbody>' +
         (el.compressors||[]).map(function(c){ return '<tr><td>'+_D('compLabel')+c.brand+' '+c.model+' ×'+c.qty+'</td><td class="r mono">'+c.Pe_kW.toFixed(1)+'</td></tr>'; }).join('') +
         (el.condensers||[]).map(function(c){ return '<tr><td>'+_D('condLabel')+c.model+' ×'+c.qty+'</td><td class="r mono">'+(c.Pel_fans+c.Pel_pumps).toFixed(1)+'</td></tr>'; }).join('') +
@@ -1388,7 +1390,7 @@ const handoff = {
     if(bundle.stages.vesselSizing && bundle.stages.vesselSizing.vessels){
       const vs = bundle.stages.vesselSizing.vessels;
       count += vs.length;
-      previewHtml += '<div style="font-size:11px;font-weight:700;color:var(--amber);margin:8px 0 4px">'+_D('fromVessel')+vs.length+_D('vesselUnit')+'</div>';
+      previewHtml += '<div style="font-size:13px;font-weight:700;color:var(--amber);margin:8px 0 4px">'+_D('fromVessel')+vs.length+_D('vesselUnit')+'</div>';
       previewHtml += '<div class="twrap" style="margin-bottom:10px"><table><thead><tr><th>'+_D('colVessel')+'</th><th class="r">Di (mm)</th><th class="r">L (mm)</th></tr></thead><tbody>' +
         vs.map(function(v){ return '<tr><td>'+v.name+'</td><td class="r mono">'+v.Di+'</td><td class="r mono">'+(v.L_total_mm||v.L)+'</td></tr>'; }).join('') +
         '</tbody></table></div>';
@@ -1397,7 +1399,7 @@ const handoff = {
       this._showErr(_D('errNoImportable'));
       return;
     }
-    previewHtml += '<p style="font-size:10px;color:var(--t3)">'+_D('previewFooterNote')+'</p>';
+    previewHtml += '<p style="font-size:13px;color:var(--t3)">'+_D('previewFooterNote')+'</p>';
     document.getElementById('importPreview').innerHTML = previewHtml;
     ui.renderIcons();
     document.getElementById('importStep1').style.display='none';
@@ -1503,7 +1505,7 @@ const handoff = {
     const el = document.getElementById('handoffBanner');
     if(!_state.handoffBundles.length){ el.style.display='none'; return; }
     el.innerHTML = _state.handoffBundles.map(function(b){
-      return '<div style="padding:6px 8px;border-radius:6px;border:1px solid rgba(16,185,129,.3);background:var(--green2);font-size:9.5px;margin-bottom:4px;display:flex;align-items:center;gap:5px"><i data-lucide="check" class="w-3 h-3" style="flex-shrink:0"></i>'+b.source+' · '+new Date(b.importedAt).toLocaleString('vi-VN')+'</div>';
+      return '<div style="padding:6px 8px;border-radius:6px;border:1px solid rgba(16,185,129,.3);background:var(--green2);font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:5px"><i data-lucide="check" class="w-3 h-3" style="flex-shrink:0"></i>'+b.source+' · '+new Date(b.importedAt).toLocaleString('vi-VN')+'</div>';
     }).join('');
     el.style.display='block';
     ui.renderIcons();

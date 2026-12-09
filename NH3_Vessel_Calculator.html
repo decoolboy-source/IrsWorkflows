@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NH₃ Vessel Calculator — Trạm 2</title>
+<title>Trạm 2 · Chọn cỡ bình NH₃ — IRS</title>
 <style>
 /* ── DESIGN SYSTEM: Pro Dark — đồng bộ QuocDe Engineering Suite ── */
 :root{
@@ -49,36 +49,36 @@ body{font-family:'Inter',sans-serif;background:var(--bg0);color:var(--t1);font-s
   .kpi-grid{grid-template-columns:repeat(2,1fr) !important}
   .vessel-grid{grid-template-columns:1fr !important}
   .topbar-right{gap:4px}
-  .topbar-right .btn{padding:6px 8px;font-size:9.5px}
+  .topbar-right .btn{padding:6px 8px;font-size:13px}
   .btn,button{min-height:40px}
-  table{font-size:10px}
+  table{font-size:13px}
 }
 @media (max-width: 420px){
   .kpi-grid{grid-template-columns:1fr !important}
-  .topbar-title{font-size:12px}
+  .topbar-title{font-size:13px}
 }
 .topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg1);border-bottom:1px solid var(--border)}
 .topbar-title{font-size:14px;font-weight:700;color:var(--cyan)}
-.topbar-sub{font-size:10px;color:var(--t3);margin-left:4px}
-.topbar-badge{padding:3px 8px;border-radius:4px;background:var(--cyan3);border:1px solid var(--cyan2);color:var(--cyan);font-size:9px;font-weight:700;letter-spacing:.06em}
+.topbar-sub{font-size:13px;color:var(--t3);margin-left:4px}
+.topbar-badge{padding:3px 8px;border-radius:4px;background:var(--cyan3);border:1px solid var(--cyan2);color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.06em}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 
 .sidebar{background:var(--bg1);border-right:1px solid var(--border);overflow-y:auto;padding:12px}
 .main{overflow-y:auto;padding:16px;background:var(--bg0)}
 
 /* ── SIDEBAR SECTIONS ── */
-.sec-title{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sec-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
 .sec-title.cyan{color:var(--cyan2)}
 .field{margin-bottom:8px}
-.flabel{font-size:9px;color:var(--t2);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.flabel small{font-size:8px;color:var(--t3);font-weight:400;text-transform:none}
-input[type=number],select{width:100%;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:5px;color:var(--t1);font-size:11px;outline:none}
+.flabel{font-size:13px;color:var(--t2);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.flabel small{font-size:13px;color:var(--t3);font-weight:400;text-transform:none}
+input[type=number],select{width:100%;padding:5px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:5px;color:var(--t1);font-size:13px;outline:none}
 input[type=number]:focus,select:focus{border-color:var(--cyan2)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 
 /* ── BUTTONS ── */
-.btn{padding:7px 12px;border-radius:6px;border:none;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.btn{padding:7px 12px;border-radius:6px;border:none;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
 .btn-cyan{background:var(--cyan3);border:1px solid var(--cyan2);color:var(--cyan)}
 .btn-cyan:hover{background:rgba(34,211,238,.2)}
 .btn-green{background:var(--green2);border:1px solid var(--green);color:var(--green)}
@@ -91,7 +91,7 @@ input[type=number]:focus,select:focus{border-color:var(--cyan2)}
 /* ── CARDS ── */
 .card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
 .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.card-hdr-title{font-size:11px;font-weight:700;letter-spacing:.03em}
+.card-hdr-title{font-size:13px;font-weight:700;letter-spacing:.03em}
 
 /* ── KPI GRID ── */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -102,9 +102,9 @@ input[type=number]:focus,select:focus{border-color:var(--cyan2)}
 .kpi.amber{border-color:var(--amber);background:var(--amber2)}
 .kpi.blue{border-color:var(--blue);background:var(--blue2)}
 .kpi.violet{border-color:var(--violet);background:var(--violet2)}
-.kpi-lbl{font-size:9px;color:var(--t2);margin-bottom:3px;font-weight:600}
+.kpi-lbl{font-size:13px;color:var(--t2);margin-bottom:3px;font-weight:600}
 .kpi-val{font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace}
-.kpi-unit{font-size:9px;color:var(--t3);margin-top:1px}
+.kpi-unit{font-size:13px;color:var(--t3);margin-top:1px}
 
 /* ── VESSEL CARDS ── */
 .vessel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:12px}
@@ -113,24 +113,24 @@ input[type=number]:focus,select:focus{border-color:var(--cyan2)}
 .vessel-card.mp{border-color:rgba(245,158,11,.3)}
 .vessel-card.lp{border-color:rgba(34,211,238,.3)}
 .vessel-card.ts{border-color:rgba(167,139,250,.3)}
-.vessel-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:9999px;font-size:9px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.vessel-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:9999px;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
 .tag-hp{background:var(--red2);border:1px solid var(--red);color:var(--red)}
 .tag-mp{background:var(--amber2);border:1px solid var(--amber);color:var(--amber)}
 .tag-lp{background:var(--cyan3);border:1px solid var(--cyan2);color:var(--cyan)}
 .tag-ts{background:var(--violet2);border:1px solid var(--violet);color:var(--violet)}
-.vessel-name{font-size:11px;font-weight:700;margin-bottom:8px;color:var(--t1)}
+.vessel-name{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--t1)}
 .vessel-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .vm{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:6px;text-align:center}
-.vm-lbl{font-size:8px;color:var(--t3);margin-bottom:2px;font-weight:600;text-transform:uppercase}
+.vm-lbl{font-size:13px;color:var(--t3);margin-bottom:2px;font-weight:600;text-transform:uppercase}
 .vm-val{font-size:13px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--t1)}
-.vm-unit{font-size:8px;color:var(--t3)}
+.vm-unit{font-size:13px;color:var(--t3)}
 .sb-bar{height:4px;border-radius:2px;background:var(--bg3);margin-top:4px;overflow:hidden}
 .sb-fill{height:100%;border-radius:2px;transition:.3s}
 
 /* ── TABLE ── */
 .twrap{overflow-x:auto;border-radius:6px;border:1px solid var(--border)}
-table{width:100%;border-collapse:collapse;font-size:10px}
-th{padding:5px 8px;background:var(--bg2);color:var(--t2);font-weight:700;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:5px 8px;background:var(--bg2);color:var(--t2);font-weight:700;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 td{padding:5px 8px;border-top:1px solid var(--border);color:var(--t1)}
 tr:hover td{background:rgba(255,255,255,.02)}
 .r{text-align:right}
@@ -138,7 +138,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 td.mono{font-family:'JetBrains Mono',monospace}
 
 /* ── BANNER ── */
-.banner{padding:8px 12px;border-radius:6px;font-size:10px;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px}
+.banner{padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px}
 .banner.pass{background:var(--green2);border:1px solid var(--green);color:var(--green)}
 .banner.warn{background:var(--amber2);border:1px solid var(--amber);color:var(--amber)}
 .banner.fail{background:var(--red2);border:1px solid var(--red);color:var(--red)}
@@ -150,12 +150,12 @@ td.mono{font-family:'JetBrains Mono',monospace}
 .modal{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px;max-width:580px;width:90%;max-height:80vh;overflow-y:auto}
 .modal h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--cyan)}
 .modal-actions{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
-.badge{padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700}
+.badge{padding:2px 7px;border-radius:4px;font-size:13px;font-weight:700}
 .badge.pass{background:var(--green2);color:var(--green);border:1px solid var(--green)}
 .badge.warn{background:var(--amber2);color:var(--amber);border:1px solid var(--amber)}
 .badge.fail{background:var(--red2);color:var(--red);border:1px solid var(--red)}
 .toast-wrap{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:6px;z-index:200}
-.toast{padding:8px 14px;border-radius:7px;font-size:11px;font-weight:600;animation:toastIn .2s ease;pointer-events:none;max-width:320px}
+.toast{padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;animation:toastIn .2s ease;pointer-events:none;max-width:320px}
 .toast.ok{background:#065f46;border:1px solid var(--green);color:var(--green)}
 .toast.err{background:#7f1d1d;border:1px solid var(--red);color:var(--red)}
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -166,7 +166,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
 
 /* ── TABS ── */
 .tab-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.tab-btn{padding:7px 14px;font-size:11px;font-weight:600;color:var(--t3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
+.tab-btn{padding:7px 14px;font-size:13px;font-weight:600;color:var(--t3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
 .tab-btn.active{color:var(--cyan);border-color:var(--cyan)}
 .tab-btn:hover:not(.active){color:var(--t1)}
 .tab-pane{display:none}.tab-pane.active{display:block}
@@ -178,7 +178,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
    ═══════════════════════════════════════════════════════════════ */
 
 /* Gate badge PASS/WARN/FAIL/NOT_EVALUATED — 1 chuẩn duy nhất theo CONTRACT */
-.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .gate-badge.pass{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399}
 .gate-badge.warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24}
 .gate-badge.fail{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fb7185}
@@ -186,33 +186,35 @@ td.mono{font-family:'JetBrains Mono',monospace}
 
 /* KPI card chuẩn — alias, tương thích ngược với .kpi/.summary-card đang có */
 .kpi-std{padding:11px 13px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--bg2,#1e293b);text-align:center}
-.kpi-std .kpi-std-lbl{font-size:9px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi-std .kpi-std-lbl{font-size:13px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .kpi-std .kpi-std-val{font-size:17px;font-weight:800;font-family:var(--mono,'JetBrains Mono',monospace)}
-.kpi-std .kpi-std-unit{font-size:9px;color:var(--t3,#64748b);margin-top:2px}
+.kpi-std .kpi-std-unit{font-size:13px;color:var(--t3,#64748b);margin-top:2px}
 
 /* Nút primary chuẩn — alias cho .btn-cyan/.btn-primary, dùng để bất kỳ app nào cũng gọi được */
-.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn-std-primary:hover{background:rgba(34,211,238,.2)}
 
 .langbtn.active{outline:2px solid var(--cyan);outline-offset:1px}
 </style>
+<link rel="stylesheet" href="assets/nasa-ui/irs-theme.css">
+<script src="assets/nasa-ui/nasa-ui.js"></script>
+<script src="assets/nasa-ui/irs-station.js"></script>
 </head>
 <body>
 <div class="app">
 <!-- ── TOPBAR ── -->
 <div class="topbar">
   <button class="hamburger" id="hamburgerBtn" onclick="AppNH3Vessel.ui.toggleSidebar()">☰</button>
-  <span class="topbar-title" id="t_topTitle">NH₃ Vessel Calculator</span>
+  <span class="topbar-title" id="t_topTitle">Trạm 2 · Chọn cỡ bình NH₃</span>
   <span class="topbar-sub" id="t_topSub">Trạm 2 — Sizing bình áp lực hệ lạnh NH₃</span>
-  <span class="topbar-badge">TRẠM 4 / 6</span>
   <div class="topbar-right">
     <button class="btn btn-outline langbtn" data-lang="vi" onclick="AppNH3Vessel.applyLanguage('vi')">VI</button>
     <button class="btn btn-outline langbtn" data-lang="en" onclick="AppNH3Vessel.applyLanguage('en')">EN</button>
     <button class="btn btn-cyan" onclick="AppNH3Vessel.handoff.openImportModal()">
-      <i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnImportTop">Nhập từ RefrigDesignNH3</span>
+      <i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportTop">Nhận từ Trạm 1</span>
     </button>
     <button class="btn btn-outline" onclick="AppNH3Vessel.report.exportPDF()" id="btnExport" disabled>
-      <span id="t_btnExportPDF">↓ Xuất PDF</span>
+      <i data-lucide="file-text" class="w-3.5 h-3.5"></i> <span id="t_btnExportPDF">Báo cáo PDF</span>
     </button>
   </div>
 </div>
@@ -235,7 +237,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
       <option value="SUS304">SUS304 (Inox 304) — σ≈128,8 MPa</option>
       <option value="A516" selected>A516 Gr.70 (ASTM) — σ≈121,3 MPa</option>
     </select>
-    <div style="font-size:8px;color:var(--t3);margin-top:2px" id="t_steelNote">Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).</div>
+    <div style="font-size:13px;color:var(--t3);margin-top:2px" id="t_steelNote">Đồng bộ vật liệu với Trạm 3 (Kiểm bền bình áp lực) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).</div>
   </div>
 
   <div class="row2">
@@ -276,7 +278,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <div class="flabel" id="t_lblCondHoldup">Lỏng dự kiến đọng dàn ngưng khi dừng máy (L)</div>
     <input type="number" id="inpCondHoldup" value="0" min="0" step="10" oninput="AppNH3Vessel.calc.run()">
   </div>
-  <div style="font-size:8px;color:var(--t3);margin-top:-4px;margin-bottom:6px" id="t_condHoldupNote">Nhập tay tạm thời — sẽ tự động lấy từ catalogue dàn ngưng Trạm 1 khi bổ sung dữ liệu này ở đó.</div>
+  <div style="font-size:13px;color:var(--t3);margin-top:-4px;margin-bottom:6px" id="t_condHoldupNote">Nhập tay tạm thời — sẽ tự động lấy từ catalogue dàn ngưng Trạm 1 khi bổ sung dữ liệu này ở đó.</div>
   <div class="field">
     <div class="flabel" id="t_lblPumpdownMode">Chế độ tính dung tích pump-down</div>
     <select id="selPumpdownMode" onchange="AppNH3Vessel.calc.run()">
@@ -284,16 +286,16 @@ td.mono{font-family:'JetBrains Mono',monospace}
       <option value="sum" id="t_optPumpdownSum">Toàn hệ thống (cộng dồn mọi trạm)</option>
     </select>
   </div>
-  <div style="font-size:8px;color:var(--t3);margin-top:-4px;margin-bottom:6px" id="t_pumpdownModeNote">"Trạm lớn nhất" phù hợp khi pump-down từng khu vực riêng lẻ (bảo trì cục bộ). "Toàn hệ thống" cho cái nhìn tổng thể khi cần dừng/thu hồi toàn bộ hệ cùng lúc. Hệ chỉ 1 trạm: 2 chế độ cho cùng kết quả.</div>
+  <div style="font-size:13px;color:var(--t3);margin-top:-4px;margin-bottom:6px" id="t_pumpdownModeNote">"Trạm lớn nhất" phù hợp khi pump-down từng khu vực riêng lẻ (bảo trì cục bộ). "Toàn hệ thống" cho cái nhìn tổng thể khi cần dừng/thu hồi toàn bộ hệ cùng lúc. Hệ chỉ 1 trạm: 2 chế độ cho cùng kết quả.</div>
 
-  <div class="sec-title cyan"><i data-lucide="link-2" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập dữ liệu từ RDN3</span></div>
+  <div class="sec-title cyan"><i data-lucide="inbox" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập dữ liệu từ RDN3</span></div>
   <button class="btn btn-cyan btn-full" onclick="AppNH3Vessel.handoff.openImportModal()" style="margin-bottom:6px">
-    <span id="t_btnImportSide">↓ Nhập từ RefrigDesignNH3</span>
+    <i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportSide">Nhận từ Trạm 1</span>
   </button>
   <div id="importedStationConfig"></div>
 
   <div class="sec-title" style="margin-top:10px" id="t_secManual">Nhập thủ công bổ sung (khi cần)</div>
-  <div style="font-size:9px;color:var(--t3);margin:-6px 0 8px 2px" id="t_manualNote">Dùng khi cần bổ sung 1 hệ/bình không có sẵn từ Trạm 1 — bấm "+ Thêm trạm" để thêm.</div>
+  <div style="font-size:13px;color:var(--t3);margin:-6px 0 8px 2px" id="t_manualNote">Dùng khi cần bổ sung 1 hệ/bình không có sẵn từ Trạm 1 — bấm "+ Thêm trạm" để thêm.</div>
   <div class="field">
     <div class="flabel" id="t_lblTc">Tc — Nhiệt độ ngưng tụ (°C)</div>
     <input type="number" id="manTc" value="35" step="0.5" oninput="AppNH3Vessel.calc.run()">
@@ -307,7 +309,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <div id="manStation0Wrap" style="display:none">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
         <div class="flabel" style="color:var(--cyan);margin:0" id="t_lblStation1">Trạm 1</div>
-        <button class="btn btn-outline" style="padding:2px 8px;font-size:10px" onclick="document.getElementById('manStation0Wrap').style.display='none';AppNH3Vessel.ui.renderImportedStationConfig();AppNH3Vessel.calc.run()">✕</button>
+        <button class="btn btn-outline" style="padding:2px 8px;font-size:13px" onclick="document.getElementById('manStation0Wrap').style.display='none';AppNH3Vessel.ui.renderImportedStationConfig();AppNH3Vessel.calc.run()">✕</button>
       </div>
       <div class="field">
         <div class="flabel" id="t_lblTe">Te (°C)</div>
@@ -344,7 +346,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
             <option value="booster-eco">booster-eco</option>
             <option value="booster-no-eco">booster-no-eco</option>
           </select>
-          <div id="manCycleWarn" style="display:none;font-size:9px;color:var(--amber,#f59e0b);margin-top:3px"></div>
+          <div id="manCycleWarn" style="display:none;font-size:13px;color:var(--amber,#f59e0b);margin-top:3px"></div>
         </div>
         <div class="field">
           <div class="flabel" id="t_lblTiLocal">Ti local (°C)</div>
@@ -360,7 +362,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
 
   <button class="btn btn-outline btn-full" onclick="AppNH3Vessel.ui.addManualStation()" style="margin-top:6px;margin-bottom:4px" id="t_btnAddStation">+ Thêm trạm</button>
   <button class="btn btn-cyan btn-full" onclick="AppNH3Vessel.calc.run();if(window.innerWidth<=768)AppNH3Vessel.ui.toggleSidebar(false)" style="margin-top:4px"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> <span id="t_btnRecalc">Tính lại (tuỳ chọn)</span></button>
-  <div style="font-size:9px;color:var(--t3);margin-top:3px;text-align:center" id="t_recalcNote">Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.</div>
+  <div style="font-size:13px;color:var(--t3);margin-top:3px;text-align:center" id="t_recalcNote">Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.</div>
   <button class="btn btn-outline btn-full" onclick="AppNH3Vessel.ui.openSettingsModal()" style="margin-top:8px"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i> <span id="t_btnSettings">Cài đặt (vận tốc ống, đơn vị)</span></button>
 </div>
 
@@ -379,7 +381,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <div id="vesselArea">
       <div class="empty">
         <div class="empty-icon"><i data-lucide="factory" class="w-8 h-8"></i></div>
-        <div id="t_emptyResults">Chưa có dữ liệu — Nhập từ RefrigDesignNH3 hoặc nhập thủ công rồi bấm Tính toán</div>
+        <div id="t_emptyResults">Chưa có dữ liệu — Nhận từ Trạm 1 hoặc nhập thủ công rồi bấm Tính toán</div>
       </div>
     </div>
   </div>
@@ -398,14 +400,14 @@ td.mono{font-family:'JetBrains Mono',monospace}
   <div class="tab-pane" id="pane-import">
     <div class="card">
       <div class="card-hdr"><div class="card-hdr-title" id="t_auditLogTitle">📋 Nhật ký Audit</div></div>
-      <div id="auditLog" style="font-size:10px;color:var(--t2);font-family:monospace;line-height:1.8">
+      <div id="auditLog" style="font-size:13px;color:var(--t2);font-family:monospace;line-height:1.8">
         <span style="color:var(--t3)" id="t_noLogYet">Chưa có nhật ký</span>
       </div>
     </div>
     <div class="card" style="margin-top:10px">
-      <div class="card-hdr"><div class="card-hdr-title"><i data-lucide="link-2" class="w-4 h-4"></i> <span id="t_exportPVTitle">Xuất → Pressure Vessel Calculator</span></div></div>
-      <p style="font-size:10px;color:var(--t2);margin-bottom:10px" id="t_exportPVDesc">Sau khi tính xong, xuất kết quả sang Trạm 3 (Pressure Vessel Calculator) để kiểm tra bền cơ khí.</p>
-      <button class="btn btn-cyan" id="btnExportHandoff" disabled onclick="AppNH3Vessel.handoff.exportToNextStation()"><i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnExportHandoff">Xuất → Pressure Vessel (Trạm 3)</span></button>
+      <div class="card-hdr"><div class="card-hdr-title"><i data-lucide="send" class="w-4 h-4"></i> <span id="t_exportPVTitle">Gửi sang Trạm 3 · Kiểm bền bình áp lực</span></div></div>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:10px" id="t_exportPVDesc">Sau khi tính xong, xuất kết quả sang Trạm 3 (Kiểm bền bình áp lực) để kiểm tra bền cơ khí.</p>
+      <button class="btn btn-cyan" id="btnExportHandoff" disabled onclick="AppNH3Vessel.handoff.exportToNextStation()"><i data-lucide="send" class="w-3.5 h-3.5"></i> <span id="t_btnExportHandoff">Gửi sang Trạm 3</span></button>
     </div>
   </div>
 </div>
@@ -416,7 +418,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
   <div class="modal">
     <h3><i data-lucide="link-2" class="w-4 h-4"></i> <span id="t_modalImportTitle">Nhập dữ liệu từ RefrigDesignNH3</span></h3>
     <div id="importStep1">
-      <p style="font-size:11px;color:var(--t2);margin-bottom:12px" id="t_modalImportDesc">Dán JSON Data Passport từ RefrigDesignNH3 (tab Bình Áp Lực → Xuất → Trạm 2).</p>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:12px" id="t_modalImportDesc">Dán JSON Data Passport từ RefrigDesignNH3 (tab Bình Áp Lực → Xuất → Trạm 2).</p>
       <div style="display:flex;gap:8px;margin-bottom:8px">
         <button class="btn btn-cyan" style="flex:1" onclick="AppNH3Vessel.handoff.pasteClipboard()"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> <span id="t_btnPaste">Dán từ Clipboard</span></button>
         <label class="btn btn-outline" style="flex:1;justify-content:center;cursor:pointer">
@@ -424,7 +426,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="AppNH3Vessel.handoff.loadFile(this)">
         </label>
       </div>
-      <textarea id="importJson" placeholder="Dán JSON ở đây..." style="width:100%;height:120px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--t1);padding:8px;font-family:monospace;font-size:10px;resize:vertical"></textarea>
+      <textarea id="importJson" placeholder="Dán JSON ở đây..." style="width:100%;height:120px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--t1);padding:8px;font-family:monospace;font-size:13px;resize:vertical"></textarea>
       <div id="importErr" style="display:none;margin-top:6px" class="banner fail"></div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalImport')"><span id="t_btnCancel">Huỷ</span></button>
@@ -445,7 +447,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
 <div class="modal-bg" id="modalAlert">
   <div class="modal" style="max-width:420px">
     <h3 id="alertTitle">Thông báo</h3><!-- gan dong -->
-    <p id="alertMsg" style="font-size:11px;color:var(--t2);margin-bottom:14px"></p>
+    <p id="alertMsg" style="font-size:13px;color:var(--t2);margin-bottom:14px"></p>
     <div class="modal-actions"><button class="btn btn-cyan" onclick="AppNH3Vessel.ui.closeModal('modalAlert')"><span id="t_btnCloseAlert">Đóng</span></button></div>
   </div>
 </div>
@@ -454,31 +456,31 @@ td.mono{font-family:'JetBrains Mono',monospace}
 <div class="modal-bg" id="modalSettings">
   <div class="modal" style="max-width:520px">
     <h3><i data-lucide="settings-2" class="w-4 h-4"></i> <span id="t_modalSettingsTitle">Cài đặt</span></h3>
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--t3);margin:10px 0 6px" id="t_secVelocity">Vận tốc chuẩn đường ống (m/s) — mặc định theo ASHRAE</div>
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--t3);margin:10px 0 6px" id="t_secVelocity">Vận tốc chuẩn đường ống (m/s) — mặc định theo ASHRAE</div>
     <div class="row2">
-      <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblVSuction">Ống hút/hồi khô</div>
+      <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblVSuction">Ống hút/hồi khô</div>
         <input type="number" id="set_vSuction" step="0.5" min="0.1" oninput="AppNH3Vessel.ui.saveSettings()"></div>
-      <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblVWet">Ống hồi ướt — Flooded (trọng lực)</div>
+      <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblVWet">Ống hồi ướt — Flooded (trọng lực)</div>
         <input type="number" id="set_vWetReturn" step="0.05" min="0.05" oninput="AppNH3Vessel.ui.saveSettings()"></div>
-      <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblVWetPump">Ống hồi ướt — Bơm tuần hoàn (2 pha)</div>
+      <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblVWetPump">Ống hồi ướt — Bơm tuần hoàn (2 pha)</div>
         <input type="number" id="set_vWetReturnPump" step="0.5" min="0.5" oninput="AppNH3Vessel.ui.saveSettings()"></div>
-      <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblVHP">Ống cấp dịch (bù)</div>
+      <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblVHP">Ống cấp dịch (bù)</div>
         <input type="number" id="set_vHPFeed" step="0.05" min="0.05" oninput="AppNH3Vessel.ui.saveSettings()"></div>
-      <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblVPump">Ống bơm tuần hoàn</div>
+      <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblVPump">Ống bơm tuần hoàn</div>
         <input type="number" id="set_vPumpFeed" step="0.1" min="0.1" oninput="AppNH3Vessel.ui.saveSettings()"></div>
     </div>
-    <div style="font-size:8px;color:var(--t3);margin-top:4px" id="t_wetReturnPumpNote">Vận tốc hồi ướt hệ bơm tuần hoàn (2 pha) dựa trên thực hành công nghiệp phổ biến, nằm trong dải tham chiếu ASHRAE Handbook (10-18 m/s) — khuyến nghị đối chiếu thêm với dữ liệu overfeed ratio cụ thể của dự án.</div>
-    <button class="btn btn-outline btn-full" style="margin-top:8px;font-size:10px" onclick="AppNH3Vessel.ui.resetSettingsDefault()"><span id="t_btnResetDefault">↺ Khôi phục mặc định ASHRAE</span></button>
+    <div style="font-size:13px;color:var(--t3);margin-top:4px" id="t_wetReturnPumpNote">Vận tốc hồi ướt hệ bơm tuần hoàn (2 pha) dựa trên thực hành công nghiệp phổ biến, nằm trong dải tham chiếu ASHRAE Handbook (10-18 m/s) — khuyến nghị đối chiếu thêm với dữ liệu overfeed ratio cụ thể của dự án.</div>
+    <button class="btn btn-outline btn-full" style="margin-top:8px;font-size:13px" onclick="AppNH3Vessel.ui.resetSettingsDefault()"><span id="t_btnResetDefault">↺ Khôi phục mặc định ASHRAE</span></button>
 
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--t3);margin:14px 0 6px" id="t_secUnitDisplay">Đơn vị hiển thị</div>
-    <div class="field" style="margin:0"><div class="flabel" style="font-size:8px" id="t_lblUnitPressure">Áp suất thiết kế (Pdes)</div>
+    <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--t3);margin:14px 0 6px" id="t_secUnitDisplay">Đơn vị hiển thị</div>
+    <div class="field" style="margin:0"><div class="flabel" style="font-size:13px" id="t_lblUnitPressure">Áp suất thiết kế (Pdes)</div>
       <select id="set_unitPressure" onchange="AppNH3Vessel.ui.saveSettings();AppNH3Vessel.calc.run()">
         <option value="MPa" id="t_optMPa">MPa (mặc định tính toán nội bộ)</option>
         <option value="bar">bar</option>
         <option value="kgf_cm2">kgf/cm²</option>
       </select>
     </div>
-    <div style="font-size:9px;color:var(--t3);margin-top:4px" id="t_unitNote">Đổi đơn vị chỉ ảnh hưởng hiển thị — toàn bộ công thức nội bộ vẫn tính bằng MPa (SI) để đảm bảo nhất quán.</div>
+    <div style="font-size:13px;color:var(--t3);margin-top:4px" id="t_unitNote">Đổi đơn vị chỉ ảnh hưởng hiển thị — toàn bộ công thức nội bộ vẫn tính bằng MPa (SI) để đảm bảo nhất quán.</div>
 
     <div class="modal-actions"><button class="btn btn-cyan" onclick="AppNH3Vessel.ui.closeModal('modalSettings')"><span id="t_btnCloseSettings">Đóng</span></button></div>
   </div>
@@ -488,7 +490,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
 <div class="modal-bg" id="modalAudit">
   <div class="modal" style="max-width:680px">
     <h3 id="t_modalAuditTitle">📋 Thẩm định bình áp lực — trước khi xuất Trạm 3</h3>
-    <p style="font-size:11px;color:var(--t2);margin-bottom:10px" id="t_modalAuditDesc">Kiểm tra lại toàn bộ kết quả trước khi xác nhận xuất. Không thể xuất nếu còn bình FAIL (vượt vận tốc tách lỏng Souders-Brown).</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:10px" id="t_modalAuditDesc">Kiểm tra lại toàn bộ kết quả trước khi xác nhận xuất. Không thể xuất nếu còn bình FAIL (vượt vận tốc tách lỏng Souders-Brown).</p>
     <div id="auditModalBody" style="max-height:50vh;overflow-y:auto"></div>
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalAudit')"><span id="t_btnCancelAudit">Huỷ</span></button>
@@ -1034,10 +1036,10 @@ window.AppNH3Vessel = window.AppNH3Vessel || {};
 let _lang = localStorage.getItem('IrsWorkflows:nh3vessel_lang') || 'vi';
 const I18N = {
   vi: {
-    t_topTitle:'NH₃ Vessel Calculator', t_topSub:'Trạm 2 — Sizing bình áp lực hệ lạnh NH₃',
-    t_btnImportTop:'Nhập từ RefrigDesignNH3', t_btnExportPDF:'↓ Xuất PDF',
+    t_topTitle:'Trạm 2 · Chọn cỡ bình NH₃', t_topSub:'Trạm 2 — Sizing bình áp lực hệ lạnh NH₃',
+    t_btnImportTop:'Nhận từ Trạm 1', t_btnExportPDF:'Báo cáo PDF',
     t_secMaterial:'Thông số vật liệu & thiết kế', t_lblSteel:'Vật liệu chế tạo',
-    t_steelNote:'Đồng bộ vật liệu với Trạm 3 (Pressure Vessel Calculator) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).',
+    t_steelNote:'Đồng bộ vật liệu với Trạm 3 (Kiểm bền bình áp lực) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).',
     t_lblPhi:'Hệ số mối hàn φ', t_lblCc:'Hệ số ăn mòn Cc (mm)',
     t_secLPRTime:'Thời gian vận hành bình LPR', t_lblHL:'t_HL (phút)', t_lblHLsmall:'mức cao',
     t_lblHHL:'t_HHL (phút)', t_lblHHLsmall:'mức nguy hiểm',
@@ -1046,7 +1048,7 @@ const I18N = {
     t_condHoldupNote:'Tự động lấy từ catalogue dàn ngưng (Trạm 1) khi import — có thể sửa tay nếu dự án dùng dàn ngưng chưa có trong catalogue.',
     t_lblPumpdownMode:'Chế độ tính dung tích pump-down', t_optPumpdownMax:'Trạm có lỏng lớn nhất (mặc định)', t_optPumpdownSum:'Toàn hệ thống (cộng dồn mọi trạm)',
     t_pumpdownModeNote:'"Trạm lớn nhất" phù hợp khi pump-down từng khu vực riêng lẻ (bảo trì cục bộ). "Toàn hệ thống" cho cái nhìn tổng thể khi cần dừng/thu hồi toàn bộ hệ cùng lúc. Hệ chỉ 1 trạm: 2 chế độ cho cùng kết quả.',
-    t_secImport:'Nhập dữ liệu từ RDN3', t_btnImportSide:'↓ Nhập từ RefrigDesignNH3',
+    t_secImport:'Nhận dữ liệu từ Trạm 1', t_btnImportSide:'Nhận từ Trạm 1',
     t_secManual:'Nhập thủ công bổ sung (khi cần)',
     t_manualNote:'Dùng khi cần bổ sung 1 hệ/bình không có sẵn từ Trạm 1 — bấm "+ Thêm trạm" để thêm.',
     t_lblTc:'Tc — Nhiệt độ ngưng tụ (°C)', t_lblStation1:'Trạm 1',
@@ -1059,12 +1061,12 @@ const I18N = {
     t_recalcNote:'Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.',
     t_btnSettings:'Cài đặt (vận tốc ống, đơn vị)',
     t_tabResults:'Kết quả bình áp lực', t_tabGas:'Lượng gas NH₃', t_tabAudit:'Nhật ký & Audit',
-    t_emptyResults:'Chưa có dữ liệu — Nhập từ RefrigDesignNH3 hoặc nhập thủ công rồi bấm Tính toán',
+    t_emptyResults:'Chưa có dữ liệu — Nhận từ Trạm 1 hoặc nhập thủ công rồi bấm Tính toán',
     t_emptyGas:'Chưa tính — Chạy tính toán trước',
     t_auditLogTitle:'📋 Nhật ký Audit', t_noLogYet:'Chưa có nhật ký',
-    t_exportPVTitle:'Xuất → Pressure Vessel Calculator',
-    t_exportPVDesc:'Sau khi tính xong, xuất kết quả sang Trạm 3 (Pressure Vessel Calculator) để kiểm tra bền cơ khí.',
-    t_btnExportHandoff:'Xuất → Pressure Vessel (Trạm 3)',
+    t_exportPVTitle:'Gửi sang Trạm 3 · Kiểm bền bình áp lực',
+    t_exportPVDesc:'Sau khi tính xong, xuất kết quả sang Trạm 3 (Kiểm bền bình áp lực) để kiểm tra bền cơ khí.',
+    t_btnExportHandoff:'Gửi sang Trạm 3',
     t_modalImportTitle:'Nhập dữ liệu từ RefrigDesignNH3',
     t_modalImportDesc:'Dán JSON Data Passport từ RefrigDesignNH3 (tab Bình Áp Lực → Xuất → Trạm 2).',
     t_btnPaste:'Dán từ Clipboard', t_btnChooseFile:'Chọn File JSON',
@@ -1081,8 +1083,8 @@ const I18N = {
     t_btnCancelAudit:'Huỷ', t_btnConfirmAudit:'✅ Tôi đã kiểm tra, xác nhận xuất',
   },
   en: {
-    t_topTitle:'NH₃ Vessel Calculator', t_topSub:'Station 2 — NH₃ System Pressure Vessel Sizing',
-    t_btnImportTop:'Import from RefrigDesignNH3', t_btnExportPDF:'↓ Export PDF',
+    t_topTitle:'Station 2 · NH₃ vessel sizing', t_topSub:'Station 2 — NH₃ System Pressure Vessel Sizing',
+    t_btnImportTop:'Receive from Station 1', t_btnExportPDF:'PDF report',
     t_secMaterial:'Material & Design Parameters', t_lblSteel:'Construction Material',
     t_steelNote:'Synced with Station 3 (Pressure Vessel Calculator) — σ = Rm/4 per TCVN 8366 (as NASA-CALC-L04), displayed value is reference only (calculated precisely at runtime per actual temperature/material).',
     t_lblPhi:'Weld Efficiency φ', t_lblCc:'Corrosion Allowance Cc (mm)',
@@ -1093,7 +1095,7 @@ const I18N = {
     t_condHoldupNote:'Automatically sourced from condenser catalogue (Station 1) on import — can be edited manually if the project uses a condenser not yet in the catalogue.',
     t_lblPumpdownMode:'Pump-down Capacity Calculation Mode', t_optPumpdownMax:'Largest Single Station (default)', t_optPumpdownSum:'Whole System (sum of all stations)',
     t_pumpdownModeNote:'"Largest station" suits pump-down of individual zones (local maintenance). "Whole system" gives an overall view when the entire system needs shutdown/recovery at once. Single-station systems: both modes give the same result.',
-    t_secImport:'Import Data from RDN3', t_btnImportSide:'↓ Import from RefrigDesignNH3',
+    t_secImport:'Receive data from Station 1', t_btnImportSide:'Receive from Station 1',
     t_secManual:'Additional Manual Entry (when needed)',
     t_manualNote:'Use when adding a system/vessel not available from Station 1 — click "+ Add Station" to add.',
     t_lblTc:'Tc — Condensing Temp (°C)', t_lblStation1:'Station 1',
@@ -1106,12 +1108,12 @@ const I18N = {
     t_recalcNote:'Results update automatically when data changes — this button is only needed for the first calculation or to force manual recalculation.',
     t_btnSettings:'Settings (pipe velocity, units)',
     t_tabResults:'Pressure Vessel Results', t_tabGas:'NH₃ Gas Charge', t_tabAudit:'Log & Audit',
-    t_emptyResults:'No data yet — Import from RefrigDesignNH3 or enter manually then click Calculate',
+    t_emptyResults:'No data yet — Receive from Station 1 or enter manually then click Calculate',
     t_emptyGas:'Not calculated yet — Run calculation first',
     t_auditLogTitle:'📋 Audit Log', t_noLogYet:'No log yet',
-    t_exportPVTitle:'Export → Pressure Vessel Calculator',
+    t_exportPVTitle:'Send to Station 3 · Pressure vessel check',
     t_exportPVDesc:'After calculation, export results to Station 3 (Pressure Vessel Calculator) to check mechanical strength.',
-    t_btnExportHandoff:'Export → Pressure Vessel (Station 3)',
+    t_btnExportHandoff:'Send to Station 3',
     t_modalImportTitle:'Import Data from RefrigDesignNH3',
     t_modalImportDesc:'Paste Data Passport JSON from RefrigDesignNH3 (Pressure Vessel tab → Export → Station 2).',
     t_btnPaste:'Paste from Clipboard', t_btnChooseFile:'Choose JSON File',
@@ -1143,7 +1145,7 @@ const DICT = {
   ashraeCheckLbl:{vi:'Đối chứng ASHRAE — Khoảng cách tách lỏng đứng',en:'ASHRAE Cross-check — Vertical Liquid Separation Distance'},
   pipeVolNote:{vi:'Thể tích ống hút/cấp dịch/bơm tuần hoàn tự động tính từ chiều dài + vận tốc chuẩn ASHRAE (tương đương) — dùng cho surge volume bình LPR và gas charge. Vận tốc chuẩn: hút khô 10 m/s · hồi ướt trọng lực 0.4 m/s · hồi ướt bơm tuần hoàn 12 m/s · cấp dịch 0.6 m/s · bơm tuần hoàn 1.0 m/s.',en:'Suction/feed/pump circulation pipe volume automatically calculated from length + ASHRAE standard velocity (equivalent) — used for LPR vessel surge volume and gas charge. Standard velocities: dry suction 10 m/s · gravity wet return 0.4 m/s · pump wet return 12 m/s · liquid feed 0.6 m/s · pump circulation 1.0 m/s.'},
   pipeVolShort:{vi:'pipeVol (L)',en:'pipeVol (L)'},
-  emptyNoDataNote:{vi:'Chưa có dữ liệu — Nhập từ RefrigDesignNH3 hoặc bấm "+ Thêm trạm" để nhập thủ công',en:'No data yet — Import from RefrigDesignNH3 or click "+ Add Station" to enter manually'},
+  emptyNoDataNote:{vi:'Chưa có dữ liệu — Nhận từ Trạm 1 hoặc bấm "+ Thêm trạm" để nhập thủ công',en:'No data yet — Receive from Station 1 or click "+ Add Station" to enter manually'},
   kpiPdesHP:{vi:'Áp suất cao (Pdes HP)',en:'High Pressure (Pdes HP)'}, kpiPdesLP:{vi:'Áp suất thấp (Pdes LP)',en:'Low Pressure (Pdes LP)'},
   kpiTotalVessels:{vi:'Số bình tổng',en:'Total Vessels'}, kpiTotalGas:{vi:'Tổng gas cần nạp',en:'Total Gas Charge'},
   catHP:{vi:'Cao Áp',en:'High Pressure'}, catMP:{vi:'Trung Áp',en:'Medium Pressure'}, catLP:{vi:'Thấp Áp',en:'Low Pressure'},
@@ -1310,7 +1312,7 @@ const R717 = {
     return R717.getHv(Tsuc)+dh/eta_is;
   }
 };
-// ── Đồng bộ với Trạm 3 (Pressure Vessel Calculator) — dùng CHUNG Rm0/Re0 (giới hạn
+// ── Đồng bộ với Trạm 3 (Kiểm bền bình áp lực) — dùng CHUNG Rm0/Re0 (giới hạn
 // bền/chảy, MPa) và công thức ASME σ=min(Rm/SFu, Re/SFy) thay vì bảng σ cố định
 // trước đây (đã kiểm chứng: 3/5 vật liệu khớp gần đúng số cũ <1%, riêng Q235B/Q345R
 // lệch 12-14% — số liệu Rm0/Re0 mới xác minh qua GB/T700 và GB713 chính xác hơn).
@@ -1779,7 +1781,7 @@ const _state = {
 // ── UI ──
 const _ui = {
   // ── Chuyển icon Unicode/emoji sang Lucide SVG — đồng nhất thị giác với
-  // Trạm 3 (Pressure Vessel Calculator), tránh hiển thị khác nhau tùy hệ điều
+  // Trạm 3 (Kiểm bền bình áp lực), tránh hiển thị khác nhau tùy hệ điều
   // hành/trình duyệt như emoji màu trước đây. ──
   renderIcons(){
     document.querySelectorAll('[data-lucide]').forEach(elx=>{
@@ -1837,20 +1839,20 @@ const _ui = {
     const cSt = _calc._rawStationList();
     if(!cSt || !cSt.length){ host.innerHTML=''; return; }
     host.innerHTML = `
-    <div class="sec-title" style="margin-top:8px;font-size:10px">${D('importedConfigTitle')}</div>
+    <div class="sec-title" style="margin-top:8px;font-size:13px">${D('importedConfigTitle')}</div>
     ${cSt.filter(s=>!s.isHighStage).map(s=>`
       <div style="background:var(--bg0);border:1px solid var(--border);border-radius:6px;padding:8px;margin-bottom:6px">
-        <div style="font-size:9.5px;font-weight:700;color:var(--t2);margin-bottom:5px">${s.name} (Te=${s.Te}°C)</div>
+        <div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:5px">${s.name} (Te=${s.Te}°C)</div>
         <div class="row2">
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('lprOrientLbl')}</div>
+            <div class="flabel" style="font-size:13px">${D('lprOrientLbl')}</div>
             <select id="imp_orient_${s.id}" onchange="AppNH3Vessel.ui.onOrientOrFeedChange('${s.id}')">
               <option value="vertical" selected>${D('optVertShort')}</option>
               <option value="horizontal">${D('optHorizShort')}</option>
             </select>
           </div>
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('feedModeLbl')}</div>
+            <div class="flabel" style="font-size:13px">${D('feedModeLbl')}</div>
             <select id="imp_feed_${s.id}" onchange="AppNH3Vessel.ui.onOrientOrFeedChange('${s.id}')">
               ${(function(){
                 // Ưu tiên gợi ý từ Trạm 1 (suggestedFeedType, dựa trên thiết bị tải thật
@@ -1866,31 +1868,31 @@ const _ui = {
         </div>
         <div class="row2">
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('suctionPipeLen')}</div>
+            <div class="flabel" style="font-size:13px">${D('suctionPipeLen')}</div>
             <input type="number" id="imp_Lsuc_${s.id}" value="30" step="5" min="0" oninput="AppNH3Vessel.calc.run()">
           </div>
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('liquidPipeLen')}</div>
+            <div class="flabel" style="font-size:13px">${D('liquidPipeLen')}</div>
             <input type="number" id="imp_Lliq_${s.id}" value="30" step="5" min="0" oninput="AppNH3Vessel.calc.run()">
           </div>
         </div>
         <div id="imp_pumpRow_${s.id}" class="row2" style="display:none">
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('pumpPipeLen')}</div>
+            <div class="flabel" style="font-size:13px">${D('pumpPipeLen')}</div>
             <input type="number" id="imp_Lpump_${s.id}" value="30" step="5" min="0" oninput="AppNH3Vessel.calc.run()">
           </div>
           <div class="field" style="margin:0">
-            <div class="flabel" style="font-size:8px">${D('circulationRatio')}</div>
+            <div class="flabel" style="font-size:13px">${D('circulationRatio')}</div>
             <input type="number" id="imp_feedRate_${s.id}" value="5" step="0.5" min="1" oninput="AppNH3Vessel.calc.run()">
           </div>
         </div>
         <div id="imp_nReturnRow_${s.id}" class="field" style="margin:0;display:none">
-          <div class="flabel" style="font-size:8px">${D('nReturnLbl')}</div>
+          <div class="flabel" style="font-size:13px">${D('nReturnLbl')}</div>
           <input type="number" id="imp_nReturn_${s.id}" value="1" step="1" min="1" oninput="AppNH3Vessel.calc.run()">
-          <div style="font-size:8px;color:var(--t3);margin-top:2px">${D('nReturnNote')}</div>
+          <div style="font-size:13px;color:var(--t3);margin-top:2px">${D('nReturnNote')}</div>
         </div>
         <div id="imp_sepDistRow_${s.id}" class="field" style="margin:8px 0 0;display:none">
-          <div class="flabel" style="font-size:8px">${D('ashraeCheckLbl')}</div>
+          <div class="flabel" style="font-size:13px">${D('ashraeCheckLbl')}</div>
           <select id="imp_sepDist_${s.id}" onchange="AppNH3Vessel.calc.run()">
             <option value="250">250 mm</option>
             <option value="610" selected>610 mm (24")</option>
@@ -1899,7 +1901,7 @@ const _ui = {
         </div>
       </div>
     `).join('')}
-    <div style="font-size:8.5px;color:var(--t3);margin-bottom:8px">${D('pipeVolNote')}</div>`;
+    <div style="font-size:13px;color:var(--t3);margin-bottom:8px">${D('pipeVolNote')}</div>`;
     cSt.filter(s=>!s.isHighStage).forEach(s=>this.onOrientOrFeedChange(s.id, true));
     this.renderIcons();
   },
@@ -2026,7 +2028,7 @@ const _ui = {
     div.innerHTML=
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">'+
       '<div class="flabel" style="color:var(--cyan)">'+_t.t_lblStation1.replace('1','')+(idx+1)+'</div>'+
-      '<button class="btn btn-outline" style="padding:2px 8px;font-size:10px" onclick="this.parentElement.parentElement.remove();AppNH3Vessel.ui.renderImportedStationConfig();AppNH3Vessel.calc.run()">✕</button></div>'+
+      '<button class="btn btn-outline" style="padding:2px 8px;font-size:13px" onclick="this.parentElement.parentElement.remove();AppNH3Vessel.ui.renderImportedStationConfig();AppNH3Vessel.calc.run()">✕</button></div>'+
       '<div class="field"><div class="flabel">'+_t.t_lblTe+'</div><input type="number" id="man_te_'+idx+'" value="-45" step="0.5" oninput="AppNH3Vessel.calc.run()"></div>'+
       '<div class="field"><div class="flabel">'+_t.t_lblInputMode+'</div><select id="man_mode_'+idx+'" onchange="AppNH3Vessel.ui.toggleManInputMode('+idx+')">'+
       '<option value="q" selected>'+_t.t_optModeQ+'</option><option value="vh">'+_t.t_optModeVh+'</option></select></div>'+
@@ -2617,7 +2619,7 @@ const _render = {
     const worst = problems.some(function(g){return g.gate==='FAIL';}) ? 'FAIL' : 'WARN';
     const m = gateMeta[worst];
     host.innerHTML =
-      '<div style="padding:10px 12px;border-radius:8px;background:'+m.bg+';border:1px solid '+m.b+';color:'+m.c+';font-size:11px;margin-bottom:10px">'+
+      '<div style="padding:10px 12px;border-radius:8px;background:'+m.bg+';border:1px solid '+m.b+';color:'+m.c+';font-size:13px;margin-bottom:10px">'+
       '<div style="font-weight:700;margin-bottom:6px">'+m.i+' '+D('warnSummaryTitle')+' ('+problems.length+')</div>'+
       problems.map(function(g){
         const gm = gateMeta[g.gate];
@@ -2662,14 +2664,14 @@ const _render = {
         '<div class="vm"><div class="vm-lbl">Pdes</div><div class="vm-val">'+_ui.formatPressure(v.Pdes).val+'</div><div class="vm-unit">'+_ui.formatPressure(v.Pdes).unit+'</div></div>'+
         '<div class="vm"><div class="vm-lbl">ρL/ρV</div><div class="vm-val">'+Math.round(v.rhoL)+'/'+v.rhoV.toFixed(1)+'</div><div class="vm-unit">kg/m3</div></div>'+
         '</div>'+
-        (v.sb_w_max>0?'<div style="font-size:9px;color:var(--t3);margin-bottom:2px">'+D('soudersBrownLbl')+(v.sb_w_act||0).toFixed(3)+' / '+(v.sb_w_max||0).toFixed(3)+' m/s</div>'+
+        (v.sb_w_max>0?'<div style="font-size:13px;color:var(--t3);margin-bottom:2px">'+D('soudersBrownLbl')+(v.sb_w_act||0).toFixed(3)+' / '+(v.sb_w_max||0).toFixed(3)+' m/s</div>'+
         '<div class="sb-bar"><div class="sb-fill" style="width:'+sbPct.toFixed(0)+'%;background:'+sbColor+'"></div></div>':'')+
         (v.levels?(
           '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">'+
-          '<div style="font-size:9px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em">'+D('levelSectionTitle')+'</div>'+
+          '<div style="font-size:13px;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em">'+D('levelSectionTitle')+'</div>'+
           '<div style="display:flex;gap:10px;align-items:flex-start">'+
           '<canvas id="lvlCanvas-'+v.id+'" width="150" height="180" style="flex-shrink:0"></canvas>'+
-          '<div style="font-size:9px;line-height:1.9;flex:1">'+
+          '<div style="font-size:13px;line-height:1.9;flex:1">'+
           (v.levels.MaxSC?'<div><span style="display:inline-block;width:9px;height:9px;background:#f43f5e;border-radius:2px;margin-right:5px"></span>'+(v.isHPR?D('maxEmergency'):D('compProtection'))+': '+v.levels.MaxSC.h_mm+'mm ('+v.levels.MaxSC.V_L+'L)</div>':'')+
           (v.levels.HHL?'<div><span style="display:inline-block;width:9px;height:9px;background:#f59e0b;border-radius:2px;margin-right:5px"></span>'+D('hhlAlarm')+': '+v.levels.HHL.h_mm+'mm ('+v.levels.HHL.V_L+'L)</div>':'')+
           (v.levels.HL?'<div><span style="display:inline-block;width:9px;height:9px;background:#22d3ee;border-radius:2px;margin-right:5px"></span><strong>'+(v.isHPR?D('hprOperating'):v.isThermosiphon?D('tsRetention'):(v.cat==='Trung Ap'||v.cat==='Trung Áp'?D('ecoFeed'):D('workingHL')))+': '+v.levels.HL.h_mm+'mm ('+v.levels.HL.V_L+'L)</strong></div>':'')+
@@ -2679,26 +2681,26 @@ const _render = {
         (v.nozzleCheck && v.orientation==='horizontal'?(
           '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">'+
           '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">'+
-          '<span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('returnLineVelTitle')+' ('+v.nozzleCheck.n+' '+D('linesUnit')+')</span>'+
-          '<span class="gate-badge '+(v.nozzleCheck.ok?'pass':'fail')+'" style="font-size:8px">'+(v.nozzleCheck.ok?D('gatePass'):D('gateShortLine'))+'</span>'+
+          '<span style="font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('returnLineVelTitle')+' ('+v.nozzleCheck.n+' '+D('linesUnit')+')</span>'+
+          '<span class="gate-badge '+(v.nozzleCheck.ok?'pass':'fail')+'" style="font-size:13px">'+(v.nozzleCheck.ok?D('gatePass'):D('gateShortLine'))+'</span>'+
           '</div>'+
-          '<div style="font-size:9px;color:var(--t2)">'+v.nozzleCheck.dn+': w='+v.nozzleCheck.w_actual.toFixed(2)+' / '+v.nozzleCheck.w_max.toFixed(2)+' m/s'+(v.nozzleCheck.ok?'':' — '+D('needMoreLines'))+'</div>'+
+          '<div style="font-size:13px;color:var(--t2)">'+v.nozzleCheck.dn+': w='+v.nozzleCheck.w_actual.toFixed(2)+' / '+v.nozzleCheck.w_max.toFixed(2)+' m/s'+(v.nozzleCheck.ok?'':' — '+D('needMoreLines'))+'</div>'+
           '</div>'
         ):'')+
         (v.ashraeCheck?(
           '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">'+
           '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'+
-          '<span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('ashraeCheckTitle')+'</span>'+
-          '<span class="gate-badge '+(v.ashraeCheck.status==='DAT'?'pass':'fail')+'" style="font-size:8px">'+(v.ashraeCheck.status==='DAT'?D('gatePass'):D('gateFail'))+'</span>'+
+          '<span style="font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('ashraeCheckTitle')+'</span>'+
+          '<span class="gate-badge '+(v.ashraeCheck.status==='DAT'?'pass':'fail')+'" style="font-size:13px">'+(v.ashraeCheck.status==='DAT'?D('gatePass'):D('gateFail'))+'</span>'+
           '</div>'+
-          '<div style="font-size:9px;color:var(--t2);line-height:1.7">'+
+          '<div style="font-size:13px;color:var(--t2);line-height:1.7">'+
           'h_LL='+v.ashraeCheck.h_LL.toFixed(0)+'mm · h_HL='+v.ashraeCheck.h_HL.toFixed(0)+'mm ('+v.ashraeCheck.V_HL.toFixed(0)+'L) · h_HHL='+v.ashraeCheck.h_HHL.toFixed(0)+'mm ('+v.ashraeCheck.V_HHL.toFixed(0)+'L) · h_Max='+v.ashraeCheck.h_MaxSC.toFixed(0)+'mm (H−'+v.ashraeCheck.sepDist_mm+')<br>'+
           D('vaporSpaceRemain')+': '+v.ashraeCheck.h_v_actual.toFixed(0)+'mm ('+(v.ashraeCheck.hv_ok?'≥'+v.ashraeCheck.hv_req_mm+'mm ✓':'<'+v.ashraeCheck.hv_req_mm+'mm ✗')+')<br>'+
           'w = '+v.ashraeCheck.w_actual.toFixed(3)+' / '+v.ashraeCheck.w_max_temp.toFixed(3)+' m/s ('+(v.ashraeCheck.area_ok?D('achieved'):D('exceeded'))+')'+
           '</div>'+
-          '<div style="font-size:8px;color:var(--amber);margin-top:4px;line-height:1.5">'+(v.ashraeCheck.extrapolated?'⚠ ':'✓ ')+v.ashraeCheck.note_w_source+'</div>'+
+          '<div style="font-size:13px;color:var(--amber);margin-top:4px;line-height:1.5">'+(v.ashraeCheck.extrapolated?'⚠ ':'✓ ')+v.ashraeCheck.note_w_source+'</div>'+
           (v.ashraeCheck.status!=='DAT' ? (
-            '<div style="font-size:8.5px;color:#fb7185;margin-top:5px;padding:6px 8px;background:rgba(242,73,107,.08);border-radius:4px;line-height:1.6">'+
+            '<div style="font-size:13px;color:#fb7185;margin-top:5px;padding:6px 8px;background:rgba(242,73,107,.08);border-radius:4px;line-height:1.6">'+
             '<strong>'+D('pp1NotAchieved')+'</strong>'+D('pp1Explain')+'<br>'+
             (!v.ashraeCheck.hv_ok ? D('vaporSpaceShortBy')+' '+Math.max(0,v.ashraeCheck.hv_req_mm-v.ashraeCheck.h_v_actual).toFixed(0)+'mm '+D('comparedTo')+' '+v.ashraeCheck.hv_req_mm+'mm '+D('required')+' ' : '')+
             (!v.ashraeCheck.area_ok ? D('velocityExceedBy')+' '+((v.ashraeCheck.w_actual/v.ashraeCheck.w_max_temp-1)*100).toFixed(0)+'% '+D('comparedToAllowed')+' ' : '')+
@@ -2710,16 +2712,16 @@ const _render = {
         (v.srfcCheck?(
           '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">'+
           '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'+
-          '<span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('srfcCheckTitle')+'</span>'+
-          '<span class="gate-badge '+(v.srfcCheck.hv_ok?'pass':'fail')+'" style="font-size:8px">'+(v.srfcCheck.hv_ok?D('gatePass'):D('gateFail'))+'</span>'+
+          '<span style="font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em">'+D('srfcCheckTitle')+'</span>'+
+          '<span class="gate-badge '+(v.srfcCheck.hv_ok?'pass':'fail')+'" style="font-size:13px">'+(v.srfcCheck.hv_ok?D('gatePass'):D('gateFail'))+'</span>'+
           '</div>'+
-          '<div style="font-size:9px;color:var(--t2);line-height:1.7">'+
+          '<div style="font-size:13px;color:var(--t2);line-height:1.7">'+
           D('circRatioUsed')+v.srfcCheck.n_used.toFixed(1)+' → '+D('factorLbl')+' (0.75+0.03n)='+v.srfcCheck.factor.toFixed(3)+'<br>'+
           D('vLgFeed')+v.srfcCheck.V_lg_L.toFixed(0)+'L · '+D('vdReturn')+v.srfcCheck.V_d_L.toFixed(0)+'L ('+D('retLiqZivi')+' '+(v.srfcCheck.ratioHoi*100).toFixed(1)+'% → '+v.srfcCheck.V_ret_L.toFixed(0)+'L)<br>'+
           D('hMinPumpProtect')+v.srfcCheck.h_Hmin_mm.toFixed(0)+'mm · H_d='+v.srfcCheck.h_Hd_mm.toFixed(0)+'mm · H_max='+v.srfcCheck.h_Hmax_mm.toFixed(0)+'mm '+D('hMaxFloatBuffer').replace('{b}',FLOAT_BUFFER_MM)+'<br>'+
           D('vaporSpaceRemain')+': '+v.srfcCheck.h_v_remaining.toFixed(0)+'mm ('+(v.srfcCheck.hv_ok?'≥400mm ✓':'<400mm ✗')+')'+
           '</div>'+
-          '<div style="font-size:8px;color:var(--amber);margin-top:4px;line-height:1.5">⚠ '+v.srfcCheck.note+'</div>'+
+          '<div style="font-size:13px;color:var(--amber);margin-top:4px;line-height:1.5">⚠ '+v.srfcCheck.note+'</div>'+
           '</div>'
         ):'')+
         '</div>';
@@ -2816,9 +2818,9 @@ const _render = {
       '<div class="kpi amber"><div class="kpi-lbl">'+D('gasInEvapDevice')+'</div><div class="kpi-val mono">'+gas.gasInEvap.toFixed(1)+'</div><div class="kpi-unit">kg NH3</div></div>'+
       '</div>'+
       '<div style="text-align:center;padding:14px;background:var(--green2);border:1px solid var(--green);border-radius:8px;margin-bottom:12px">'+
-      '<div style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:4px">'+D('totalGasCharge')+' (x'+gas.gasFactor+')</div>'+
+      '<div style="font-size:13px;color:var(--green);font-weight:700;margin-bottom:4px">'+D('totalGasCharge')+' (x'+gas.gasFactor+')</div>'+
       '<div style="font-size:32px;font-weight:900;font-family:monospace;color:var(--green)">'+(gas.totalGasCharge*gas.gasFactor).toFixed(0)+'</div>'+
-      '<div style="font-size:12px;color:var(--green)">kg NH3</div></div>'+
+      '<div style="font-size:13px;color:var(--green)">kg NH3</div></div>'+
       '<div class="twrap"><table>'+
       '<thead><tr><th>'+D('colComponent')+'</th><th class="r">'+D('colVolL')+'</th><th class="r">'+D('colFill')+'</th><th class="r">'+D('colRhoAvg')+'</th><th class="r">'+D('colGasKg')+'</th></tr></thead>'+
       '<tbody>'+rows+
@@ -2909,7 +2911,7 @@ const _handoff = {
     const stCount=cs.cSt?cs.cSt.filter(s=>s.active&&!s.isHighStage).length:0;
     document.getElementById('importPreview').innerHTML=
       '<div class="banner info" style="margin-bottom:10px"><div><strong>'+D('previewProject')+(bundle.projectName||'?')+'</strong><br>Tc='+(cs.Tc||'?')+'C - '+stCount+' '+D('previewCompStations')+'<br>'+D('previewFromRDN3')+(bundle.exportedAt||'?')+'</div></div>'+
-      '<p style="font-size:10px;color:var(--t2)">'+D('previewNote')+'</p>';
+      '<p style="font-size:13px;color:var(--t2)">'+D('previewNote')+'</p>';
     document.getElementById('importStep1').style.display='none';
     document.getElementById('importStep2').style.display='';
   },
@@ -2949,14 +2951,14 @@ const _handoff = {
       ? D('overallWarnMsg')
       : D('overallPassMsg');
     document.getElementById('auditModalBody').innerHTML =
-      '<div style="padding:8px 12px;border-radius:6px;background:'+gateMeta[overallGate].bg+';border:1px solid '+gateMeta[overallGate].b+';color:'+gateMeta[overallGate].c+';font-size:11px;margin-bottom:10px">'+overallMsg+'</div>'+
-      '<table style="width:100%;border-collapse:collapse;font-size:11px">'+
+      '<div style="padding:8px 12px;border-radius:6px;background:'+gateMeta[overallGate].bg+';border:1px solid '+gateMeta[overallGate].b+';color:'+gateMeta[overallGate].c+';font-size:13px;margin-bottom:10px">'+overallMsg+'</div>'+
+      '<table style="width:100%;border-collapse:collapse;font-size:13px">'+
       '<thead><tr style="background:var(--bg2)"><th style="padding:6px 8px;text-align:left">'+D('colVessel')+'</th><th style="padding:6px 8px;text-align:center">'+D('colStatus')+'</th><th style="padding:6px 8px;text-align:left">'+D('colNoteX')+'</th></tr></thead>'+
       '<tbody>'+vesselGates.map(function(g){
         const m=gateMeta[g.gate];
         return '<tr><td style="padding:6px 8px;border-top:1px solid var(--border)">'+g.name+'</td>'+
           '<td style="padding:6px 8px;border-top:1px solid var(--border);text-align:center"><span class="gate-badge" style="background:'+m.bg+';border:1px solid '+m.b+';color:'+m.c+'">'+m.i+' '+g.gate+'</span></td>'+
-          '<td style="padding:6px 8px;border-top:1px solid var(--border);color:var(--t3);font-size:10px">'+(g.note||'—')+'</td></tr>';
+          '<td style="padding:6px 8px;border-top:1px solid var(--border);color:var(--t3);font-size:13px">'+(g.note||'—')+'</td></tr>';
       }).join('')+
       '</tbody></table>';
     _ui.renderIcons();
@@ -2993,7 +2995,7 @@ const _handoff = {
         }
       },
       auditLog: (_state.auditLog||[]).concat([{ timestamp:new Date().toISOString(), app:'AppNH3Vessel', action:'export',
-        summary: 'Xuất → Pressure Vessel/BOQ · '+_state.vessels.length+' bình · gate tổng='+overallGate+' · gas='+(totalGasKg||'?')+'kg' }])
+        summary: 'Gửi sang Trạm 3/4 · '+_state.vessels.length+' bình · gate tổng='+overallGate+' · gas='+(totalGasKg||'?')+'kg' }])
     };
     const json=JSON.stringify(bundle,null,2);
     navigator.clipboard.writeText(json).catch(()=>{});

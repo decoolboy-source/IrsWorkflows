@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>RefrigDesign NH3 Enterprise Suite — Trạm 1</title>
+<title>Trạm 1 · Chu trình lạnh NH₃ — IRS</title>
 <!-- TECH STACK theo chuẩn Pressure Vessel Calculator: Tailwind CSS build qua CLI (KHÔNG dùng CDN runtime) -->
 <!-- jsPDF + AutoTable + font tiếng Việt nhúng trực tiếp bên dưới — KHÔNG dùng
      CDN runtime (Chart.js/xlsx/html2canvas cũ đã xóa vì không dùng tới/không
@@ -468,7 +468,7 @@ function setupVietnameseFont(doc){
    ═══════════════════════════════════════════════════════════════ */
 
 /* Gate badge PASS/WARN/FAIL/NOT_EVALUATED — 1 chuẩn duy nhất theo CONTRACT */
-.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:9.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.gate-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9999px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .gate-badge.pass{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399}
 .gate-badge.warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24}
 .gate-badge.fail{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#fb7185}
@@ -476,12 +476,12 @@ function setupVietnameseFont(doc){
 
 /* KPI card chuẩn — alias, tương thích ngược với .kpi/.summary-card đang có */
 .kpi-std{padding:11px 13px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--bg2,#1e293b);text-align:center}
-.kpi-std .kpi-std-lbl{font-size:9px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi-std .kpi-std-lbl{font-size:13px;color:var(--t3,#64748b);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .kpi-std .kpi-std-val{font-size:17px;font-weight:800;font-family:var(--mono,'JetBrains Mono',monospace)}
-.kpi-std .kpi-std-unit{font-size:9px;color:var(--t3,#64748b);margin-top:2px}
+.kpi-std .kpi-std-unit{font-size:13px;color:var(--t3,#64748b);margin-top:2px}
 
 /* Nút primary chuẩn — alias cho .btn-cyan/.btn-primary, dùng để bất kỳ app nào cũng gọi được */
-.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-std-primary{background:rgba(34,211,238,.12);border:1px solid #0891b2;color:#22d3ee;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn-std-primary:hover{background:rgba(34,211,238,.2)}
 
 /* ── Breakpoint trung gian (769-1100px) — thu gọn sidebar khi chia đôi màn hình PC/tablet,
@@ -500,7 +500,7 @@ function setupVietnameseFont(doc){
    dùng @apply cho .btn/.card/.kpi/.pill/.alert...). Lệnh build:
      npx tailwindcss -i input.css -o output.min.css --minify
    ═══════════════════════════════════════════════════════════════════════════ */
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Cascadia Code,Fira Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}html{-webkit-text-size-adjust:100%}body{min-height:100vh;--tw-bg-opacity:1;background-color:rgb(11 15 25/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1));font-family:Inter,Segoe UI,system-ui,sans-serif;font-size:13px;line-height:1.5}::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}::-webkit-scrollbar-thumb{border-radius:.25rem;--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.rd-app{display:grid;min-height:100vh;grid-template-rows:auto auto 1fr}.rd-header{position:sticky;top:0;z-index:50;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.625rem;padding:.625rem 1rem}.rd-header,.rd-nav{display:flex;border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.rd-nav{gap:.125rem;overflow-x:auto;padding-left:.5rem;padding-right:.5rem}.rd-body{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 96px)}.rd-sidebar{overflow-y:auto;border-right-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1));padding:.75rem}.rd-workspace{overflow-y:auto;overflow-x:hidden;padding:.875rem}.rd-hamburger{height:2.75rem;width:2.75rem;cursor:pointer;align-items:center;justify-content:center;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));font-size:1.125rem;line-height:1.75rem;--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1));display:none}.rd-overlay{display:none}@media (max-width:860px){.rd-hamburger{display:flex}.rd-body{grid-template-columns:1fr}.rd-sidebar{position:absolute;left:0;top:0;z-index:80;height:100%;width:18rem;--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);transform:translateX(-100%);transition:transform .25s}.rd-sidebar.open{transform:translateX(0)}.rd-overlay{position:absolute;inset:0;z-index:70;background-color:rgba(0,0,0,.5)}.rd-overlay.show{display:block}.g3,.g4,.g5,.g6{grid-template-columns:1fr 1fr!important}}.rd-tab{display:flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;gap:.375rem;white-space:nowrap;border-bottom-width:2px;border-color:transparent;padding:.625rem .75rem;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:rgb(100 116 139/var(--tw-text-opacity,1));transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.rd-tab,.rd-tab:hover{--tw-text-opacity:1}.rd-tab:hover{color:rgb(148 163 184/var(--tw-text-opacity,1))}.rd-tab.active{--tw-border-opacity:1;border-bottom-color:rgb(34 211 238/var(--tw-border-opacity,1));--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.field{margin-bottom:.625rem}.field label{margin-bottom:.25rem;display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.input-unit-wrap{position:relative}.input-unit-wrap .unit-badge{pointer-events:none;position:absolute;right:.625rem;top:50%;--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding-left:.25rem;padding-right:.25rem;font-size:9px;font-weight:700;text-transform:uppercase;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}input[type=date],input[type=number],input[type=password],input[type=text],select,textarea{width:100%;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding:.5rem .625rem;font-size:13px;--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1));outline:2px solid transparent;outline-offset:2px;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;min-height:38px}input:focus,select:focus,textarea:focus{--tw-border-opacity:1;border-color:rgb(8 145 178/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(36 52 72/var(--tw-bg-opacity,1))}select option{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}input[type=range]{width:100%;cursor:pointer;accent-color:#22d3ee;min-height:24px}input[type=checkbox]{height:18px;width:18px;cursor:pointer;accent-color:#22d3ee}.card{margin-bottom:.75rem;border-radius:10px;border-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1));padding:.875rem}.card-hdr{margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding-bottom:.5rem;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{display:grid;gap:.625rem}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g5,.g6{display:grid;gap:.375rem}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding:.625rem .75rem}.kpi-lbl{margin-bottom:.125rem;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.kpi-val{font-family:Cascadia Code,Fira Mono,Courier New,monospace;font-size:1.125rem;line-height:1.75rem;font-weight:700;line-height:1}.kpi-unit{margin-top:.125rem;font-size:10px;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.kpi.cyan .kpi-val{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.kpi.blue .kpi-val{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.kpi.amber .kpi-val{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.kpi.green .kpi-val{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.kpi.red .kpi-val{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.kpi.purple .kpi-val{--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}.kpi.indigo .kpi-val{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.twrap{overflow-x:auto;border-radius:.5rem;border-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}table{width:100%;border-collapse:collapse;font-size:11px}th{border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding:.5rem .625rem;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}td{border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding:.375rem .625rem;vertical-align:middle}tbody tr:nth-child(odd){--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}tbody tr:nth-child(2n){--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}tr:last-child td{border-bottom-width:0}tr:hover td{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.mono{font-family:Cascadia Code,Fira Mono,Courier New,monospace}.dim{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.r{text-align:right}.\!c,.c{text-align:center}.pill{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;border-radius:9999px;padding:.125rem .5rem;font-size:10px;font-weight:700}.pill.ok{border-width:1px;border-color:rgb(6 95 70/var(--tw-border-opacity,1));background-color:rgb(5 46 28/var(--tw-bg-opacity,1));color:rgb(52 211 153/var(--tw-text-opacity,1))}.pill.ok,.pill.warn{--tw-border-opacity:1;--tw-bg-opacity:1;--tw-text-opacity:1}.pill.warn{border-width:1px;border-color:rgb(146 64 14/var(--tw-border-opacity,1));background-color:rgb(45 26 5/var(--tw-bg-opacity,1));color:rgb(251 191 36/var(--tw-text-opacity,1))}.pill.err{border-width:1px;border-color:rgb(159 18 57/var(--tw-border-opacity,1));background-color:rgb(42 10 20/var(--tw-bg-opacity,1));color:rgb(251 113 133/var(--tw-text-opacity,1))}.pill.err,.pill.info{--tw-border-opacity:1;--tw-bg-opacity:1;--tw-text-opacity:1}.pill.info{border-width:1px;border-color:rgb(30 64 175/var(--tw-border-opacity,1));background-color:rgb(5 26 56/var(--tw-bg-opacity,1));color:rgb(96 165 250/var(--tw-text-opacity,1))}.pill.purple{border-width:1px;--tw-border-opacity:1;border-color:rgb(76 29 149/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 19 54/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(167 139 250/var(--tw-text-opacity,1))}@keyframes blink{0%,to{opacity:1}50%{opacity:.3}}.btn{display:inline-flex;min-height:44px;cursor:pointer;align-items:center;justify-content:center;gap:.375rem;border-radius:6px;border-style:none;padding:.5rem .875rem;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.btn:active{--tw-scale-x:.98;--tw-scale-y:.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.btn-cyan{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-cyan:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.btn-green{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-green:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.btn-red{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.btn-red:hover{--tw-bg-opacity:1;background-color:rgb(159 18 57/var(--tw-bg-opacity,1))}.btn-outline{border-width:1px;border-color:rgb(51 65 85/var(--tw-border-opacity,1));background-color:transparent;color:rgb(148 163 184/var(--tw-text-opacity,1))}.btn-outline,.btn-outline:hover{--tw-border-opacity:1;--tw-text-opacity:1}.btn-outline:hover{border-color:rgb(8 145 178/var(--tw-border-opacity,1));color:rgb(34 211 238/var(--tw-text-opacity,1))}.btn-ghost{background-color:transparent;padding:.375rem .5rem;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1));min-height:32px}.btn-sm{padding:.375rem .625rem;font-size:10px;min-height:32px}.alert{margin-bottom:.5rem;display:flex;align-items:flex-start;gap:.5rem;border-radius:6px;padding:.625rem .75rem;font-size:11px}.alert strong{margin-bottom:.125rem;display:block;font-size:.75rem;line-height:1rem}.alert.ok{border-width:1px;--tw-border-opacity:1;border-color:rgb(6 95 70/var(--tw-border-opacity,1));background-color:rgba(16,185,129,.07)}.alert.warn{border-width:1px;--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1));background-color:rgba(245,158,11,.07)}.alert.err{border-width:1px;--tw-border-opacity:1;border-color:rgb(190 18 60/var(--tw-border-opacity,1));background-color:rgba(244,63,94,.07)}.alert.info{border-width:1px;--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1));background-color:rgba(59,130,246,.07)}.sec-title{margin-bottom:.875rem;display:flex;align-items:center;gap:.5rem;border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding-bottom:.625rem;font-size:.875rem;line-height:1.25rem;font-weight:700}.sec-title .accent{height:1rem;width:3px;flex-shrink:0;border-radius:.25rem}hr{margin-top:.75rem;margin-bottom:.75rem;border-width:1px 0 0;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.dimmed{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.muted{--tw-text-opacity:1}.muted,.tag{color:rgb(148 163 184/var(--tw-text-opacity,1))}.tag{display:inline-block;border-radius:9999px;border-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding:.125rem .5rem;font-size:9px;--tw-text-opacity:1}.rd-modal-bg{position:absolute;inset:0;z-index:200;align-items:center;justify-content:center;overflow-y:auto;background-color:rgba(0,0,0,.6);padding:1rem;display:none}.rd-modal-bg.show{display:flex}.rd-modal{max-height:90vh;width:100%;max-width:560px;overflow-y:auto;border-radius:14px;border-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1));padding:1.25rem;--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.rd-modal-hdr{margin-bottom:.875rem;display:flex;align-items:center;justify-content:space-between;border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding-bottom:.625rem}.rd-modal-hdr h3{font-size:.875rem;line-height:1.25rem;font-weight:700}.rd-toast-wrap{pointer-events:none;position:absolute;bottom:1rem;left:1rem;z-index:300;flex-direction:column;max-width:calc(100vw - 32px)}.rd-toast,.rd-toast-wrap{display:flex;gap:.5rem}.rd-toast{pointer-events:auto;align-items:center;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1));padding:.625rem .875rem;font-size:.75rem;line-height:1rem;--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1));--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);min-width:220px;max-width:340px;animation:rd-toast-in .25s ease-out}.rd-toast.ok{border-left-width:3px;--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.rd-toast.err{border-left-width:3px;--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.rd-toast.warn{border-left-width:3px;--tw-border-opacity:1;border-left-color:rgb(245 158 11/var(--tw-border-opacity,1))}.rd-toast.info{border-left-width:3px;--tw-border-opacity:1;border-left-color:rgb(59 130 246/var(--tw-border-opacity,1))}@keyframes rd-toast-in{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.rd-toast.fade-out{animation:rd-toast-out .3s ease-in forwards}@keyframes rd-toast-out{to{opacity:0;transform:translateX(-12px)}}.rd-ai-wrap{position:absolute;bottom:1rem;right:1rem;z-index:90}.rd-ai-panel{width:20rem;max-width:90vw;flex-direction:column;overflow:hidden;border-radius:14px;border-width:1px;--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1));--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1));--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);display:none}.rd-ai-panel.open{display:flex}.rd-ai-hdr{display:flex;align-items:center;justify-content:space-between;border-bottom-width:1px;--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding:.625rem .875rem;font-size:.75rem;line-height:1rem;font-weight:700}.rd-ai-msgs{display:flex;max-height:18rem;flex-direction:column;gap:.375rem;overflow-y:auto;padding:.625rem}.rd-ai-msg{border-radius:6px;background-color:rgb(30 41 59/var(--tw-bg-opacity,1));padding:.375rem .625rem;font-size:11px;line-height:1.625;color:rgb(226 232 240/var(--tw-text-opacity,1))}.rd-ai-msg,.rd-ai-msg.user{--tw-bg-opacity:1;--tw-text-opacity:1}.rd-ai-msg.user{align-self:flex-end;background-color:rgb(29 78 216/var(--tw-bg-opacity,1));color:rgb(224 234 255/var(--tw-text-opacity,1));max-width:85%}.rd-ai-foot{display:flex;gap:.375rem;border-top-width:1px;border-color:rgb(30 41 59/var(--tw-border-opacity,1));padding:.5rem}.rd-ai-foot,.rd-ai-input{--tw-border-opacity:1}.rd-ai-input{flex:1 1 0%;border-radius:6px;border-width:1px;border-color:rgb(30 41 59/var(--tw-border-opacity,1));background-color:rgb(17 24 39/var(--tw-bg-opacity,1));padding:.375rem .5rem;font-size:11px;color:rgb(226 232 240/var(--tw-text-opacity,1));outline:2px solid transparent;outline-offset:2px;min-height:36px}.rd-ai-input,.rd-ai-toggle{--tw-bg-opacity:1;--tw-text-opacity:1}.rd-ai-toggle{display:flex;height:3rem;width:3rem;cursor:pointer;align-items:center;justify-content:center;border-radius:9999px;border-style:none;background-color:rgb(8 145 178/var(--tw-bg-opacity,1));font-size:1.125rem;line-height:1.75rem;color:rgb(255 255 255/var(--tw-text-opacity,1));--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.rd-ai-toggle:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.pass-stamp{border-radius:.5rem;border-width:3px;border-color:rgb(16 185 129/var(--tw-border-opacity,1));color:rgb(16 185 129/var(--tw-text-opacity,1))}.fail-stamp,.pass-stamp{display:inline-flex;--tw-rotate:-3deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));align-items:center;gap:.5rem;--tw-border-opacity:1;padding:.5rem 1.25rem;font-size:1.125rem;line-height:1.75rem;font-weight:900;letter-spacing:.1em;--tw-text-opacity:1}.fail-stamp{border-radius:.5rem;border-width:3px;border-color:rgb(244 63 94/var(--tw-border-opacity,1));color:rgb(244 63 94/var(--tw-text-opacity,1))}.static{position:static}.block{display:block}.flex{display:flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.contents{display:contents}.hidden{display:none}.italic{font-style:italic}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.hidden{display:none!important}
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Cascadia Code,Fira Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}html{-webkit-text-size-adjust:100%}body{min-height:100vh;--tw-bg-opacity:1;background-color:var(--bg0);--tw-text-opacity:1;color:var(--t1);font-family:Inter,Segoe UI,system-ui,sans-serif;font-size:13px;line-height:1.5}::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{--tw-bg-opacity:1;background-color:var(--bg1)}::-webkit-scrollbar-thumb{border-radius:.25rem;--tw-bg-opacity:1;background-color:var(--bg3)}.rd-app{display:grid;min-height:100vh;grid-template-rows:auto auto 1fr}.rd-header{position:sticky;top:0;z-index:50;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.625rem;padding:.625rem 1rem}.rd-header,.rd-nav{display:flex;border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);--tw-bg-opacity:1;background-color:var(--bg1)}.rd-nav{gap:.125rem;overflow-x:auto;padding-left:.5rem;padding-right:.5rem}.rd-body{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 96px)}.rd-sidebar{overflow-y:auto;border-right-width:1px;--tw-border-opacity:1;border-color:var(--border);--tw-bg-opacity:1;background-color:var(--bg1);padding:.75rem}.rd-workspace{overflow-y:auto;overflow-x:hidden;padding:.875rem}.rd-hamburger{height:2.75rem;width:2.75rem;cursor:pointer;align-items:center;justify-content:center;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:var(--border);--tw-bg-opacity:1;background-color:var(--bg2);font-size:1.125rem;line-height:1.75rem;--tw-text-opacity:1;color:var(--t1);display:none}.rd-overlay{display:none}@media (max-width:860px){.rd-hamburger{display:flex}.rd-body{grid-template-columns:1fr}.rd-sidebar{position:absolute;left:0;top:0;z-index:80;height:100%;width:18rem;--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);transform:translateX(-100%);transition:transform .25s}.rd-sidebar.open{transform:translateX(0)}.rd-overlay{position:absolute;inset:0;z-index:70;background-color:rgba(0,0,0,.5)}.rd-overlay.show{display:block}.g3,.g4,.g5,.g6{grid-template-columns:1fr 1fr!important}}.rd-tab{display:flex;min-height:44px;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;align-items:center;gap:.375rem;white-space:nowrap;border-bottom-width:2px;border-color:transparent;padding:.625rem .75rem;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:var(--t3);transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.rd-tab,.rd-tab:hover{--tw-text-opacity:1}.rd-tab:hover{color:var(--t2)}.rd-tab.active{--tw-border-opacity:1;border-bottom-color:var(--cyan);--tw-text-opacity:1;color:var(--cyan)}.field{margin-bottom:.625rem}.field label{margin-bottom:.25rem;display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:var(--t3)}.input-unit-wrap{position:relative}.input-unit-wrap .unit-badge{pointer-events:none;position:absolute;right:.625rem;top:50%;--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));--tw-bg-opacity:1;background-color:var(--bg2);padding-left:.25rem;padding-right:.25rem;font-size:13px;font-weight:700;text-transform:uppercase;--tw-text-opacity:1;color:var(--t3)}input[type=date],input[type=number],input[type=password],input[type=text],select,textarea{width:100%;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg2);padding:.5rem .625rem;font-size:13px;--tw-text-opacity:1;color:var(--t1);outline:2px solid transparent;outline-offset:2px;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s;min-height:38px}input:focus,select:focus,textarea:focus{--tw-border-opacity:1;border-color:var(--cyan);--tw-bg-opacity:1;background-color:var(--bg2)}select option{--tw-bg-opacity:1;background-color:var(--bg2)}input[type=range]{width:100%;cursor:pointer;accent-color:#22d3ee;min-height:24px}input[type=checkbox]{height:18px;width:18px;cursor:pointer;accent-color:#22d3ee}.card{margin-bottom:.75rem;border-radius:10px;border-width:1px;--tw-border-opacity:1;border-color:var(--border);--tw-bg-opacity:1;background-color:var(--bg1);padding:.875rem}.card-hdr{margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);padding-bottom:.5rem;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:var(--t2)}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{display:grid;gap:.625rem}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g5,.g6{display:grid;gap:.375rem}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi{border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg2);padding:.625rem .75rem}.kpi-lbl{margin-bottom:.125rem;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;--tw-text-opacity:1;color:var(--t3)}.kpi-val{font-family:Cascadia Code,Fira Mono,Courier New,monospace;font-size:1.125rem;line-height:1.75rem;font-weight:700;line-height:1}.kpi-unit{margin-top:.125rem;font-size:13px;--tw-text-opacity:1;color:var(--t3)}.kpi.cyan .kpi-val{--tw-text-opacity:1;color:var(--cyan)}.kpi.blue .kpi-val{--tw-text-opacity:1;color:var(--cyan)}.kpi.amber .kpi-val{--tw-text-opacity:1;color:var(--amber)}.kpi.green .kpi-val{--tw-text-opacity:1;color:var(--green)}.kpi.red .kpi-val{--tw-text-opacity:1;color:var(--red)}.kpi.purple .kpi-val{--tw-text-opacity:1;color:var(--violet)}.kpi.indigo .kpi-val{--tw-text-opacity:1;color:var(--cyan)}.twrap{overflow-x:auto;border-radius:.5rem;border-width:1px;--tw-border-opacity:1;border-color:var(--border)}table{width:100%;border-collapse:collapse;font-size:13px}th{border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg2);padding:.5rem .625rem;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;--tw-text-opacity:1;color:var(--t3)}td{border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);padding:.375rem .625rem;vertical-align:middle}tbody tr:nth-child(odd){--tw-bg-opacity:1;background-color:var(--bg1)}tbody tr:nth-child(2n){--tw-bg-opacity:1;background-color:var(--bg1)}tr:last-child td{border-bottom-width:0}tr:hover td{--tw-bg-opacity:1;background-color:var(--bg2)}.mono{font-family:Cascadia Code,Fira Mono,Courier New,monospace}.dim{--tw-text-opacity:1;color:var(--t3)}.r{text-align:right}.\!c,.c{text-align:center}.pill{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;border-radius:9999px;padding:.125rem .5rem;font-size:13px;font-weight:700}.pill.ok{border-width:1px;border-color:var(--green);background-color:var(--green2);color:var(--green)}.pill.ok,.pill.warn{--tw-border-opacity:1;--tw-bg-opacity:1;--tw-text-opacity:1}.pill.warn{border-width:1px;border-color:var(--amber);background-color:var(--amber2);color:var(--amber)}.pill.err{border-width:1px;border-color:var(--red);background-color:var(--red2);color:var(--red)}.pill.err,.pill.info{--tw-border-opacity:1;--tw-bg-opacity:1;--tw-text-opacity:1}.pill.info{border-width:1px;border-color:var(--cyan);background-color:var(--cyan3);color:var(--cyan)}.pill.purple{border-width:1px;--tw-border-opacity:1;border-color:var(--violet);--tw-bg-opacity:1;background-color:var(--violet2);--tw-text-opacity:1;color:var(--violet)}@keyframes blink{0%,to{opacity:1}50%{opacity:.3}}.btn{display:inline-flex;min-height:44px;cursor:pointer;align-items:center;justify-content:center;gap:.375rem;border-radius:6px;border-style:none;padding:.5rem .875rem;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.btn:active{--tw-scale-x:.98;--tw-scale-y:.98;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.btn-cyan{--tw-bg-opacity:1;background-color:var(--cyan);--tw-text-opacity:1;color:var(--on-accent)}.btn-cyan:hover{--tw-bg-opacity:1;background-color:var(--cyan2)}.btn-green{--tw-bg-opacity:1;background-color:var(--green);--tw-text-opacity:1;color:var(--on-accent)}.btn-green:hover{--tw-bg-opacity:1;background-color:var(--green)}.btn-red{--tw-bg-opacity:1;background-color:var(--red);--tw-text-opacity:1;color:var(--on-accent)}.btn-red:hover{--tw-bg-opacity:1;background-color:var(--red)}.btn-outline{border-width:1px;border-color:var(--border2);background-color:transparent;color:var(--t2)}.btn-outline,.btn-outline:hover{--tw-border-opacity:1;--tw-text-opacity:1}.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}.btn-ghost{background-color:transparent;padding:.375rem .5rem;--tw-text-opacity:1;color:var(--t3);min-height:32px}.btn-sm{padding:.375rem .625rem;font-size:13px;min-height:32px}.alert{margin-bottom:.5rem;display:flex;align-items:flex-start;gap:.5rem;border-radius:6px;padding:.625rem .75rem;font-size:13px}.alert strong{margin-bottom:.125rem;display:block;font-size:.75rem;line-height:1rem}.alert.ok{border-width:1px;--tw-border-opacity:1;border-color:var(--green);background-color:rgba(16,185,129,.07)}.alert.warn{border-width:1px;--tw-border-opacity:1;border-color:var(--amber);background-color:rgba(245,158,11,.07)}.alert.err{border-width:1px;--tw-border-opacity:1;border-color:var(--red);background-color:rgba(244,63,94,.07)}.alert.info{border-width:1px;--tw-border-opacity:1;border-color:var(--cyan);background-color:rgba(59,130,246,.07)}.sec-title{margin-bottom:.875rem;display:flex;align-items:center;gap:.5rem;border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);padding-bottom:.625rem;font-size:.875rem;line-height:1.25rem;font-weight:700}.sec-title .accent{height:1rem;width:3px;flex-shrink:0;border-radius:.25rem}hr{margin-top:.75rem;margin-bottom:.75rem;border-width:1px 0 0;--tw-border-opacity:1;border-color:var(--border)}.dimmed{--tw-text-opacity:1;color:var(--t3)}.muted{--tw-text-opacity:1}.muted,.tag{color:var(--t2)}.tag{display:inline-block;border-radius:9999px;border-width:1px;--tw-border-opacity:1;border-color:var(--border);--tw-bg-opacity:1;background-color:var(--bg2);padding:.125rem .5rem;font-size:13px;--tw-text-opacity:1}.rd-modal-bg{position:absolute;inset:0;z-index:200;align-items:center;justify-content:center;overflow-y:auto;background-color:rgba(0,0,0,.6);padding:1rem;display:none}.rd-modal-bg.show{display:flex}.rd-modal{max-height:90vh;width:100%;max-width:560px;overflow-y:auto;border-radius:14px;border-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg1);padding:1.25rem;--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.rd-modal-hdr{margin-bottom:.875rem;display:flex;align-items:center;justify-content:space-between;border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);padding-bottom:.625rem}.rd-modal-hdr h3{font-size:.875rem;line-height:1.25rem;font-weight:700}.rd-toast-wrap{pointer-events:none;position:absolute;bottom:1rem;left:1rem;z-index:300;flex-direction:column;max-width:calc(100vw - 32px)}.rd-toast,.rd-toast-wrap{display:flex;gap:.5rem}.rd-toast{pointer-events:auto;align-items:center;border-radius:6px;border-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg1);padding:.625rem .875rem;font-size:.75rem;line-height:1rem;--tw-text-opacity:1;color:var(--t1);--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);min-width:220px;max-width:340px;animation:rd-toast-in .25s ease-out}.rd-toast.ok{border-left-width:3px;--tw-border-opacity:1;border-left-color:var(--green)}.rd-toast.err{border-left-width:3px;--tw-border-opacity:1;border-left-color:var(--red)}.rd-toast.warn{border-left-width:3px;--tw-border-opacity:1;border-left-color:var(--amber)}.rd-toast.info{border-left-width:3px;--tw-border-opacity:1;border-left-color:var(--cyan)}@keyframes rd-toast-in{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.rd-toast.fade-out{animation:rd-toast-out .3s ease-in forwards}@keyframes rd-toast-out{to{opacity:0;transform:translateX(-12px)}}.rd-ai-wrap{position:absolute;bottom:1rem;right:1rem;z-index:90}.rd-ai-panel{width:20rem;max-width:90vw;flex-direction:column;overflow:hidden;border-radius:14px;border-width:1px;--tw-border-opacity:1;border-color:var(--border2);--tw-bg-opacity:1;background-color:var(--bg1);--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow);display:none}.rd-ai-panel.open{display:flex}.rd-ai-hdr{display:flex;align-items:center;justify-content:space-between;border-bottom-width:1px;--tw-border-opacity:1;border-color:var(--border);padding:.625rem .875rem;font-size:.75rem;line-height:1rem;font-weight:700}.rd-ai-msgs{display:flex;max-height:18rem;flex-direction:column;gap:.375rem;overflow-y:auto;padding:.625rem}.rd-ai-msg{border-radius:6px;background-color:var(--bg2);padding:.375rem .625rem;font-size:13px;line-height:1.625;color:var(--t1)}.rd-ai-msg,.rd-ai-msg.user{--tw-bg-opacity:1;--tw-text-opacity:1}.rd-ai-msg.user{align-self:flex-end;background-color:var(--cyan);color:var(--on-accent);max-width:85%}.rd-ai-foot{display:flex;gap:.375rem;border-top-width:1px;border-color:var(--border);padding:.5rem}.rd-ai-foot,.rd-ai-input{--tw-border-opacity:1}.rd-ai-input{flex:1 1 0%;border-radius:6px;border-width:1px;border-color:var(--border);background-color:var(--bg1);padding:.375rem .5rem;font-size:13px;color:var(--t1);outline:2px solid transparent;outline-offset:2px;min-height:36px}.rd-ai-input,.rd-ai-toggle{--tw-bg-opacity:1;--tw-text-opacity:1}.rd-ai-toggle{display:flex;height:3rem;width:3rem;cursor:pointer;align-items:center;justify-content:center;border-radius:9999px;border-style:none;background-color:var(--cyan);font-size:1.125rem;line-height:1.75rem;color:var(--on-accent);--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.rd-ai-toggle:hover{--tw-bg-opacity:1;background-color:var(--cyan2)}.pass-stamp{border-radius:.5rem;border-width:3px;border-color:var(--green);color:var(--green)}.fail-stamp,.pass-stamp{display:inline-flex;--tw-rotate:-3deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));align-items:center;gap:.5rem;--tw-border-opacity:1;padding:.5rem 1.25rem;font-size:1.125rem;line-height:1.75rem;font-weight:900;letter-spacing:.1em;--tw-text-opacity:1}.fail-stamp{border-radius:.5rem;border-width:3px;border-color:var(--red);color:var(--red)}.static{position:static}.block{display:block}.flex{display:flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.contents{display:contents}.hidden{display:none}.italic{font-style:italic}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.hidden{display:none!important}
 </style>
 <style>
 /* ── CSS cho station-card + cac bien the phan loai tram - truoc day CHUA tung
@@ -516,6 +516,9 @@ function setupVietnameseFont(doc){
 .station-card.batch-type{border-left-color:var(--green)}
 .station-card.disabled-station{opacity:.55;border-left-color:var(--t3)}
 </style>
+<link rel="stylesheet" href="assets/nasa-ui/irs-theme.css">
+<script src="assets/nasa-ui/nasa-ui.js"></script>
+<script src="assets/nasa-ui/irs-station.js"></script>
 </head>
 <body>
 
@@ -525,29 +528,29 @@ function setupVietnameseFont(doc){
 <header class="rd-header">
   <div style="display:flex;align-items:center;gap:8px">
     <button class="rd-hamburger" id="rdHamburger" onclick="RefrigDesignNH3.ui.toggleSidebar()">☰</button>
-    <div style="width:34px;height:34px;background:linear-gradient(135deg,var(--cyan-dim),var(--blue-dim));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff">NH₃</div>
+    <div style="width:34px;height:34px;background:#4f46e5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">1</div>
     <div>
-      <div style="font-size:12px;font-weight:800;letter-spacing:-.3px">RefrigDesign <span style="color:var(--cyan)">NH3</span> Enterprise Suite</div>
-      <div style="font-size:8.5px;color:var(--t3);font-family:var(--mono)" id="rdProjectBadge">Chưa có dự án</div>
+      <div style="font-size:15px;font-weight:700" id="t_appTitle">Trạm 1 · Chu trình lạnh NH₃</div>
+      <div style="font-size:13px;color:var(--t3);font-family:var(--mono)" id="rdProjectBadge">Chưa có dự án</div>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
     <button class="pill info langbtn" data-lang="vi" onclick="RefrigDesignNH3.i18n.setLang('vi')" id="rdLangViBtn" style="cursor:pointer;border:none">VI</button>
     <button class="pill info langbtn" data-lang="en" onclick="RefrigDesignNH3.i18n.setLang('en')" id="rdLangEnBtn" style="cursor:pointer;border:none">EN</button>
     <span class="pill purple" id="rdUnitBadge">SI</span>
-    <button class="btn btn-outline btn-sm" onclick="RefrigDesignNH3.report.openExportModal()" id="t_btnReport">↓ Báo cáo</button>
+    <button class="btn btn-outline btn-sm" onclick="RefrigDesignNH3.report.openExportModal()" style="display:inline-flex;align-items:center;gap:6px"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span id="t_btnReport">Báo cáo PDF</span></button>
   </div>
 </header>
 
 <!-- ═══════ NAV TABS ═══════ -->
 <nav class="rd-nav" id="rdNav">
-  <div class="rd-tab active" data-tab="t-calc" onclick="RefrigDesignNH3.ui.switchTab('t-calc',this)"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> <span class="tab-label">Tổng Quan</span></div>
-  <div class="rd-tab" data-tab="t-comp" onclick="RefrigDesignNH3.ui.switchTab('t-comp',this)"><i data-lucide="wrench" class="w-3.5 h-3.5"></i> <span class="tab-label">Máy Nén &amp; Dàn Ngưng</span></div>
-  <div class="rd-tab" data-tab="t-schem" onclick="RefrigDesignNH3.ui.switchTab('t-schem',this)"><i data-lucide="ruler" class="w-3.5 h-3.5"></i> <span class="tab-label">Sơ Đồ Hệ Thống</span></div>
-  <div class="rd-tab" data-tab="t-audit" onclick="RefrigDesignNH3.ui.switchTab('t-audit',this)"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span class="tab-label">Đăng Kiểm AI</span></div>
-  <div class="rd-tab" data-tab="t-admin" onclick="RefrigDesignNH3.ui.switchTab('t-admin',this)"><i data-lucide="database" class="w-3.5 h-3.5"></i> <span class="tab-label">Quản Lý &amp; Admin</span></div>
-  <div class="rd-tab" data-tab="t-settings" onclick="RefrigDesignNH3.ui.switchTab('t-settings',this)"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i> <span class="tab-label">Cài Đặt</span></div>
-  <div class="rd-tab" data-tab="t-about" onclick="RefrigDesignNH3.ui.switchTab('t-about',this)"><i data-lucide="info" class="w-3.5 h-3.5"></i> <span class="tab-label">Thông Tin</span></div>
+  <div class="rd-tab active" data-tab="t-calc" onclick="RefrigDesignNH3.ui.switchTab('t-calc',this)"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> <span class="tab-label">Thông số</span></div>
+  <div class="rd-tab" data-tab="t-comp" onclick="RefrigDesignNH3.ui.switchTab('t-comp',this)"><i data-lucide="wrench" class="w-3.5 h-3.5"></i> <span class="tab-label">Máy nén và dàn ngưng</span></div>
+  <div class="rd-tab" data-tab="t-schem" onclick="RefrigDesignNH3.ui.switchTab('t-schem',this)"><i data-lucide="ruler" class="w-3.5 h-3.5"></i> <span class="tab-label">Sơ đồ hệ thống</span></div>
+  <div class="rd-tab" data-tab="t-audit" onclick="RefrigDesignNH3.ui.switchTab('t-audit',this)"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span class="tab-label">Kiểm tra thiết kế</span></div>
+  <div class="rd-tab" data-tab="t-admin" onclick="RefrigDesignNH3.ui.switchTab('t-admin',this)"><i data-lucide="database" class="w-3.5 h-3.5"></i> <span class="tab-label">Cơ sở dữ liệu</span></div>
+  <div class="rd-tab" data-tab="t-settings" onclick="RefrigDesignNH3.ui.switchTab('t-settings',this)"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i> <span class="tab-label">Cài đặt</span></div>
+  <div class="rd-tab" data-tab="t-about" onclick="RefrigDesignNH3.ui.switchTab('t-about',this)"><i data-lucide="info" class="w-3.5 h-3.5"></i> <span class="tab-label">Giới thiệu</span></div>
 </nav>
 
 <!-- ═══════ BODY ═══════ -->
@@ -556,59 +559,59 @@ function setupVietnameseFont(doc){
 
 <!-- SIDEBAR -->
 <aside class="rd-sidebar" id="rdSidebar">
-  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:6px 4px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secCentral">Thông số trung tâm</div>
+  <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:6px 4px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secCentral">Thông số trung tâm</div>
   <div class="field">
     <label id="t_lblTc">Nhiệt độ ngưng tụ Tc (°C)</label>
     <div style="display:flex;align-items:center;gap:6px">
       <input type="range" min="25" max="50" step="0.5" value="35" id="slTc" oninput="RefrigDesignNH3.ui.onParam()">
-      <span class="mono" style="font-size:12px;color:var(--amber);min-width:38px" id="lTc">35°C</span>
+      <span class="mono" style="font-size:13px;color:var(--amber);min-width:38px" id="lTc">35°C</span>
     </div>
   </div>
   <div class="field">
     <label id="t_lblTi">Nhiệt độ trung gian Ti (°C)</label>
     <div style="display:flex;align-items:center;gap:6px">
       <input type="range" min="-15" max="10" step="0.5" value="2" id="slTi" oninput="RefrigDesignNH3.ui.onParam()">
-      <span class="mono" style="font-size:12px;color:var(--purple);min-width:38px" id="lTi">-5°C</span>
+      <span class="mono" style="font-size:13px;color:var(--purple);min-width:38px" id="lTi">-5°C</span>
     </div>
   </div>
   <div class="field">
     <label id="t_lblSH">Quá nhiệt hơi hút Tsh (K)</label>
     <div style="display:flex;align-items:center;gap:6px">
       <input type="range" min="0" max="20" step="1" value="5" id="slSH" oninput="RefrigDesignNH3.ui.onParam()">
-      <span class="mono" style="font-size:12px;color:var(--cyan);min-width:32px" id="lSH">8K</span>
+      <span class="mono" style="font-size:13px;color:var(--cyan);min-width:32px" id="lSH">8K</span>
     </div>
   </div>
   <div class="field">
     <label id="t_lblTwb">Nhiệt độ bầu ướt Twb (°C)</label>
     <div style="display:flex;align-items:center;gap:6px">
       <input type="range" min="22" max="34" step="0.5" value="28" id="slTwb" oninput="RefrigDesignNH3.ui.onParam()">
-      <span class="mono" style="font-size:12px;color:var(--blue);min-width:38px" id="lTwb">28°C</span>
+      <span class="mono" style="font-size:13px;color:var(--blue);min-width:38px" id="lTwb">28°C</span>
     </div>
   </div>
 
-  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secClimate">Khí hậu địa phương</div>
+  <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secClimate">Khí hậu địa phương</div>
   <div class="field">
     <label id="t_lblProvince">Tỉnh / Thành phố (QCVN 02:2022/BXD)</label>
     <select id="selProvince" onchange="RefrigDesignNH3.climate.applyProvince()">
       <option value="" id="t_optProvince">— Chọn tỉnh/thành —</option>
     </select>
   </div>
-  <div id="provinceBorrowedNote" class="hidden" style="font-size:9.5px;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:var(--r);padding:6px 8px;margin-bottom:8px;line-height:1.5"></div>
-  <div style="font-size:9px;color:var(--t3);line-height:1.5;margin-bottom:8px" id="t_climateNote">Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD. Có thể chỉnh tay sau khi áp dụng.</div>
+  <div id="provinceBorrowedNote" class="hidden" style="font-size:13px;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:var(--r);padding:6px 8px;margin-bottom:8px;line-height:1.5"></div>
+  <div style="font-size:13px;color:var(--t3);line-height:1.5;margin-bottom:8px" id="t_climateNote">Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD. Có thể chỉnh tay sau khi áp dụng.</div>
 
   <!-- Trạm 1 giờ chọn thiết bị trực tiếp từ catalog nội bộ (Te/thể tích coil đã có
        sẵn theo từng thiết bị) — không còn nhập dữ liệu từ CSHL nữa. Dùng nút
        "+ Thêm trạm tính toán" ở tab Tổng Quan để bắt đầu. -->
-  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px"><i data-lucide="link-2" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secExport">Xuất dữ liệu</span></div>
+  <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px"><i data-lucide="link-2" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secExport">Xuất dữ liệu</span></div>
 
-  <button onclick="RefrigDesignNH3.handoff.exportToVesselCalc()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:9.5px;font-weight:700;cursor:pointer;margin-bottom:4px" onmouseover="this.style.color='var(--cyan)';this.style.borderColor='#0891b2'" onmouseout="this.style.color='var(--t2)';this.style.borderColor='var(--border)'">
-    <i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnExportVessel">Xuất → NH3 Vessel Calc (Trạm 2)</span>
+  <button onclick="RefrigDesignNH3.handoff.exportToVesselCalc()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:13px;font-weight:700;cursor:pointer;margin-bottom:4px" onmouseover="this.style.color='var(--cyan)';this.style.borderColor='#0891b2'" onmouseout="this.style.color='var(--t2)';this.style.borderColor='var(--border)'">
+    <i data-lucide="send" class="w-3.5 h-3.5"></i> <span id="t_btnExportVessel">Gửi sang Trạm 2</span>
   </button>
-  <button onclick="RefrigDesignNH3.handoff.exportToBOQ()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:9.5px;font-weight:700;cursor:pointer;margin-bottom:8px" onmouseover="this.style.color='var(--green)';this.style.borderColor='#047857'" onmouseout="this.style.color='var(--t2)';this.style.borderColor='var(--border)'">
-    <i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span id="t_btnExportBOQ">Xuất → BOQ &amp; Cost Estimate (Trạm 4)</span>
+  <button onclick="RefrigDesignNH3.handoff.exportToBOQ()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--t2);font-size:13px;font-weight:700;cursor:pointer;margin-bottom:8px" onmouseover="this.style.color='var(--green)';this.style.borderColor='#047857'" onmouseout="this.style.color='var(--t2)';this.style.borderColor='var(--border)'">
+    <i data-lucide="send" class="w-3.5 h-3.5"></i> <span id="t_btnExportBOQ">Gửi sang Trạm 4</span>
   </button>
 
-  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secThermoResult">Kết quả nhiệt động</div>
+  <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding:10px 4px 6px;border-bottom:1px solid var(--border);margin-bottom:8px" id="t_secThermoResult">Kết quả nhiệt động</div>
   <div style="display:flex;flex-direction:column;gap:5px">
     <div class="kpi amber" style="padding:7px 9px"><div class="kpi-lbl" id="t_lblPeMin">Pe thấp nhất</div><div class="kpi-val mono" id="sPeMin" style="font-size:14px">—</div><div class="kpi-unit">MPa</div></div>
     <div class="kpi red" style="padding:7px 9px"><div class="kpi-lbl" id="t_lblPc">Pc cao áp</div><div class="kpi-val mono" id="sPc" style="font-size:14px">—</div><div class="kpi-unit">MPa</div></div>
@@ -696,7 +699,7 @@ function setupVietnameseFont(doc){
 <div class="rd-modal-bg" id="modalConfirm">
   <div class="rd-modal" style="max-width:380px">
     <div class="rd-modal-hdr"><h3 id="confirmTitle">Xác nhận</h3><!-- confirmTitle set dong bang JS, khong gan static id --></div>
-    <p id="confirmMsg" style="font-size:12px;color:var(--t2);margin-bottom:16px"></p>
+    <p id="confirmMsg" style="font-size:13px;color:var(--t2);margin-bottom:16px"></p>
     <div style="display:flex;gap:8px">
       <button class="btn btn-outline" style="flex:1" onclick="RefrigDesignNH3.ui.hideModal('modalConfirm')" id="t_btnCancel">Hủy</button>
       <button class="btn btn-red" style="flex:1" id="confirmBtn">Xác nhận</button>
@@ -726,7 +729,7 @@ function setupVietnameseFont(doc){
 <div class="rd-modal-bg" id="modalImportFile">
   <div class="rd-modal">
     <div class="rd-modal-hdr"><h3><i data-lucide="file-up" class="w-4 h-4"></i> <span id="t_modalUploadTitle">Tải lên dữ liệu</span></h3><button class="btn btn-ghost" onclick="RefrigDesignNH3.ui.hideModal('modalImportFile')">✕</button></div>
-    <p style="font-size:11px;color:var(--t2);margin-bottom:10px" id="t_uploadDesc">Chọn nhóm thiết bị và tải file .xlsx/.csv hoặc .json để nhập dữ liệu vào catalog mà không cần sửa code.</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:10px" id="t_uploadDesc">Chọn nhóm thiết bị và tải file .xlsx/.csv hoặc .json để nhập dữ liệu vào catalog mà không cần sửa code.</p>
     <div class="field"><label id="t_lblTargetCat">Nhóm thiết bị đích</label>
       <select id="importTargetCat">
         <option value="screwComps" id="t_optScrew">Máy nén trục vít</option>
@@ -742,7 +745,7 @@ function setupVietnameseFont(doc){
     <div class="field"><label id="t_lblChooseFile">Chọn file (.xlsx, .csv, .json)</label>
       <input type="file" id="importFileInput" accept=".xlsx,.csv,.json">
     </div>
-    <div id="importPreview" style="font-size:11px;color:var(--t2);max-height:200px;overflow-y:auto;margin-bottom:10px"></div>
+    <div id="importPreview" style="font-size:13px;color:var(--t2);max-height:200px;overflow-y:auto;margin-bottom:10px"></div>
     <button class="btn btn-green" style="width:100%" onclick="RefrigDesignNH3.admin.processImportFile()" id="t_btnImportDB">Nhập vào Database</button>
   </div>
 </div>
@@ -1168,16 +1171,16 @@ NS.db = (function(){
     const body = document.getElementById('projectListBody');
     if(!body) return;
     if(!list.length){
-      body.innerHTML = '<div style="text-align:center;color:var(--t3);padding:20px;font-size:12px">Chưa có dự án nào. Tạo dự án mới để bắt đầu.</div>';
+      body.innerHTML = '<div style="text-align:center;color:var(--t3);padding:20px;font-size:13px">Chưa có dự án nào. Tạo dự án mới để bắt đầu.</div>';
       return;
     }
     body.innerHTML = list.sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)).map(p=>`
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-bottom:8px;${p.id===currentProjectId?'border-color:var(--cyan)':''}">
         <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
           <div style="flex:1">
-            <div style="font-weight:700;font-size:12px">${esc(p.name)} ${p.id===currentProjectId?'<span class="pill info">Đang mở</span>':''}</div>
-            <div style="font-size:10px;color:var(--t3);margin-top:3px">${esc(p.client||'—')} · ${esc(p.address||'—')}</div>
-            <div style="font-size:9px;color:var(--t3);margin-top:2px">Cập nhật: ${new Date(p.updatedAt).toLocaleString('vi-VN')}</div>
+            <div style="font-weight:700;font-size:13px">${esc(p.name)} ${p.id===currentProjectId?'<span class="pill info">Đang mở</span>':''}</div>
+            <div style="font-size:13px;color:var(--t3);margin-top:3px">${esc(p.client||'—')} · ${esc(p.address||'—')}</div>
+            <div style="font-size:13px;color:var(--t3);margin-top:2px">Cập nhật: ${new Date(p.updatedAt).toLocaleString('vi-VN')}</div>
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
             <button class="btn btn-outline btn-sm" onclick='RefrigDesignNH3.db.loadProject("${p.id}")'>Mở</button>
@@ -1321,26 +1324,26 @@ NS.i18n = (function(){
   if(lang==='vn') lang='vi';
   const STR = {
     vi: {
-      calc:'Tổng Quan', comp:'Máy Nén & Dàn Ngưng', schem:'Sơ Đồ Hệ Thống',
-      audit:'Đăng Kiểm AI',
-      admin:'Quản Lý & Admin', settings:'Cài Đặt', about:'Thông Tin',
+      calc:'Thông số', comp:'Máy nén và dàn ngưng', schem:'Sơ đồ hệ thống',
+      audit:'Kiểm tra thiết kế',
+      admin:'Cơ sở dữ liệu', settings:'Cài đặt', about:'Giới thiệu',
     },
     en: {
-      calc:'Overview', comp:'Compressors & Condensers', schem:'System Schematic',
-      audit:'AI Certification',
-      admin:'Management & Admin', settings:'Settings', about:'About',
+      calc:'Inputs', comp:'Compressors and condensers', schem:'System schematic',
+      audit:'Design check',
+      admin:'Database', settings:'Settings', about:'About',
     }
   };
   // I18N cho nhan tinh (id="t_xxx") trong header/sidebar/modal — mo rong dan
   // theo tung phan, KHONG lam mot lan cho toan bo 4391 dong (rui ro cao).
   const I18N = {
     vi: {
-      t_btnReport:'↓ Báo cáo', t_secCentral:'Thông số trung tâm',
+      t_btnReport:'Báo cáo PDF', t_appTitle:'Trạm 1 · Chu trình lạnh NH₃', t_secCentral:'Thông số trung tâm',
       t_lblTc:'Nhiệt độ ngưng tụ Tc (°C)', t_lblTi:'Nhiệt độ trung gian Ti (°C)',
       t_lblSH:'Quá nhiệt hơi hút Tsh (K)', t_lblTwb:'Nhiệt độ bầu ướt Twb (°C)',
       t_secClimate:'Khí hậu địa phương', t_lblProvince:'Tỉnh / Thành phố (QCVN 02:2022/BXD)',
       t_optProvince:'— Chọn tỉnh/thành —', t_climateNote:'Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD. Có thể chỉnh tay sau khi áp dụng.',
-      t_secExport:'Xuất dữ liệu', t_btnExportVessel:'Xuất → NH3 Vessel Calc (Trạm 2)', t_btnExportBOQ:'Xuất → BOQ & Cost Estimate (Trạm 4)',
+      t_secExport:'Gửi sang trạm sau', t_btnExportVessel:'Gửi sang Trạm 2', t_btnExportBOQ:'Gửi sang Trạm 4',
       t_secThermoResult:'Kết quả nhiệt động', t_lblPeMin:'Pe thấp nhất', t_lblPc:'Pc cao áp', t_lblTotalQ:'Tổng Q yêu cầu', t_lblTotalQact:'Tổng Q thực nén', t_lblCOP:'COP hệ thống (gồm quạt, bơm)',
       t_aiHeader:'AI Tư vấn nhiệt lạnh', t_aiWelcome:'Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, gas charge... — không cần API key, không kết nối ra ngoài.',
       t_modalProjectsTitle:'Quản lý Dự án', t_btnNewProject:'+ Tạo dự án mới',
@@ -1380,12 +1383,12 @@ NS.i18n = (function(){
       t_noProjectYet:'Chưa có dự án', t_openProjectMgmt:'Mở quản lý dự án', t_changeProject:'Đổi dự án',
     },
     en: {
-      t_btnReport:'↓ Report', t_secCentral:'Central Parameters',
+      t_btnReport:'PDF report', t_appTitle:'Station 1 · NH₃ refrigeration cycle', t_secCentral:'Central Parameters',
       t_lblTc:'Condensing Temp Tc (°C)', t_lblTi:'Intermediate Temp Ti (°C)',
       t_lblSH:'Suction Superheat Tsh (K)', t_lblTwb:'Wet-bulb Temp Twb (°C)',
       t_secClimate:'Local Climate', t_lblProvince:'Province / City (QCVN 02:2022/BXD)',
       t_optProvince:'— Select province/city —', t_climateNote:'Climate data referenced per QCVN 02:2022/BXD. Can be adjusted manually after applying.',
-      t_secExport:'Export Data', t_btnExportVessel:'Export → NH3 Vessel Calc (Station 2)', t_btnExportBOQ:'Export → BOQ & Cost Estimate (Station 4)',
+      t_secExport:'Send to next station', t_btnExportVessel:'Send to Station 2', t_btnExportBOQ:'Send to Station 4',
       t_secThermoResult:'Thermodynamic Results', t_lblPeMin:'Min Pe', t_lblPc:'High-side Pc', t_lblTotalQ:'Total Q required', t_lblTotalQact:'Total Q actual', t_lblCOP:'System COP (incl. fans, pumps)',
       t_aiHeader:'AI Refrigeration Advisor', t_aiWelcome:'Hello! I answer basic technical questions offline about COP, Booster cycles, TCVN 8366 pressure vessels, condensers, gas charge... — no API key needed, no external connection.',
       t_modalProjectsTitle:'Project Management', t_btnNewProject:'+ Create New Project',
@@ -1463,8 +1466,8 @@ NS.i18n = (function(){
     massBalanceNote:{vi:'Lưu lượng lỏng phân bổ',en:'Distributed liquid flow'},
     massBalanceVs:{vi:'lệch so với nhu cầu dàn lạnh',en:'deviates from evaporator demand'},
     massBalanceThresh:{vi:'quá ngưỡng 15% — kiểm tra lại matching máy nén từng trạm.',en:'exceeds 15% threshold — recheck compressor matching for each station.'},
-    massBalanceSeeAudit:{vi:'Xem chi tiết tại Tab Đăng Kiểm AI.',en:'See details in AI Certification tab.'},
-    cycleTooltip:{vi:'Xem/đổi chu trình ở tab Máy Nén & Dàn Ngưng',en:'View/change cycle in Compressors & Condensers tab'},
+    massBalanceSeeAudit:{vi:'Xem chi tiết tại Tab Kiểm tra thiết kế.',en:'See details in the Design check tab.'},
+    cycleTooltip:{vi:'Xem/đổi chu trình ở tab Máy nén và dàn ngưng',en:'View/change cycle in Compressors & Condensers tab'},
     offLabel:{vi:'Off',en:'Off'},
     highStageTitle:{vi:'Trạm tầm cao — Kích hoạt tự động từ Booster',en:'High Stage — Auto-activated from Booster'},
     highStageNote:{vi:'Chọn máy nén và điều chỉnh số lượng tại',en:'Select compressor and adjust quantity at'},
@@ -1662,7 +1665,7 @@ NS.handoff = (function(){
 
     if(!NS.state.auditLog) NS.state.auditLog = [];
     NS.state.auditLog.push({ timestamp: new Date().toISOString(), app:'RefrigDesignNH3', action:'export',
-      summary: 'Xuất → BOQ & Cost Estimate · '+compressors.length+' máy nén · '+condensers.length+' dàn ngưng · tổng điện='+(totalCompKW+totalCondKW+totalLoadKW).toFixed(1)+'kW' });
+      summary: 'Gửi sang Trạm 4 · '+compressors.length+' máy nén · '+condensers.length+' dàn ngưng · tổng điện='+(totalCompKW+totalCondKW+totalLoadKW).toFixed(1)+'kW' });
 
     const toastType = stageStatus==='FAIL' ? 'err' : stageStatus==='WARN' ? 'warn' : 'ok';
     const toastIcon = stageStatus==='FAIL' ? '⛔' : stageStatus==='WARN' ? '⚠️' : '✅';
@@ -1739,7 +1742,7 @@ NS.handoff = (function(){
 
     if(!NS.state.auditLog) NS.state.auditLog = [];
     NS.state.auditLog.push({ timestamp: new Date().toISOString(), app:'RefrigDesignNH3', action:'export',
-      summary: 'Xuất → NH3 Vessel Calculator · ' + activeStations.length + ' trạm · Tc=' + NS.calc.calcState.Tc + '°C' });
+      summary: 'Gửi sang Trạm 2 · ' + activeStations.length + ' trạm · Tc=' + NS.calc.calcState.Tc + '°C' });
 
     NS.ui.toast('ok', 'Đã xuất Data Passport → NH3 Vessel Calculator (' + (copied?'đã copy clipboard + ':'') + 'tải file JSON)');
     try{ window.dispatchEvent(new CustomEvent('HUB:export', {detail:{to:'nh3vessel', bundle:bundle}})); }catch(e){}
@@ -2827,7 +2830,7 @@ function renderStations(){
   }
   // Ẩn trạm cao áp (isHighStage) khỏi tab Tổng Quan — đây là cụm máy nén tầm cao
   // tự động sinh ra (không phải 1 hệ bay hơi/tải lạnh riêng), không cần thiết
-  // hiển thị ở đây. Vẫn hiển thị đầy đủ ở tab Máy Nén & Dàn Ngưng để chọn máy.
+  // hiển thị ở đây. Vẫn hiển thị đầy đủ ở tab Máy nén và dàn ngưng để chọn máy.
   html+=cSt.filter(s=>!s.isHighStage).map(s=>renderOneStation(s)).join('');
   grid.innerHTML=html;
 }
@@ -2856,17 +2859,17 @@ function renderOneStation(s){
   <div class="st-hdr">
     <div style="display:flex;align-items:center;gap:7px">
       ${!isHS?`<input type="checkbox" ${s.enabled?'checked':''} onchange="stSet('${s.id}','enabled',this.checked);renderAll()">`:''}
-      <span style="font-weight:800;font-size:12px">${s.name}</span>
-      <span class="pill info" style="font-size:8px">${s.code}</span>
+      <span style="font-weight:800;font-size:13px">${s.name}</span>
+      <span class="pill info" style="font-size:13px">${s.code}</span>
       ${!isHS?`<span class="tag" title="${NS.i18n.D('cycleTooltip')}">${CYCLE_LABELS[s.cycle]||s.cycle}</span>`:''}
-      ${feedSuggest && feedSuggest.value ? `<span class="pill ${feedSuggest.mixed?'warn':'info'}" style="font-size:8px" title="${feedSuggest.mixed?'⚠ Thiết bị tải trong trạm KHÔNG cùng chế độ cấp dịch — kiểm tra lại danh sách thiết bị. Đang ưu tiên Bơm (an toàn hơn).':'Gợi ý chế độ cấp dịch dựa trên thiết bị tải trong trạm — sẽ gửi làm mặc định sang Trạm 2.'}">${feedSuggest.mixed?'⚠ ':''}${feedLabelMap[feedSuggest.value]||feedSuggest.value}</span>` : ''}
-      ${isHS?'<span class="pill purple" style="font-size:8px">AUTO</span>':''}
+      ${feedSuggest && feedSuggest.value ? `<span class="pill ${feedSuggest.mixed?'warn':'info'}" style="font-size:13px" title="${feedSuggest.mixed?'⚠ Thiết bị tải trong trạm KHÔNG cùng chế độ cấp dịch — kiểm tra lại danh sách thiết bị. Đang ưu tiên Bơm (an toàn hơn).':'Gợi ý chế độ cấp dịch dựa trên thiết bị tải trong trạm — sẽ gửi làm mặc định sang Trạm 2.'}">${feedSuggest.mixed?'⚠ ':''}${feedLabelMap[feedSuggest.value]||feedSuggest.value}</span>` : ''}
+      ${isHS?'<span class="pill purple" style="font-size:13px">AUTO</span>':''}
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       ${s.active?`
         <span class="mono" style="color:var(--green);font-size:13px;font-weight:800">${(s.Qact||0).toFixed(0)} kW</span>
-        <span class="mono" style="color:${devColor};font-size:10px">${dev>0?'+':''}${dev.toFixed(1)}%</span>
-        <span class="pill amber" style="font-size:8px">P_el≈${(s.Pe_comp||0).toFixed(0)}kW</span>
+        <span class="mono" style="color:${devColor};font-size:13px">${dev>0?'+':''}${dev.toFixed(1)}%</span>
+        <span class="pill amber" style="font-size:13px">P_el≈${(s.Pe_comp||0).toFixed(0)}kW</span>
       `:`<span class="pill warn">${NS.i18n.D('offLabel')}</span>`}
       ${!isHS?`<button class="btn btn-ghost btn-sm" onclick="removeStation('${s.id}')">✕</button>`:''}
     </div>
@@ -2889,7 +2892,7 @@ function renderHighStageBody(s){
       &nbsp;·&nbsp; Qk = <span class="mono" style="color:var(--amber)">${(s.QR||0).toFixed(0)} kW</span>
     </div>
   </div>
-  <div style="margin-top:8px;font-size:10px;color:var(--t3);font-style:italic;display:flex;align-items:center;gap:6px">
+  <div style="margin-top:8px;font-size:13px;color:var(--t3);font-style:italic;display:flex;align-items:center;gap:6px">
     <span><i data-lucide="wrench" class="w-3 h-3"></i></span>
     <span>${D('highStageNote')} <strong style="color:var(--blue)">${D('highStageTab2')}</strong></span>
   </div>`;
@@ -2906,7 +2909,7 @@ function renderNormalStationBody(s,allCatItems,cycleColor){
     <div class="field" style="margin:0"><label>${D('lblTe')}</label>
       <input type="number" value="${s.Te}" oninput="stSet('${s.id}','Te',+this.value);autoSetCycleForStation('${s.id}');renderAll()"></div>
   </div>
-  <div style="font-size:8.5px;color:var(--t3);margin:-6px 0 10px 2px;display:flex;align-items:center;gap:5px">
+  <div style="font-size:13px;color:var(--t3);margin:-6px 0 10px 2px;display:flex;align-items:center;gap:5px">
     <span>${D('pipeNote')}</span>
     <span class="tag" style="cursor:default">Trạm 2 · NH3 Vessel Calculator</span>
   </div>
@@ -2928,9 +2931,9 @@ function renderNormalStationBody(s,allCatItems,cycleColor){
   <!-- Phụ tải — trọng tâm chính của Trạm 1 -->
   <div style="background:var(--bg0);border:1px solid var(--border);border-radius:var(--r);padding:8px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
-      <span style="font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase">${D('loadPrefix')} ${s.filterGroup}</span>
+      <span style="font-size:13px;font-weight:700;color:var(--t3);text-transform:uppercase">${D('loadPrefix')} ${s.filterGroup}</span>
       <div style="display:flex;gap:4px">
-        <select id="addCat_${s.id}" style="font-size:9px;padding:2px 5px;max-width:170px">
+        <select id="addCat_${s.id}" style="font-size:13px;padding:2px 5px;max-width:170px">
           ${allCatItems.map(i=>`<option value="${i.id}">${i.model||i.name} (${i.q}kW)</option>`).join('')}
         </select>
         <button class="btn btn-cyan btn-sm" onclick="addLoad('${s.id}')">+</button>
@@ -2953,33 +2956,33 @@ function renderNormalStationBody(s,allCatItems,cycleColor){
         const missingQ = !(item.q>0);
         const rowWarn = missingVEvap || missingQ;
         return `<tr${rowWarn?' style="background:rgba(242,73,107,.06)"':''}>
-          <td style="font-size:10px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${item.brand||''} ${item.model||item.name}">${item.brand||''} ${item.model||item.name}${rowWarn?' <span style="color:var(--red)" title="'+D('missingPrefix')+' '+(missingVEvap?'V_evap':'')+(missingVEvap&&missingQ?'/':'')+(missingQ?'Q':'')+' '+D('missingSuffix')+'">⚠</span>':''}</td>
+          <td style="font-size:13px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${item.brand||''} ${item.model||item.name}">${item.brand||''} ${item.model||item.name}${rowWarn?' <span style="color:var(--red)" title="'+D('missingPrefix')+' '+(missingVEvap?'V_evap':'')+(missingVEvap&&missingQ?'/':'')+(missingQ?'Q':'')+' '+D('missingSuffix')+'">⚠</span>':''}</td>
           <td class="c mono" style="${missingQ?'color:var(--red)':''}">${item.q||0}</td>
           <td class="c mono" style="color:var(--red)">${item.motorPwr||0}</td>
           <td class="c mono${missingVEvap?'':' dim'}" style="${missingVEvap?'color:var(--red)':''}">${item.vEvap||0}</td>
-          <td class="c"><span class="pill info" style="font-size:7px">${item.feed||'—'}</span></td>
-          <td class="c"><input type="number" min="1" value="${l.qty}" style="width:44px;text-align:center;font-size:10px;padding:4px 2px" oninput="loadQty('${s.id}','${l.id}',+this.value);renderAll()"></td>
-          <td class="r mono" style="color:var(--green);font-weight:700;font-size:11px">${(item.q*l.qty).toFixed(0)}</td>
-          <td class="r mono" style="color:var(--red);font-size:10px">${((item.motorPwr||0)*l.qty).toFixed(1)}</td>
+          <td class="c"><span class="pill info" style="font-size:13px">${item.feed||'—'}</span></td>
+          <td class="c"><input type="number" min="1" value="${l.qty}" style="width:44px;text-align:center;font-size:13px;padding:4px 2px" oninput="loadQty('${s.id}','${l.id}',+this.value);renderAll()"></td>
+          <td class="r mono" style="color:var(--green);font-weight:700;font-size:13px">${(item.q*l.qty).toFixed(0)}</td>
+          <td class="r mono" style="color:var(--red);font-size:13px">${((item.motorPwr||0)*l.qty).toFixed(1)}</td>
           <td><button class="btn btn-ghost btn-sm" onclick="removeLoad('${s.id}','${l.id}')">×</button></td>
         </tr>`;
       }).join('')}
       </tbody>
       <tfoot>
         <tr style="background:var(--bg3);border-top:1px solid var(--border2)">
-          <td style="font-weight:800;font-size:10px;color:var(--t2)">${D('totalStation')}</td>
+          <td style="font-weight:800;font-size:13px;color:var(--t2)">${D('totalStation')}</td>
           <td class="c mono dim" colspan="1"></td>
-          <td class="c mono" style="color:var(--red);font-size:10px;font-weight:700">${(s.Pel_loads||0).toFixed(1)}</td>
-          <td class="c mono dim" style="font-size:10px">${(s.vEvapTot||0).toFixed(0)} L</td>
+          <td class="c mono" style="color:var(--red);font-size:13px;font-weight:700">${(s.Pel_loads||0).toFixed(1)}</td>
+          <td class="c mono dim" style="font-size:13px">${(s.vEvapTot||0).toFixed(0)} L</td>
           <td colspan="2"></td>
-          <td class="r mono" style="color:var(--cyan);font-weight:800;font-size:12px" colspan="2">${(s.Qreq||0).toFixed(0)} kW</td>
+          <td class="r mono" style="color:var(--cyan);font-weight:800;font-size:13px" colspan="2">${(s.Qreq||0).toFixed(0)} kW</td>
           <td></td>
         </tr>
       </tfoot>
     </table>
     </div>
     <!-- Thông số dòng chảy — thuộc chu trình lạnh (Trạm 1), không phải kích thước ống -->
-    <div style="margin-top:6px;font-size:9px;color:var(--t3);display:flex;gap:12px;padding-top:5px;border-top:1px solid var(--border);flex-wrap:wrap">
+    <div style="margin-top:6px;font-size:13px;color:var(--t3);display:flex;gap:12px;padding-top:5px;border-top:1px solid var(--border);flex-wrap:wrap">
       <span>ṁ = <span class="mono">${((s.mDot||0)*3600).toFixed(1)} kg/h</span></span>
       <span>Vh = <span class="mono">${(s.Vh_m3h||0).toFixed(2)} m³/h</span></span>
     </div>
@@ -2992,7 +2995,7 @@ function renderCompRow(stId,cc,idx,cycle,station){
   const sortedComps = station ? getFilteredCompsForStation(station) : getFilteredComps(cycle).map(c=>({...c,Qact_unit1:c.qNom,Pe_unit1:c.shaftPwr||c.motorPwr}));
   const isFuture=cc.future||false;
   const selectedInfo = sortedComps.find(c=>c.id===cc.compId);
-  const specHtml = comp ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding:5px 7px;background:var(--bg0);border-radius:var(--r);font-size:8.5px">
+  const specHtml = comp ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;padding:5px 7px;background:var(--bg0);border-radius:var(--r);font-size:13px">
       <div><span style="color:var(--t3)">${D('oilType')}</span><br><strong>${comp.lubeType==='piston'?D('piston'):D('screwType')}</strong></div>
       <div><span style="color:var(--t3)">${D('swVol')}</span><br><strong class="mono">${comp.sweptVol||'—'}</strong></div>
       <div><span style="color:var(--t3)">${D('shaftElecPwr')}</span><br><strong class="mono">${comp.shaftPwr||'—'}/${comp.motorPwr||'—'}kW</strong></div>
@@ -3000,12 +3003,12 @@ function renderCompRow(stId,cc,idx,cycle,station){
       <div><span style="color:var(--t3)">${D('teDesCat')}</span><br><strong class="mono">${comp.tEDes??'—'}/${comp.tCDes??'—'}°C</strong></div>
       <div><span style="color:var(--t3)">${D('qNomCat')}</span><br><strong class="mono">${comp.qNom||'—'}kW</strong></div>
       <div><span style="color:var(--t3)">${D('rcCat')}</span><br><strong class="mono">${comp.compressionRatio??'—'}</strong></div>
-      <div style="grid-column:span 2"><span style="color:var(--cyan)">${D('qAdjustedAt')} (${station?station.Te:'—'}°C)</span><br><strong class="mono" style="color:var(--cyan);font-size:11px">${selectedInfo?selectedInfo.Qact_unit1.toFixed(1):'—'} ${D('kwPerUnit')}</strong></div>
+      <div style="grid-column:span 2"><span style="color:var(--cyan)">${D('qAdjustedAt')} (${station?station.Te:'—'}°C)</span><br><strong class="mono" style="color:var(--cyan);font-size:13px">${selectedInfo?selectedInfo.Qact_unit1.toFixed(1):'—'} ${D('kwPerUnit')}</strong></div>
     </div>` : '';
   return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;padding:5px 7px;background:${isFuture?'var(--indigo-bg)':'var(--bg4)'};border:1px solid ${isFuture?'rgba(129,140,248,.25)':'var(--border)'};border-radius:var(--r);flex-direction:column;align-items:stretch">
     <div style="display:flex;align-items:center;gap:6px">
-    ${isFuture?'<span class="pill purple" style="font-size:8px;flex-shrink:0">TL</span>':''}
-    <select style="flex:2;font-size:10px" onchange="setCompId('${stId}',${idx},this.value)">
+    ${isFuture?'<span class="pill purple" style="font-size:13px;flex-shrink:0">TL</span>':''}
+    <select style="flex:2;font-size:13px" onchange="setCompId('${stId}',${idx},this.value)">
       ${sortedComps.map(c=>{
         // Nhãn Eco/Non-Eco rõ ràng — trước đây chỉ hiện tên model, không phân biệt
         // được máy CÙNG MODEL nhưng khác Eco/Non-Eco (công suất khác nhau đáng kể ở
@@ -3015,11 +3018,11 @@ function renderCompRow(stId,cc,idx,cycle,station){
         return `<option value="${c.id}" ${cc.compId===c.id?'selected':''}>${ecoLabel} ${c.brand} ${c.model} — ${c.Qact_unit1.toFixed(0)}kW@Te thực (cat.${c.tEDes}°C, Δ${c.teDiff!=null?c.teDiff.toFixed(0):'—'}°C)</option>`;
       }).join('')}
     </select>
-    <input type="number" min="1" value="${cc.qty}" style="width:46px;text-align:center;font-size:10px;padding:4px 2px" oninput="setCompQty('${stId}',${idx},+this.value)">
-    <span style="font-size:9px;color:var(--t3);min-width:60px">×${comp?.sweptVol||0}m³/h</span>
-    <input type="text" value="${cc.note||''}" placeholder="${D('noteLbl')}" style="flex:1;font-size:9px" oninput="setCompNote('${stId}',${idx},this.value)">
+    <input type="number" min="1" value="${cc.qty}" style="width:46px;text-align:center;font-size:13px;padding:4px 2px" oninput="setCompQty('${stId}',${idx},+this.value)">
+    <span style="font-size:13px;color:var(--t3);min-width:60px">×${comp?.sweptVol||0}m³/h</span>
+    <input type="text" value="${cc.note||''}" placeholder="${D('noteLbl')}" style="flex:1;font-size:13px" oninput="setCompNote('${stId}',${idx},this.value)">
     <input type="checkbox" ${isFuture?'checked':''} title="${D('reserveFuture')}" onchange="setCompFuture('${stId}',${idx},this.checked)">
-    <label style="font-size:8px;color:var(--t3)">TL</label>
+    <label style="font-size:13px;color:var(--t3)">TL</label>
     <button class="btn btn-ghost btn-sm" onclick="removeCompRow('${stId}',${idx})">×</button>
     </div>
     ${specHtml}
@@ -3042,15 +3045,15 @@ function renderCompMatch(){
       <!-- Header trạm -->
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
         <div style="display:flex;align-items:center;gap:6px">
-          <span style="font-weight:800;font-size:12px">${s.name}</span>
-          <span class="pill info" style="font-size:8px">Te=${s.Te}°C</span>
-          ${!s.isHighStage?`<select style="font-size:9px;padding:2px 5px;width:auto;min-height:22px;background:var(--bg3);border:1px solid var(--border)" onchange="stSet('${s.id}','cycle',this.value);renderAll()">
+          <span style="font-weight:800;font-size:13px">${s.name}</span>
+          <span class="pill info" style="font-size:13px">Te=${s.Te}°C</span>
+          ${!s.isHighStage?`<select style="font-size:13px;padding:2px 5px;width:auto;min-height:22px;background:var(--bg3);border:1px solid var(--border)" onchange="stSet('${s.id}','cycle',this.value);renderAll()">
             ${getValidCyclesForTe(s.Te).map(c=>`<option value="${c}" ${c===s.cycle?'selected':''}>${CYCLE_LABELS[c]}</option>`).join('')}
             ${!getValidCyclesForTe(s.Te).includes(s.cycle)?`<option value="${s.cycle}" selected>⚠ ${CYCLE_LABELS[s.cycle]||s.cycle} ${D('invalidAtTe')}</option>`:''}
           </select>`:`<span class="tag">${s.cycle}</span>`}
-          ${s.isHighStage?'<span class="pill indigo" style="font-size:8px;margin-left:4px">HIGH-STAGE AUTO</span>':''}
+          ${s.isHighStage?'<span class="pill indigo" style="font-size:13px;margin-left:4px">HIGH-STAGE AUTO</span>':''}
         </div>
-        <span style="font-size:10px;color:${devColor};font-family:var(--mono)">Δ = ${dev>0?'+':''}${dev.toFixed(1)}%</span>
+        <span style="font-size:13px;color:${devColor};font-family:var(--mono)">Δ = ${dev>0?'+':''}${dev.toFixed(1)}%</span>
       </div>
       <!-- KPI máy nén — chuyển từ Tab phụ tải sang đây -->
       <div class="g4" style="gap:5px;margin-bottom:8px">
@@ -3077,11 +3080,11 @@ function renderCompMatch(){
       </div>
       <!-- Progress bar -->
       <div class="prog" style="margin-bottom:5px"><div class="prog-fill" style="width:${Math.min(prog,100)}%;background:${devColor}"></div></div>
-      <div style="font-size:9px;color:var(--t3);font-family:var(--mono);margin-bottom:8px">
+      <div style="font-size:13px;color:var(--t3);font-family:var(--mono);margin-bottom:8px">
         Q_req=${(s.Qreq||0).toFixed(0)}kW &nbsp;·&nbsp; ṁ=${((s.mDot||0)*3600).toFixed(0)}kg/h &nbsp;·&nbsp; Vh=${(s.Vh_m3h||0).toFixed(1)}m³/h &nbsp;·&nbsp; Te=${s.Te}°C
       </div>
       <!-- Danh sách cụm máy nén -->
-      <div style="font-size:9px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">${D('compConfig')}</div>
+      <div style="font-size:13px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">${D('compConfig')}</div>
       ${s.comps.map((cc,i)=>renderCompRow(s.id,cc,i,s.cycle,s)).join('')}
       <button class="btn btn-outline btn-sm" style="margin-top:5px" onclick="addCompRow('${s.id}')">${D('btnAddCompGroup')}</button>
     </div>`;
@@ -3108,7 +3111,7 @@ function renderCompMatch(){
             if(!cd)return'';
             return `<tr style="${cg.future?'opacity:.7;background:var(--indigo-bg)':''}">
               <td>
-                <select style="font-size:10px;min-width:200px" onchange="updateCondGroupModel('${cg.id}',this.value)">
+                <select style="font-size:13px;min-width:200px" onchange="updateCondGroupModel('${cg.id}',this.value)">
                   ${DB.condensers.map(c=>`<option value="${c.id}" ${c.id===cg.condId?'selected':''}>${c.brand} ${c.model} (${c.flowType==='counter'?'Counter':'Combined'}, ${c.qBase}kW)</option>`).join('')}
                 </select>
               </td>
@@ -3118,7 +3121,7 @@ function renderCompMatch(){
               <td class="mono green">${(calc?.Qact||0).toFixed(0)}</td>
               <td class="mono dim">${(calc?.Pel_fans||0).toFixed(1)} kW</td>
               <td class="mono dim">${(calc?.Pel_pumps||0).toFixed(1)} kW</td>
-              <td><input type="text" value="${esc(cg.note||'')}" style="font-size:9px;width:120px" onchange="updateCondGroupNote('${cg.id}',this.value)"></td>
+              <td><input type="text" value="${esc(cg.note||'')}" style="font-size:13px;width:120px" onchange="updateCondGroupNote('${cg.id}',this.value)"></td>
               <td class="c"><input type="checkbox" ${cg.future?'checked':''} onchange="updateCondGroupFuture('${cg.id}',this.checked)"></td>
               <td><button class="btn btn-ghost btn-sm" onclick="removeCondGroup('${cg.id}')">✕</button></td>
             </tr>`;
@@ -4059,10 +4062,10 @@ NS.ui = (function(){
       }
     };
     if(active==='t-calc')   safeRender(renderCalcTab, 'Tính Toán');
-    if(active==='t-comp')   safeRender(renderCompTab, 'Máy Nén & Dàn Ngưng');
+    if(active==='t-comp')   safeRender(renderCompTab, 'Máy nén và dàn ngưng');
     if(active==='t-schem')  safeRender(renderSchemTab, 'Sơ Đồ Hệ Thống');
-    if(active==='t-audit')  safeRender(renderAuditTab, 'Đăng Kiểm AI');
-    if(active==='t-admin')  safeRender(()=>NS.admin.renderAllTables(), 'Quản Lý & Admin');
+    if(active==='t-audit')  safeRender(renderAuditTab, 'Kiểm tra thiết kế');
+    if(active==='t-admin')  safeRender(()=>NS.admin.renderAllTables(), 'Cơ sở dữ liệu');
     if(active==='t-settings') safeRender(renderSettingsTab, 'Cài Đặt');
     if(active==='t-about') safeRender(renderAboutTab, 'Thông Tin');
   }
@@ -4082,7 +4085,7 @@ NS.ui = (function(){
             <option value="IP">IP (°F, Ton, psi, inch, ft/min)</option>
           </select>
         </div>
-        <div style="font-size:10px;color:var(--t3);line-height:1.5">Chuyển đổi đơn vị áp dụng cho toàn bộ hiển thị. Lưu trữ nội bộ luôn dùng SI để đảm bảo độ chính xác công thức.</div>
+        <div style="font-size:13px;color:var(--t3);line-height:1.5">Chuyển đổi đơn vị áp dụng cho toàn bộ hiển thị. Lưu trữ nội bộ luôn dùng SI để đảm bảo độ chính xác công thức.</div>
         <hr>
         <div class="card-hdr" style="margin-top:4px"><span>Ngôn ngữ / Language</span></div>
         <div class="field"><label>Ngôn ngữ hiển thị</label>
@@ -4095,32 +4098,32 @@ NS.ui = (function(){
 
       <div class="card">
         <div class="card-hdr"><span>ℹ Vận tốc & kích thước đường ống</span></div>
-        <div style="font-size:10px;color:var(--t2);line-height:1.6">Các thông số vận tốc tiêu chuẩn đường ống (hút, cấp dịch, hồi hơi, bơm tuần hoàn...) không còn cấu hình ở đây — đã dời hẳn sang <strong>Trạm 2 · NH3 Vessel Calculator</strong>, nơi có đủ ngữ cảnh hướng đặt bình + bản vẽ thực tế để tính chính xác.</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.6">Các thông số vận tốc tiêu chuẩn đường ống (hút, cấp dịch, hồi hơi, bơm tuần hoàn...) không còn cấu hình ở đây — đã dời hẳn sang <strong>Trạm 2 · NH3 Vessel Calculator</strong>, nơi có đủ ngữ cảnh hướng đặt bình + bản vẽ thực tế để tính chính xác.</div>
       </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-hdr"><span><i data-lucide="bot" class="w-4 h-4" style="display:inline-block;vertical-align:-3px"></i> Trợ lý AI</span></div>
-      <p style="font-size:10.5px;color:var(--t2);line-height:1.6">Trợ lý AI của trạm này chỉ trả lời <strong>offline</strong> các câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (COP, chu trình Booster, dàn ngưng, gas charge...) — không kết nối ra ngoài, không cần API key.</p>
-      <p style="font-size:10px;color:var(--t3);margin-top:6px">AI đánh giá tổng thể toàn dự án (đọc dữ liệu nhiều trạm, kiểm tra chéo) sẽ có ở Hub tổng.</p>
+      <p style="font-size:13px;color:var(--t2);line-height:1.6">Trợ lý AI của trạm này chỉ trả lời <strong>offline</strong> các câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (COP, chu trình Booster, dàn ngưng, gas charge...) — không kết nối ra ngoài, không cần API key.</p>
+      <p style="font-size:13px;color:var(--t3);margin-top:6px">AI đánh giá tổng thể toàn dự án (đọc dữ liệu nhiều trạm, kiểm tra chéo) sẽ có ở Hub tổng.</p>
     </div>
 
     <div class="card">
       <div class="card-hdr"><span>ℹ Thiết kế bình áp lực</span></div>
-      <p style="font-size:10px;color:var(--t2);line-height:1.6">Mọi cấu hình liên quan bình áp lực (mác thép, hệ số bền mối hàn, ăn mòn, thời gian tích lũy mức phao, hướng đặt bình, chế độ cấp dịch, đường ống...) đã dời hẳn sang <strong>Trạm 2 · NH3 Vessel Calculator</strong> — nơi có đủ ngữ cảnh để tính chính xác và đối chứng 2 phương pháp (Souders-Brown + ASHRAE).</p>
+      <p style="font-size:13px;color:var(--t2);line-height:1.6">Mọi cấu hình liên quan bình áp lực (mác thép, hệ số bền mối hàn, ăn mòn, thời gian tích lũy mức phao, hướng đặt bình, chế độ cấp dịch, đường ống...) đã dời hẳn sang <strong>Trạm 2 · NH3 Vessel Calculator</strong> — nơi có đủ ngữ cảnh để tính chính xác và đối chứng 2 phương pháp (Souders-Brown + ASHRAE).</p>
     </div>
 
     <div class="card">
       <div class="card-hdr"><span>Dải nhiệt độ bay hơi (Te) — Quy tắc chọn chu trình máy nén</span></div>
-      <p style="font-size:10.5px;color:var(--t2);margin-bottom:10px">2 ngưỡng này phân chia 3 dải Te quyết định loại máy nén được phép chọn cho mỗi trạm (xem chi tiết tại docs/PID_Architecture_Spec_v2.md). Thay đổi ở đây sẽ áp dụng ngay cho mọi trạm và cảnh báo nếu trạm nào không còn hợp lệ.</p>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:10px">2 ngưỡng này phân chia 3 dải Te quyết định loại máy nén được phép chọn cho mỗi trạm (xem chi tiết tại docs/PID_Architecture_Spec_v2.md). Thay đổi ở đây sẽ áp dụng ngay cho mọi trạm và cảnh báo nếu trạm nào không còn hợp lệ.</p>
       <div class="g2">
         <div class="field"><label>Ngưỡng Te thấp (°C) — mặc định −32</label>
           <input type="number" id="settTeThresholdLowDisplay" value="-32" step="1" oninput="RefrigDesignNH3.ui.onTeThresholdChange()"></div>
         <div class="field"><label>Ngưỡng Te giữa (°C) — mặc định −12</label>
           <input type="number" id="settTeThresholdMidDisplay" value="-12" step="1" oninput="RefrigDesignNH3.ui.onTeThresholdChange()"></div>
       </div>
-      <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-top:4px">
+      <div style="font-size:13px;color:var(--t3);line-height:1.6;margin-top:4px">
         • Te &lt; ngưỡng thấp: Booster có Eco · Booster không Eco · 2-Cấp tích hợp<br>
         • Ngưỡng thấp ≤ Te ≤ ngưỡng giữa: 1-Cấp có Eco · 1-Cấp không Eco · 2-Cấp tích hợp<br>
         • Te &gt; ngưỡng giữa: 1-Cấp có Eco · 1-Cấp không Eco
@@ -4159,19 +4162,19 @@ NS.ui = (function(){
     <div class="sec-title"><div class="accent" style="background:var(--cyan)"></div>Thông Tin</div>
     <div class="card">
       <div class="card-hdr"><span>RefrigDesign NH3 Enterprise Suite</span></div>
-      <p style="font-size:12px;line-height:1.8;color:var(--t2)">
+      <p style="font-size:13px;line-height:1.8;color:var(--t2)">
         Công cụ thiết kế chu trình lạnh công nghiệp NH₃ (Ammonia) chuyên dụng — hỗ trợ tính toán
         đa trạm phụ tải, matching máy nén/dàn ngưng theo phương pháp hiệu chỉnh catalog,
         sơ đồ log P-h động, và cân bằng khối lượng lỏng toàn hệ thống. Thiết kế bình áp lực
         (cơ bền, mức phao, gas charge) nay ở Trạm 2 — NH3 Vessel Calculator.
       </p>
-      <div style="font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:10px">
+      <div style="font-family:var(--mono);font-size:13px;color:var(--t3);margin-top:10px">
         Created by QuocDe · Version 2606.02.01
       </div>
     </div>
     <div class="card">
       <div class="card-hdr"><span>Tiêu chuẩn áp dụng</span></div>
-      <ul style="font-size:11.5px;color:var(--t2);line-height:2;padding-left:18px">
+      <ul style="font-size:13px;color:var(--t2);line-height:2;padding-left:18px">
         <li>ASHRAE Refrigeration Handbook (2022) — Industrial Ammonia Refrigeration Systems</li>
         <li>ASHRAE Fundamentals Handbook (2017) — Thermodynamic Properties of R717</li>
         <li>ASHRAE Standard 15 — An toàn hệ thống lạnh</li>
@@ -4180,14 +4183,14 @@ NS.ui = (function(){
     </div>
     <div class="card">
       <div class="card-hdr"><span>Hướng dẫn sử dụng nhanh</span></div>
-      <ol style="font-size:11.5px;color:var(--t2);line-height:1.9;padding-left:18px">
+      <ol style="font-size:13px;color:var(--t2);line-height:1.9;padding-left:18px">
         <li>Tạo dự án mới tại Tab Quản Lý &amp; Admin → Quản lý dự án</li>
         <li>Chọn tỉnh/thành tại sidebar để tự điền thông số khí hậu thiết kế (QCVN 02:2022/BXD)</li>
         <li>Chọn thiết bị tải từ catalog nội bộ hoặc bấm "+ Thêm trạm tính toán" tại Tab Tổng Quan</li>
         <li>Chọn máy nén/dàn ngưng phù hợp tại Tab Máy Nén &amp; Dàn Ngưng</li>
         <li>Kiểm tra sơ đồ P&amp;ID và log P-h tại Tab Sơ Đồ Hệ Thống</li>
-        <li>Chạy kiểm toán matching &amp; cân bằng khối lượng tại Tab Đăng Kiểm AI</li>
-        <li>Xuất → Trạm 2 (NH3 Vessel Calculator) để thiết kế bình áp lực chi tiết</li>
+        <li>Chạy kiểm toán matching &amp; cân bằng khối lượng tại Tab Kiểm tra thiết kế</li>
+        <li>Gửi sang Trạm 2 (Chọn cỡ bình NH₃) để thiết kế bình áp lực chi tiết</li>
       </ol>
     </div>`;
   }
@@ -4310,8 +4313,8 @@ NS.ui = (function(){
     const overallText = anyFail ? '✗ CẦN BỔ SUNG TRƯỚC KHI TÍNH TOÁN' : anyWarn ? '⚠ CÓ CẢNH BÁO' : '✓ SẴN SÀNG TÍNH TOÁN';
 
     host.innerHTML = `<div class="card" style="border-color:${overallColor}66;background:${overallColor}0d">
-      <div style="font-weight:800;font-size:11px;color:${overallColor};margin-bottom:8px">${overallText}</div>
-      ${items.map(i=>`<div style="display:flex;align-items:flex-start;gap:6px;font-size:10px;color:var(--t2);margin-bottom:4px">
+      <div style="font-weight:800;font-size:13px;color:${overallColor};margin-bottom:8px">${overallText}</div>
+      ${items.map(i=>`<div style="display:flex;align-items:flex-start;gap:6px;font-size:13px;color:var(--t2);margin-bottom:4px">
         <span style="color:${i.pass?'var(--green)':i.warn?'var(--amber)':'var(--red)'};flex-shrink:0">${i.pass?'✓':i.warn?'⚠':'✗'}</span>
         <span>${i.label}</span></div>`).join('')}
     </div>`;
@@ -4338,7 +4341,7 @@ NS.ui = (function(){
   function buildCalcTabSkeleton(){
     return `
     <div class="sec-title"><div class="accent" style="background:var(--cyan)"></div><span id="t_calcTabTitle">Tổng Quan — Kiểm tra dữ liệu trước khi tính toán</span></div>
-    <div style="font-size:9.5px;color:var(--t3);margin:-6px 0 12px 2px" id="t_calcTabDesc">Thiết bị tải (dàn lạnh/tủ đông/cối đá/HX) chọn trực tiếp từ catalog nội bộ tại đây. Bấm "+ Thêm trạm tính toán" để tạo trạm mới và gán thiết bị.</div>
+    <div style="font-size:13px;color:var(--t3);margin:-6px 0 12px 2px" id="t_calcTabDesc">Thiết bị tải (dàn lạnh/tủ đông/cối đá/HX) chọn trực tiếp từ catalog nội bộ tại đây. Bấm "+ Thêm trạm tính toán" để tạo trạm mới và gán thiết bị.</div>
     <div id="preflightCheck" style="margin-bottom:14px"></div>
     <div class="g5" id="globalKPI" style="margin-bottom:14px">
       <div class="kpi cyan"><div class="kpi-lbl" id="t_kpiQreq">∑ Q yêu cầu</div><div class="kpi-val" id="g1">0</div><div class="kpi-unit">kW</div></div>
@@ -4349,7 +4352,7 @@ NS.ui = (function(){
     </div>
     <div id="stationGrid"></div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div style="font-size:9.5px;color:var(--t3)" id="t_calcTabFootNote">Dùng khi cần bổ sung 1 hệ/trạm không có sẵn từ Trạm 2, hoặc lên kế hoạch mở rộng.</div>
+      <div style="font-size:13px;color:var(--t3)" id="t_calcTabFootNote">Dùng khi cần bổ sung 1 hệ/trạm không có sẵn từ Trạm 2, hoặc lên kế hoạch mở rộng.</div>
       <button class="btn btn-cyan btn-sm" onclick="RefrigDesignNH3.calc.addStationDialog ? RefrigDesignNH3.calc.addStationDialog() : RefrigDesignNH3.ui.addStationDialog()" id="t_btnAddStation">+ Thêm trạm tính toán</button>
     </div>
     <div id="modalAddStationHost"></div>`;
@@ -4368,9 +4371,9 @@ NS.ui = (function(){
   function buildSchemTabSkeleton(){
     return `
     <div class="sec-title"><div class="accent" style="background:var(--indigo)"></div><span id="t_schemTitle1">Chu trình nhiệt động — Đồ thị log P–h</span>
-      <select id="schemStationSel" style="margin-left:auto;font-size:10px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border)" onchange="RefrigDesignNH3.calc.renderSchematic()"></select>
+      <select id="schemStationSel" style="margin-left:auto;font-size:13px;padding:3px 6px;background:var(--bg3);border:1px solid var(--border)" onchange="RefrigDesignNH3.calc.renderSchematic()"></select>
     </div>
-    <div style="font-size:9px;color:var(--t3);margin:-6px 0 10px 2px" id="t_schemDesc1">Trục tung: log(P) [MPa] · Trục hoành: enthalpy h [kJ/kg] · Đường mờ = đường bão hòa lỏng/hơi NH₃</div>
+    <div style="font-size:13px;color:var(--t3);margin:-6px 0 10px 2px" id="t_schemDesc1">Trục tung: log(P) [MPa] · Trục hoành: enthalpy h [kJ/kg] · Đường mờ = đường bão hòa lỏng/hơi NH₃</div>
     <div class="schem-wrap" style="background:var(--bg3);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;padding:8px">
       <svg id="schemSVG" viewBox="0 0 900 560" style="width:100%;min-width:640px"><g id="schemLayer"></g></svg>
     </div>
@@ -4380,11 +4383,11 @@ NS.ui = (function(){
     </div>
 
     <div class="sec-title" style="margin-top:16px"><div class="accent" style="background:var(--green)"></div><span id="t_schemTitle2">Sơ đồ tổng hợp — tất cả chu trình đang hoạt động</span></div>
-    <div style="font-size:9px;color:var(--t3);margin:-6px 0 10px 2px" id="t_schemDesc2">Chồng toàn bộ chu trình của các trạm lên cùng 1 trục log P–h để so sánh trực quan — mỗi trạm 1 màu riêng.</div>
+    <div style="font-size:13px;color:var(--t3);margin:-6px 0 10px 2px" id="t_schemDesc2">Chồng toàn bộ chu trình của các trạm lên cùng 1 trục log P–h để so sánh trực quan — mỗi trạm 1 màu riêng.</div>
     <div class="schem-wrap" style="background:var(--bg3);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;padding:8px">
       <svg id="schemAggSVG" viewBox="0 0 900 560" style="width:100%;min-width:640px"><g id="schemAggLayer"></g></svg>
     </div>
-    <div id="schemAggLegend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:9.5px"></div>`;
+    <div id="schemAggLegend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:13px"></div>`;
   }
   function buildAuditTabSkeleton(){
     return `
@@ -4392,12 +4395,12 @@ NS.ui = (function(){
     <div class="g2">
       <div class="card">
         <div class="card-hdr"><span id="t_auditConfigTitle">Cấu hình kiểm toán</span></div>
-        <div style="font-size:11px;color:var(--t2);line-height:1.7;margin-bottom:12px" id="t_auditConfigDesc">Hệ thống thẩm định matching máy nén/tải, dàn ngưng đủ tải, cân bằng khối lượng lỏng toàn hệ. Kiểm toán bình áp lực (cơ bền, mác thép, mức phao) nay ở <strong>Trạm 2 — NH3 Vessel Calculator</strong>.</div>
+        <div style="font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:12px" id="t_auditConfigDesc">Hệ thống thẩm định matching máy nén/tải, dàn ngưng đủ tải, cân bằng khối lượng lỏng toàn hệ. Kiểm toán bình áp lực (cơ bền, mác thép, mức phao) nay ở <strong>Trạm 2 — NH3 Vessel Calculator</strong>.</div>
         <button class="btn btn-green" style="width:100%" onclick="RefrigDesignNH3.calc.runAudit()" id="auditBtn"><span id="t_btnRunAudit">✦ Khởi chạy kiểm toán hệ thống</span></button>
       </div>
       <div class="card">
         <div class="card-hdr"><span id="t_auditCertTitle">Chứng thư kiểm định thiết kế</span></div>
-        <div id="auditOut" style="font-family:var(--mono);font-size:11px;color:var(--t2);line-height:1.8;min-height:200px;max-height:420px;overflow-y:auto;white-space:pre-wrap;background:var(--bg0);border-radius:var(--r);padding:10px;border:1px solid var(--border)"><span id="t_auditNotYet">Chưa chạy kiểm toán. Nhấn nút bên trái.</span></div>
+        <div id="auditOut" style="font-family:var(--mono);font-size:13px;color:var(--t2);line-height:1.8;min-height:200px;max-height:420px;overflow-y:auto;white-space:pre-wrap;background:var(--bg0);border-radius:var(--r);padding:10px;border:1px solid var(--border)"><span id="t_auditNotYet">Chưa chạy kiểm toán. Nhấn nút bên trái.</span></div>
       </div>
     </div>`;
   }
@@ -4647,13 +4650,13 @@ NS.admin = (function(){
     const val = item ? (item[field]!==undefined?item[field]:'') : '';
     const changeAttr = onChangeFn ? `onchange="${onChangeFn}"` : '';
     if(opts){
-      return `<select style="font-size:10px;min-width:110px" ${changeAttr}>
+      return `<select style="font-size:13px;min-width:110px" ${changeAttr}>
         <option value="">—</option>
         ${opts.map(([v,label])=>`<option value="${v}" ${v===val?'selected':''}>${label}</option>`).join('')}
       </select>`;
     }
     const isNum = NUM_FIELDS.includes(field);
-    return `<input type="${isNum?'number':'text'}" step="any" value="${esc(val)}" style="font-size:10px;width:${isNum?'70px':'100px'}" ${changeAttr}>`;
+    return `<input type="${isNum?'number':'text'}" step="any" value="${esc(val)}" style="font-size:13px;width:${isNum?'70px':'100px'}" ${changeAttr}>`;
   }
 
   function renderCatTable(cat){
@@ -4665,7 +4668,7 @@ NS.admin = (function(){
     const host = document.getElementById('tbl_'+cat);
     if(!host) return;
     if(!items.length){
-      host.innerHTML = `<div style="padding:12px;text-align:center;color:var(--t3);font-size:11px">${NS.i18n.D('noDeviceYet')}</div>`;
+      host.innerHTML = `<div style="padding:12px;text-align:center;color:var(--t3);font-size:13px">${NS.i18n.D('noDeviceYet')}</div>`;
       return;
     }
     // Hiển thị TẤT CẢ field (không cắt giảm như trước) — đúng yêu cầu "hiển thị đầy đủ cột thông tin"
@@ -4684,7 +4687,7 @@ NS.admin = (function(){
             const opts = getOptions(cat, f);
             const raw = it[f];
             const disp = opts ? ((opts.find(o=>o[0]===raw)||[,raw])[1]) : (raw!==undefined&&raw!==''?raw:'—');
-            return `<td class="dim mono" style="font-size:10px">${esc(String(disp))}</td>`;
+            return `<td class="dim mono" style="font-size:13px">${esc(String(disp))}</td>`;
           }).join('')}
           <td style="white-space:nowrap">
             <button class="btn btn-ghost btn-sm" title="${NS.i18n.D('btnEdit')}" onclick="RefrigDesignNH3.admin.openEditModal('${cat}','${it.id}')"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
@@ -4851,7 +4854,7 @@ NS.admin = (function(){
       preview.innerHTML = `<span style="color:var(--red)">${NS.i18n.D('unsupportedFormat')}</span>`;
       return;
     }
-    preview.innerHTML = `<strong>${importedRows.length} ${NS.i18n.D('rowsRead')}</strong><pre style="font-size:9px;white-space:pre-wrap">${JSON.stringify(importedRows.slice(0,3),null,1)}${importedRows.length>3?'\n...':''}</pre>`;
+    preview.innerHTML = `<strong>${importedRows.length} ${NS.i18n.D('rowsRead')}</strong><pre style="font-size:13px;white-space:pre-wrap">${JSON.stringify(importedRows.slice(0,3),null,1)}${importedRows.length>3?'\n...':''}</pre>`;
   }
 
   function processImportFile(){
@@ -5063,7 +5066,7 @@ NS.report = (function(){
     </div>`;
     html += '<div class="twrap"><table><thead><tr><th>Hạng mục kiểm tra</th><th>Kết quả</th></tr></thead><tbody>';
     checks.forEach(c=>{
-      html += `<tr><td style="font-size:11px">${c.name}<div class="dim" style="font-size:9px">${c.detail}</div></td>
+      html += `<tr><td style="font-size:13px">${c.name}<div class="dim" style="font-size:13px">${c.detail}</div></td>
         <td class="c">${c.pass?'<span class="pill ok">✓ Đạt</span>':'<span class="pill err">✗ Chưa đạt</span>'}</td></tr>`;
     });
     html += '</tbody></table></div>';

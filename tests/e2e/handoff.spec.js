@@ -32,7 +32,7 @@ test.describe('Cầu nối Hub Shell — HUB:export / HUB:import (dùng dữ li�
     expect(exportResult, 'exportProjectData() phải trả về bundle khi đã có dữ liệu tính toán thật').toBeTruthy();
 
     // Primary route → Hub phải tự chuyển sang Trạm 2
-    await expect(page.locator('#crumb b')).toContainText('NH3 Vessel Calculator', { timeout: 10_000 });
+    await expect(page.locator('#crumb b')).toContainText('Chọn cỡ bình NH₃', { timeout: 10_000 });
 
     // Trạm 2 phải mở modal xem trước đã điền sẵn JSON — chứng minh importProjectData()
     // thật của Trạm 2 đã được Hub gọi (safety-gate: chưa ghi vào _state tới khi xác nhận).
@@ -63,7 +63,7 @@ test.describe('Cầu nối Hub Shell — HUB:export / HUB:import (dùng dữ li�
     await expect(confirmBtn).toBeEnabled();
     await confirmBtn.click(); // đây mới là bước thật sự dispatch HUB:export (trong _doExport())
 
-    await expect(page.locator('#crumb b')).toContainText('Pressure Vessel Calculator', { timeout: 10_000 });
+    await expect(page.locator('#crumb b')).toContainText('Kiểm bền bình áp lực', { timeout: 10_000 });
     const pv = await getFrame(page, 'pressurevessel');
     // PV mở modal xem trước (KHÔNG tự ghi thẳng) — đúng nguyên tắc safety-gate ở Mục 3 CONTRACT
     await expect(pv.locator('#hoV_json')).not.toHaveValue('', { timeout: 10_000 });
@@ -84,7 +84,7 @@ test.describe('Cầu nối Hub Shell — HUB:export / HUB:import (dùng dữ li�
     const exportResult = await pv.evaluate(() => window.AppPV.exportProjectData());
     expect(exportResult, 'exportProjectData() (Trạm 3) phải trả về bundle với dữ liệu tính toán mặc định').toBeTruthy();
 
-    await expect(page.locator('#crumb b')).toContainText('BOQ & Cost Estimate', { timeout: 10_000 });
+    await expect(page.locator('#crumb b')).toContainText('Khái toán chi phí', { timeout: 10_000 });
     const boq = await getFrame(page, 'boq');
     // BOQ cũng theo đúng safety-gate: importProjectData() chỉ mở modal xem
     // trước đã điền sẵn JSON, KHÔNG tự ghi vào _state.items cho tới khi người

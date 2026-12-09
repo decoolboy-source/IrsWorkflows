@@ -6,6 +6,26 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.5.0] — 2026-12-09
+
+### Changed — Giao diện theo chuẩn chung nasa-ui v2 (cache `IrsWorkflows-v10`)
+- Tên trạm hiển thị tiếng Việt + số trạm: Trạm 1 · Chu trình lạnh NH₃, Trạm 2 · Chọn cỡ bình NH₃,
+  Trạm 3 · Kiểm bền bình áp lực, Trạm 4 · Khái toán chi phí (bản EN có tên tiếng Anh tương ứng).
+  Sửa nhãn sai "TRẠM 4/6, 5/6, 6/6" còn sót ở Trạm 2–4. Tên file, namespace, khóa lưu trữ giữ nguyên.
+- Cổng gửi/nhận thống nhất nhãn và icon Lucide: `send` "Gửi sang Trạm N", `inbox` "Nhận từ Trạm N",
+  `circle-arrow-right` "Gửi và sang Trạm N" (Hub), `file-text` "Báo cáo PDF",
+  `hard-drive-download` "Sao lưu", `archive-restore` "Khôi phục".
+- Một màu chủ đạo (xanh NASA) cho cả Hub và 4 trạm; xanh lá/vàng/đỏ chỉ dùng cho Đạt/Cảnh báo/Không đạt.
+- Sáng/tối theo hệ điều hành, chọn tay ở menu ⋯ của Hub (dùng chung khóa `nasa-ui:theme` với các công cụ khác).
+- Font Be Vietnam Pro (chạy offline), chữ nhỏ nhất 13px, bỏ chữ in hoa toàn bộ.
+- Hub: thanh công cụ dùng icon Lucide thay emoji; nút "Dự án" có chữ; menu ⋯ gồm Giao diện, Sao lưu,
+  Khôi phục, Cài app, Các công cụ khác. Trên điện thoại thanh công cụ thu gọn để không tràn.
+- Ngôn ngữ chọn một chỗ ở Hub: trạm chạy trong Hub ẩn nút VI/EN riêng, Hub tự chuyển ngôn ngữ cho trạm.
+  Mở trạm riêng lẻ vẫn có nút VI/EN.
+- Trạm 1: tab viết hoa đầu câu; "Tổng Quan" → "Thông số", "Đăng Kiểm AI" → "Kiểm tra thiết kế",
+  "Quản Lý & Admin" → "Cơ sở dữ liệu", "Thông Tin" → "Giới thiệu".
+- File dùng chung mới: `assets/nasa-ui/` (nasa-ui.js, icons.js, irs-theme.css, irs-station.js, fonts/).
+
 ## [1.4.4] — 2026-12-09
 
 ### Changed — Trạm 1 và Trạm 3 thống nhất hệ số với NASA-CALC L02, L04 (cache `IrsWorkflows-v9`, D142)

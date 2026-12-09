@@ -10,13 +10,14 @@ xem trước thủ công như trước).
 
 ```
 Hub_Shell.html                    ← điểm vào chính, mở file này
-RefrigDesignNH3.html              ← Trạm 1: chu trình lạnh NH3
-NH3_Vessel_Calculator.html        ← Trạm 2: sizing bình sơ bộ
-Pressure_Vessel_Calculator.html   ← Trạm 3: kiểm bền cơ khí ASME/TCVN
-BOQ_Cost_Estimate_Calculator.html ← Trạm 4: khái toán chi phí (điểm cuối)
+RefrigDesignNH3.html              ← Trạm 1 · Chu trình lạnh NH₃
+NH3_Vessel_Calculator.html        ← Trạm 2 · Chọn cỡ bình NH₃
+Pressure_Vessel_Calculator.html   ← Trạm 3 · Kiểm bền bình áp lực
+BOQ_Cost_Estimate_Calculator.html ← Trạm 4 · Khái toán chi phí (điểm cuối)
 PROJECT_DATA_CONTRACT.md          ← hợp đồng dữ liệu giữa 4 trạm + Hub
 manifest.webmanifest, sw.js       ← cho phép cài ứng dụng (PWA) trên điện thoại/máy tính
 assets/icons/                     ← icon ứng dụng
+assets/nasa-ui/                   ← giao diện chung nasa-ui v2: font, icon Lucide, màu sáng/tối (irs-theme.css)
 tests/e2e/                        ← bộ test tự động bảo vệ cầu nối Hub Shell (xem mục "Test tự động")
 ```
 

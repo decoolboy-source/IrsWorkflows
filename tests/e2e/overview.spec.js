@@ -33,7 +33,7 @@ test.describe('Hub Shell — tổng quan & điều hướng', () => {
   test('quay lại Tổng quan từ 1 trạm hoạt động đúng qua breadcrumb', async ({ page }) => {
     await gotoHub(page);
     await openAndWaitStation(page, 'refrigdesign');
-    await expect(page.locator('#crumb b')).toContainText('RefrigDesignNH3');
+    await expect(page.locator('#crumb b')).toContainText('Chu trình lạnh NH₃');
 
     await page.click('#crumbHome');
     await expect(page.locator('#crumb b')).toContainText('Tổng quan');
@@ -65,7 +65,7 @@ test.describe('Hub Shell — tổng quan & điều hướng', () => {
     expect(hit.isCardOrInside, '#frames (dù rỗng) không được nằm trên thẻ trạm và chặn click').toBe(true);
 
     await page.click('.card[data-id="refrigdesign"]');
-    await expect(page.locator('#crumb b')).toContainText('RefrigDesignNH3', { timeout: 10_000 });
+    await expect(page.locator('#crumb b')).toContainText('Chu trình lạnh NH₃', { timeout: 10_000 });
   });
 
   test('lăn chuột trên màn Tổng quan phải cuộn được khi nội dung tràn khỏi màn hình', async ({ page }) => {
@@ -94,7 +94,7 @@ test.describe('Hub Shell — tổng quan & điều hướng', () => {
     await page.click('#npCreate');
 
     // Phải tự chuyển sang Trạm 1 — không bắt người dùng tự bấm mở
-    await expect(page.locator('#crumb b')).toContainText('RefrigDesignNH3', { timeout: 15_000 });
+    await expect(page.locator('#crumb b')).toContainText('Chu trình lạnh NH₃', { timeout: 15_000 });
 
     const rdn3 = await getFrame(page, 'refrigdesign', 15_000);
     await expect.poll(async () => {
@@ -132,7 +132,7 @@ test.describe('Hub Shell — tổng quan & điều hướng', () => {
     await page.click('#btnNewProjectOverview');
     await page.fill('#npInputName', 'Kho lạnh Hợp Nhất E2E');
     await page.click('#npCreate');
-    await expect(page.locator('#crumb b')).toContainText('RefrigDesignNH3', { timeout: 15_000 });
+    await expect(page.locator('#crumb b')).toContainText('Chu trình lạnh NH₃', { timeout: 15_000 });
     const rdn3 = await getFrame(page, 'refrigdesign', 15_000);
 
     const hubActiveId = await page.evaluate(() => localStorage.getItem('IrsWorkflows:hubshell_active_project'));

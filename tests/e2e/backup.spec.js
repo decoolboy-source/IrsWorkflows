@@ -89,7 +89,7 @@ test.describe('Backup Center — autosave & sao lưu/khôi phục', () => {
     await page.click('#mNew');
     await page.fill('#npInputName', 'Dự án khôi phục (test)');
     await page.click('#npCreate');
-    await expect(page.locator('#crumb b')).toContainText('RefrigDesignNH3', { timeout: 15_000 });
+    await expect(page.locator('#crumb b')).toContainText('Chu trình lạnh NH₃', { timeout: 15_000 });
 
     await page.click('#btnProjects');
     const [chooser] = await Promise.all([
