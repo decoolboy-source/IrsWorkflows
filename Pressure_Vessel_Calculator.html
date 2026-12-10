@@ -312,7 +312,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <button class="btn btn-outline langbtn" data-lang="vi">VI</button>
     <button class="btn btn-outline langbtn" data-lang="en">EN</button>
   </div>
-  <div style="font-size:13px;color:var(--cyan);text-align:center;margin-top:8px;font-family:var(--mono)" id="verTag">v2606.05.01</div>
+  <div style="font-size:13px;color:var(--cyan);text-align:center;margin-top:8px;font-family:var(--mono)" id="verTag">v1.0.0</div>
   <div style="font-size:13px;color:var(--t3);text-align:center;margin-top:2px">Created by QuocDe</div>
 </div>
 
@@ -856,21 +856,21 @@ td.mono{font-family:'JetBrains Mono',monospace}
             <li id="t_aboutGuide3">Quản lý vật liệu/đầu bình/phôi/dự án ở tab "Quản lý &amp; Database" — có thể tải file Excel/CSV để nạp dữ liệu mà không cần sửa code.</li>
             <li id="t_aboutGuide4">Bấm "Kiểm tra (PASS)" trước khi xuất báo cáo để rà soát toàn bộ cảnh báo.</li>
           </ol>
-          <div style="margin-top:18px;font-size:13px;color:var(--t3)" class="mono">Version: <span id="aboutVersion">v2606.05.01</span> · Created by QuocDe</div>
+          <div style="margin-top:18px;font-size:13px;color:var(--t3)" class="mono">Version: <span id="aboutVersion">v1.0.0</span> · Created by QuocDe</div>
         </div>
       </div>
 
       <!-- ===================== TAB: AUDIT ===================== -->
       <div id="tab-audit" class="tabpane hidden">
         <div class="card">
-          <h2 style="font-size:13px;font-weight:700;margin-bottom:14px" id="t_auditHeader">🩺 Đánh giá toàn diện logic (rebuild v2606.05.01)</h2>
+          <h2 style="font-size:13px;font-weight:700;margin-bottom:14px" id="t_auditHeader">🩺 Đánh giá toàn diện logic</h2>
           <div style="font-size:13px;color:var(--t2);line-height:1.6" id="auditContent"></div>
         </div>
       </div>
 
     </div><!-- /content padding -->
     <footer style="text-align:center;font-size:13px;color:var(--t3);padding:24px 0" class="mono" id="appFooter">
-      Created by QuocDe · Ver 2606.05.01 — TCVN 8366:2010 · ASME BPVC Section VIII Div.1 · JIS B8265 · ASME II Part D
+      Created by QuocDe · Ver 1.0.0 — TCVN 8366:2010 · ASME BPVC Section VIII Div.1 · JIS B8265 · ASME II Part D
     </footer>
   </div><!-- /.main -->
 </div><!-- /.app -->
@@ -1397,7 +1397,7 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 };
 
 /* =============================================================================
-   AppPV — Pressure Vessel Engineering Suite v2606.05.01
+   AppPV — Pressure Vessel Engineering Suite v1.0.0
    Created by QuocDe. Toàn bộ biến/hàm nằm trong namespace window.AppPV
    (tránh xung đột khi nhúng vào Hub Shell nhiều app dùng chung 1 trang).
    ============================================================================= */
@@ -1750,7 +1750,7 @@ window.AppPV = (function(){
       t_aboutGuide4:'Bấm "Kiểm tra (PASS)" trước khi xuất báo cáo để rà soát toàn bộ cảnh báo.',
       t_aiOfflineHeader:'Trợ lý AI offline',
       t_aiOfflineNote:'Trợ lý AI ở đây chỉ trả lời offline các câu hỏi kỹ thuật cơ bản (bù trừ nozzle, hiệu suất hàn, chọn vật liệu, kiểu đầu bình, áp suất ngoài, ăn mòn...) — không cần API key, không kết nối ra ngoài. Đánh giá tổng thể nhiều trạm sẽ có ở Hub tổng.',
-      t_auditHeader:'🩺 Đánh giá toàn diện logic (rebuild v2606.05.01)',
+      t_auditHeader:'🩺 Đánh giá toàn diện logic',
       t_navNh3:'Bình NH3 (TG/ECO)',
       t_nh3Intro:'Module tính nhiệt cho Bình Trung Gian (Intercooler) / Economizer NH3 kiểu ngâm ống xoắn — port nguyên vẹn engine đã kiểm chứng (Mikheyev / Cooper+Gnielinski / Zuber / Souders-Brown). Dùng kết quả ở đây để xác định đường kính và chiều cao bình, sau đó sang tab "Tính toán" (cơ khí) để thiết kế chiều dày vỏ/đầu cho đúng đường kính này.',
       t_nh3VesselTG:'Bình Trung Gian (TG)', t_nh3VesselECO:'Economizer (ECO)',
@@ -1860,7 +1860,7 @@ window.AppPV = (function(){
       t_aboutGuide4:'Click "Check (PASS)" before exporting the report to review all warnings.',
       t_aiOfflineHeader:'Offline AI Assistant',
       t_aiOfflineNote:'The AI assistant here only answers basic technical questions offline (nozzle reinforcement, weld efficiency, material selection, head type, external pressure, corrosion...) — no API key needed, no external connection. Overall multi-station assessment is available at the main Hub.',
-      t_auditHeader:'🩺 Comprehensive logic audit (rebuild v2606.05.01)',
+      t_auditHeader:'🩺 Comprehensive logic audit (rebuild v1.0.0)',
       t_navNh3:'NH3 Vessel (Intercooler/Eco)',
       t_nh3Intro:'Thermal sizing module for an Intercooler (TG) / Economizer (ECO) NH3 immersed-coil vessel — exact port of the verified engine (Mikheyev / Cooper+Gnielinski / Zuber / Souders-Brown). Use the results here to set vessel diameter and height, then switch to the "Calculator" (mechanical) tab to design shell/head thickness for this diameter.',
       t_nh3VesselTG:'Intercooler Vessel (TG)', t_nh3VesselECO:'Economizer (ECO)',
@@ -3194,7 +3194,7 @@ window.AppPV = (function(){
       for(let p=1;p<=pageCount;p++){
         doc.setPage(p);
         doc.setFont('Roboto','normal'); doc.setFontSize(7.5); doc.setTextColor(120,120,120);
-        doc.text('Created by QuocDe · Ver 2606.05.01 · TCVN 8366:2010 · ASME BPVC Sec.VIII Div.1 · JIS B8265 · ASME II Part D', margin, 292);
+        doc.text('Created by QuocDe · Ver 1.0.0 · TCVN 8366:2010 · ASME BPVC Sec.VIII Div.1 · JIS B8265 · ASME II Part D', margin, 292);
         doc.text('Trang '+p+'/'+pageCount, pageW-margin, 292, {align:'right'});
         doc.setTextColor(0,0,0);
       }
@@ -3601,7 +3601,7 @@ window.AppPV = (function(){
       doc.autoTable({ startY:27, head:[['Input','Value']], body: labelEntries(snap.inputs) });
       doc.autoTable({ startY:doc.lastAutoTable.finalY+6, head:[['Result','Value']], body: labelEntries(snap.results) });
       if(snap.warnings.length) doc.autoTable({ startY:doc.lastAutoTable.finalY+6, head:[['Warnings']], body: snap.warnings.map(w=>[w]) });
-      doc.setFontSize(8); doc.text('Created by QuocDe · Ver 2606.05.01', 14, 290);
+      doc.setFontSize(8); doc.text('Created by QuocDe · Ver 1.0.0', 14, 290);
       doc.save(`NH3_Vessel_${snap.meta.vesselType.replace(/[^a-zA-Z0-9]/g,'_')}_${Date.now()}.pdf`);
     },
     renderPressureCheck(){
@@ -4120,7 +4120,7 @@ window.AppPV = (function(){
         if(r.relief) { doc.autoTable({ startY:y, head:[['Relief Valve (Fire Case)','Value']], body: labelEntries(r.relief) }); y = doc.lastAutoTable.finalY+5; }
         if(r.warnings && r.warnings.length) doc.autoTable({ startY:y, head:[['Warnings']], body: r.warnings.map(w=>[w]) });
       });
-      doc.setFontSize(8); doc.text('Created by QuocDe · Ver 2606.05.01', 14, 290);
+      doc.setFontSize(8); doc.text('Created by QuocDe · Ver 1.0.0', 14, 290);
       doc.save(`Project_${proj.name.replace(/[^a-zA-Z0-9]/g,'_')}_AllVessels.pdf`);
     },
 
@@ -4377,7 +4377,7 @@ window.AppPV = (function(){
 <li>Chưa có tải gió/động đất cho bình đứng cao — nằm ngoài phạm vi bản này, cần xác nhận nếu muốn bổ sung tiếp ở v3.</li>
 <li>IndexedDB gắn theo trình duyệt + vị trí file — dùng nút "Backup toàn bộ (.json)" để chuyển dữ liệu sang máy/trình duyệt khác.</li>
 </ul>
-<h3 class="text-rose-400 font-semibold mt-3">D. Bản vá v2606.05.01 — sửa lỗi phụ thuộc CDN (nguyên nhân gốc các lỗi đã báo)</h3>
+<h3 class="text-rose-400 font-semibold mt-3">D. Bản vá v1.0.0 — sửa lỗi phụ thuộc CDN (nguyên nhân gốc các lỗi đã báo)</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>Nguyên nhân gốc đã xác định:</b> các lỗi "kích thước ID, thể tích, không hiển thị hình học/bảng hiệu chuẩn, lỗi báo cáo" đều bắt nguồn từ việc môi trường chạy không kết nối được CDN (Tailwind CDN, Lucide CDN, jsPDF/SheetJS CDN). Khi Tailwind/Lucide không tải được, giao diện vỡ; khi jsPDF/SheetJS không tải được, hàm xuất báo cáo ném lỗi (<code>window.jspdf</code>/<code>XLSX</code> undefined); và một lỗi không bắt (unhandled promise rejection) khi <code>IndexedDB</code> bị chặn ở một số môi trường (đặc biệt khi mở file qua <code>file://</code>) khiến <code>init()</code> dừng giữa đường, kéo theo toàn bộ tính toán/vẽ hình/bảng hiệu chuẩn không chạy.</li>
 <li><b>Đã chuyển sang Tailwind CLI:</b> CSS được build tĩnh (quét toàn bộ class đang dùng trong file) và nhúng thẳng vào <code>&lt;style&gt;</code> — không cần tải gì từ internet để có giao diện.</li>
@@ -4385,7 +4385,7 @@ window.AppPV = (function(){
 <li><b>IndexedDB có cơ chế dự phòng:</b> nếu IndexedDB không khả dụng, ứng dụng tự động chuyển sang lưu qua <code>localStorage</code> (có thông báo cho người dùng) thay vì treo cứng — đảm bảo tính toán, hình học, bảng hiệu chuẩn luôn hiển thị được.</li>
 <li><b>Lưu ý còn lại:</b> Tab "Trợ lý AI" vẫn cần kết nối internet tại thời điểm sử dụng vì đây là gọi API của nhà cung cấp AI trên cloud — đây là yêu cầu tất yếu của tính năng, không phải lỗi.</li>
 </ul>
-<h3 class="text-violet-400 font-semibold mt-3">E. Bản gộp v2606.05.01 — tích hợp "NH3 Vessel Calculator" + Đa bình/Dự án</h3>
+<h3 class="text-violet-400 font-semibold mt-3">E. Bản gộp v1.0.0 — tích hợp "NH3 Vessel Calculator" + Đa bình/Dự án</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>Module "Bình NH3 (TG/ECO)" mới:</b> port nguyên vẹn 100% engine tính nhiệt bình trung gian/economizer (Mikheyev, Cooper+Gnielinski, Zuber CHF, Souders-Brown) và toàn bộ bảng dữ liệu NH3 bão hòa (273 điểm, -46→90°C) + tính chất truyền nhiệt + quy cách ống SCH40 từ <code>Intercooler_Economizer_Vessel_Calculator.html</code> — không thay đổi 1 công thức/hằng số nào, chỉ chuyển nguồn dữ liệu sang IndexedDB chung của Suite.</li>
 <li><b>Mô hình "Dự án chứa nhiều Bình":</b> mỗi dự án giờ có mảng <code>vessels[]</code> — mỗi bình (cơ khí TCVN 8366 hoặc NH3 TG/ECO) được lưu kèm <b>Tag/Ký hiệu</b> + Tên/loại, đông lạnh (freeze) toàn bộ input + kết quả tại thời điểm lưu. Nút <b>"💾 Lưu bình vào dự án"</b> có ở cả tab Tính toán (cơ khí) và tab Bình NH3.</li>
@@ -4394,7 +4394,7 @@ window.AppPV = (function(){
 <li><b>Giới hạn phạm vi đã chọn (minh bạch):</b> module NH3 hiện luôn dùng hệ SI cố định (°C, kW, kg/h, m) — chưa nối với bộ chuyển đổi SI↔IP chung của Suite (vốn chỉ áp dụng cho tab cơ khí); bảng dữ liệu NH3 (273+14+22 dòng) hiện sửa qua Backup/Restore JSON toàn bộ, chưa có lưới sửa từng dòng riêng như bản gốc — có thể bổ sung ở bản sau nếu cần.</li>
 <li><b>Liên kết 2 module:</b> kết quả "Đường kính bình (lý thuyết)" từ tab NH3 nên được dùng làm Đường kính Ngoài (OD) đầu vào ở tab Tính toán cơ khí để thiết kế chiều dày vỏ/đầu đúng cho bình đó — đây là quy trình thiết kế khuyến nghị (tính nhiệt trước → tính cơ khí sau), thao tác chuyển số liệu giữa 2 tab hiện làm bằng tay (đọc kết quả tab này, nhập sang tab kia).</li>
 </ul>
-<h3 class="text-amber-400 font-semibold mt-3">F. Bổ sung v2606.04.01–05.01 — Bảng nhiều Lỗ khoét + Năng lực Van An toàn</h3>
+<h3 class="text-amber-400 font-semibold mt-3">F. Bổ sung — Bảng nhiều Lỗ khoét + Năng lực Van An toàn</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>Bảng Lỗ khoét (Nozzle Schedule):</b> thay cho việc chỉ tính được 1 ống/lần, giờ tính bù trừ UG-37 độc lập cho NHIỀU ống nối cùng lúc (lỏng vào/ra, hơi hút, ống xoắn, van an toàn...), mỗi dòng PASS/FAIL riêng, gộp vào báo cáo dạng bảng (đúng định dạng bản vẽ chế tạo).</li>
 <li><b>Năng lực Van An toàn (Relief Valve):</b> đã xác minh công thức C=f·D·L qua nhiều nguồn độc lập (ASHRAE 15 §9.7.5, IIAR 2 §15.2.8.1/§15.2.6.1) và kiểm tra quy đổi đơn vị IP↔SI khớp chính xác (f=0.5 lb/(min·ft²) ≡ 0.04 kg/(s·m²) cho NH3) trước khi đưa vào code — vì đây là tính toán an toàn sinh mạng, không suy diễn từ trí nhớ chưa kiểm chứng.</li>
@@ -4429,7 +4429,7 @@ window.AppPV = (function(){
 <li>No wind/seismic loading for tall vertical vessels — out of scope for this build, confirm if needed for v3.</li>
 <li>IndexedDB is tied to the browser + file location — use "Backup All (.json)" to transfer data to another machine/browser.</li>
 </ul>
-<h3 class="text-rose-400 font-semibold mt-3">D. Patch v2606.05.01 — fixed CDN dependency failures (root cause of reported bugs)</h3>
+<h3 class="text-rose-400 font-semibold mt-3">D. Patch v1.0.0 — fixed CDN dependency failures (root cause of reported bugs)</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>Root cause identified:</b> the reported "ID size, volume, geometry/calibration table not showing, report errors" all stemmed from the runtime environment being unable to reach external CDNs (Tailwind CDN, Lucide CDN, jsPDF/SheetJS CDN). When Tailwind/Lucide failed to load, the layout broke; when jsPDF/SheetJS failed, the export functions threw errors (<code>window.jspdf</code>/<code>XLSX</code> undefined); and an unhandled promise rejection when <code>IndexedDB</code> was blocked in some environments (especially when opening the file via <code>file://</code>) caused <code>init()</code> to halt midway, preventing calculation/drawing/calibration table from ever running.</li>
 <li><b>Switched to Tailwind CLI:</b> CSS is now statically built (scanning all classes actually used in the file) and embedded directly in <code>&lt;style&gt;</code> — nothing needs to be fetched from the internet for styling.</li>
@@ -4437,7 +4437,7 @@ window.AppPV = (function(){
 <li><b>IndexedDB fallback:</b> if IndexedDB is unavailable, the app automatically falls back to localStorage persistence (with a user notice) instead of hanging — ensuring calculations, geometry, and the calibration table always render.</li>
 <li><b>Remaining note:</b> the "AI Assistant" tab still requires an internet connection at time of use since it calls a cloud AI provider's API — this is inherent to the feature, not a bug.</li>
 </ul>
-<h3 class="text-violet-400 font-semibold mt-3">E. Merge v2606.05.01 — integrated "NH3 Vessel Calculator" + Multi-vessel/Project</h3>
+<h3 class="text-violet-400 font-semibold mt-3">E. Merge v1.0.0 — integrated "NH3 Vessel Calculator" + Multi-vessel/Project</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>New "NH3 Vessel (TG/ECO)" module:</b> exact 100% port of the intercooler/economizer thermal engine (Mikheyev, Cooper+Gnielinski, Zuber CHF, Souders-Brown) and all NH3 saturation data (273 points, -46→90°C) + transport properties + SCH40 pipe schedule from <code>Intercooler_Economizer_Vessel_Calculator.html</code> — no formula/constant changed, only the data source moved to the Suite's shared IndexedDB.</li>
 <li><b>"Project contains many Vessels" model:</b> each project now has a <code>vessels[]</code> array — each vessel (mechanical TCVN 8366 or NH3 TG/ECO) is saved with a <b>Tag</b> + Name/type, freezing all inputs + results at save time. The <b>"💾 Save vessel to project"</b> button is available on both the mechanical Calculator tab and the NH3 Vessel tab.</li>
@@ -4446,7 +4446,7 @@ window.AppPV = (function(){
 <li><b>Scoping limitations (disclosed):</b> the NH3 module currently always uses fixed SI units (°C, kW, kg/h, m) — not yet wired to the Suite's shared SI↔IP converter (which only applies to the mechanical tab); the NH3 data tables (273+14+22 rows) are currently edited via full JSON Backup/Restore rather than a per-row grid editor like the original — could be added in a future version if needed.</li>
 <li><b>Linking the two modules:</b> the "Vessel diameter (theoretical)" result from the NH3 tab should be used as the Outer Diameter (OD) input on the mechanical Calculator tab to design correct shell/head thickness for that vessel — this is the recommended design workflow (thermal sizing first → mechanical design second); transferring the value between tabs is currently manual (read result here, type into the other tab).</li>
 </ul>
-<h3 class="text-amber-400 font-semibold mt-3">F. Added v2606.04.01–05.01 — Multi-nozzle Schedule + Relief Valve Capacity</h3>
+<h3 class="text-amber-400 font-semibold mt-3">F. Added — Multi-nozzle Schedule + Relief Valve Capacity</h3>
 <ul class="list-disc pl-5 space-y-1">
 <li><b>Nozzle Schedule:</b> replaces the single-nozzle-per-run limitation — UG-37 reinforcement is now computed independently for MULTIPLE nozzles at once (liquid in/out, vapor suction, coil, safety valve...), each row PASS/FAIL independently, rolled into the exported report as a proper schedule table (matching fabrication-drawing format).</li>
 <li><b>Relief Valve Capacity:</b> the C=f·D·L formula was verified against multiple independent sources (ASHRAE 15 §9.7.5, IIAR 2 §15.2.8.1/§15.2.6.1) and the IP↔SI unit conversion was checked for consistency (f=0.5 lb/(min·ft²) ≡ 0.04 kg/(s·m²) for NH3) before being coded — since this is a life-safety calculation, it was not taken from unverified memory.</li>

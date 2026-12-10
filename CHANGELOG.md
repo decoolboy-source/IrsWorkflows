@@ -6,6 +6,12 @@ version riêng của mình (hiển thị ở footer/PDF của từng app) — **
 version Hub Shell dưới đây. Bảng snapshot cuối file ghi lại version từng trạm
 tại các mốc quan trọng để tham chiếu.
 
+## [1.0.0] — 2026-12-10 — phát hành chính thức lần đầu
+
+Đánh số lại: Hub và cả 4 trạm cùng hiển thị `Ver 1.0.0` (trước đây Hub 1.5.0, các trạm
+theo dạng 2606.xx.xx). Từ đây dùng `1.x.y` chung cho cả bộ. `sourceAppVersion` trong bundle
+bàn giao giữa các trạm (`26.07.02.01`) là phiên bản hợp đồng dữ liệu, giữ nguyên.
+
 ## [1.5.0] — 2026-12-09
 
 ### Changed — Giao diện theo chuẩn chung nasa-ui v2 (cache `IrsWorkflows-v10`)

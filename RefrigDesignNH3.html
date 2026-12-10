@@ -1256,7 +1256,7 @@ NS.db = (function(){
     const catalog = {};
     for(const cat of Object.keys(NS.calc.DB)) catalog[cat] = NS.calc.DB[cat];
     return {
-      app:'RefrigDesignNH3', version:'2606.02.01', exportedAt:new Date().toISOString(),
+      app:'RefrigDesignNH3', version:'1.0.0', exportedAt:new Date().toISOString(),
       projects, catalog
     };
   }
@@ -3431,7 +3431,7 @@ function runAudit(){
     r+=`════════════════════════════════════════════════════════════════\n`;
     r+=`  CHỨNG THƯ KIỂM ĐỊNH THIẾT KẾ HỆ THỐNG LẠNH\n`;
     r+=`  RefrigDesign Enterprise Suite\n`;
-    r+=`  Created by: QuocDe  |  Version: 2606.01.01\n`;
+    r+=`  Created by: QuocDe  |  Version: 1.0.0\n`;
     r+=`  Ngày xuất: ${now}\n`;
     r+=`════════════════════════════════════════════════════════════════\n`;
     r+=`  TIÊU CHUẨN ÁP DỤNG:\n`;
@@ -4169,7 +4169,7 @@ NS.ui = (function(){
         (cơ bền, mức phao, gas charge) nay ở Trạm 2 — NH3 Vessel Calculator.
       </p>
       <div style="font-family:var(--mono);font-size:13px;color:var(--t3);margin-top:10px">
-        Created by QuocDe · Version 2606.02.01
+        Created by QuocDe · Version 1.0.0
       </div>
     </div>
     <div class="card">
@@ -5116,7 +5116,7 @@ NS.report = (function(){
     doc.setFontSize(16); doc.setFont('Roboto','bold');
     doc.text('BÁO CÁO KỸ THUẬT THIẾT KẾ HỆ THỐNG LẠNH NH3', marginX, y); y+=8;
     doc.setFontSize(9); doc.setFont('Roboto','normal');
-    doc.text('RefrigDesign NH3 Enterprise Suite — Created by QuocDe · Ver 2606.02.01', marginX, y); y+=8;
+    doc.text('RefrigDesign NH3 Enterprise Suite — Created by QuocDe · Ver 1.0.0', marginX, y); y+=8;
 
     doc.setDrawColor(200); doc.line(marginX, y, pageW-marginX, y); y+=6;
     doc.setFontSize(10);
