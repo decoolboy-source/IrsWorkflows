@@ -1,4 +1,4 @@
-# Suite Thiết kế Kho lạnh NH3 — Hub Shell
+# Suite Thiết kế Hệ lạnh trung tâm NH3 — Hub Shell
 
 4 công cụ tính toán độc lập, liên kết thành **một ứng dụng duy nhất** qua
 `Hub_Shell.html`: khi 1 trạm tính xong và xuất dữ liệu, Hub tự động chuyển

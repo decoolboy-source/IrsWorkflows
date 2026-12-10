@@ -1,7 +1,7 @@
 {
-  "name": "Thiết kế kho lạnh NH₃",
-  "short_name": "Kho lạnh NH₃",
-  "description": "Điều phối 4 trạm tính toán kho lạnh NH3 (RefrigDesignNH3 → NH3 Vessel → Pressure Vessel → BOQ & Cost Estimate) thành một quy trình liền mạch, chạy trên điện thoại và máy tính.",
+  "name": "Thiết kế hệ lạnh trung tâm NH₃",
+  "short_name": "Hệ lạnh NH₃",
+  "description": "Điều phối 4 trạm tính toán hệ lạnh trung tâm NH3 (RefrigDesignNH3 → NH3 Vessel → Pressure Vessel → BOQ & Cost Estimate) thành một quy trình liền mạch, chạy trên điện thoại và máy tính.",
   "id": "./Hub_Shell.html",
   "start_url": "./Hub_Shell.html",
   "scope": "./",

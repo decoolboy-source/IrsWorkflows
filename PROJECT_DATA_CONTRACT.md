@@ -1,4 +1,4 @@
-# PROJECT DATA CONTRACT — Suite Thiết kế Kho lạnh NH3 (4 Trạm)
+# PROJECT DATA CONTRACT — Suite Thiết kế Hệ lạnh trung tâm NH3 (4 Trạm)
 
 Tài liệu này mô tả **hợp đồng dữ liệu** giữa 4 công cụ tính toán độc lập và
 `Hub_Shell.html` — lớp vỏ điều phối (orchestrator) liên kết chúng thành một

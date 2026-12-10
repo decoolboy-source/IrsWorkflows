@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thiết kế kho lạnh NH₃</title>
-<meta name="description" content="Điều phối 4 trạm tính toán (RefrigDesignNH3 → NH3 Vessel → Pressure Vessel → BOQ &amp; Cost Estimate) thành một quy trình liền mạch.">
+<title>Thiết kế hệ lạnh trung tâm NH₃</title>
+<meta name="description" content="Thiết kế hệ lạnh trung tâm NH₃: điều phối 4 trạm tính toán (RefrigDesignNH3 → NH3 Vessel → Pressure Vessel → BOQ &amp; Cost Estimate) thành một quy trình liền mạch.">
 <meta name="theme-color" content="#ffffff">
 <script src="assets/nasa-ui/nasa-ui.js"></script>
 <script src="assets/nasa-ui/icons.js"></script>
@@ -565,7 +565,7 @@ var I18N = {
     projectName:'Tên dự án', confirmDeleteProject:'Xoá dự án này? Toàn bộ dữ liệu bàn giao (bundle) giữa các trạm trong Hub sẽ mất — dữ liệu đã lưu BÊN TRONG từng trạm (IndexedDB riêng của từng app) KHÔNG bị ảnh hưởng.',
     installApp:'Cài ứng dụng lên máy/điện thoại',
     backupNow:'Sao lưu', restoreBackup:'Khôi phục từ file sao lưu',
-    menuTheme:'Giao diện', themeAuto:'Theo máy', themeLight:'Sáng', themeDark:'Tối', menuTools:'Các công cụ khác', appName:'Thiết kế kho lạnh NH₃',
+    menuTheme:'Giao diện', themeAuto:'Theo máy', themeLight:'Sáng', themeDark:'Tối', menuTools:'Các công cụ khác', appName:'Thiết kế hệ lạnh trung tâm NH₃',
     backupDownloaded:'Đã tải file sao lưu toàn bộ dự án', backupNever:'Chưa sao lưu lần nào',
     backupReminderTitle:'Nên sao lưu dự án', backupReminderMsg:'Đã lâu chưa tải file sao lưu — bấm nút Sao lưu trên thanh công cụ để lưu lại phòng khi mất dữ liệu.',
     beforeUnloadWarning:'Có dữ liệu ở Trạm 2/Trạm 4 chưa được sao lưu ra file — nếu rời trang bây giờ có thể mất dữ liệu (2 trạm này không tự lưu trình duyệt).',
@@ -584,7 +584,7 @@ var I18N = {
     projectName:'Project name', confirmDeleteProject:'Delete this project? All handoff bundles between stations in the Hub will be lost — data already saved INSIDE each station (its own IndexedDB) is not affected.',
     installApp:'Install app to device',
     backupNow:'Back up', restoreBackup:'Restore from backup file',
-    menuTheme:'Appearance', themeAuto:'System', themeLight:'Light', themeDark:'Dark', menuTools:'More tools', appName:'NH₃ cold storage design',
+    menuTheme:'Appearance', themeAuto:'System', themeLight:'Light', themeDark:'Dark', menuTools:'More tools', appName:'NH₃ central refrigeration design',
     backupDownloaded:'Full project backup downloaded', backupNever:'Never backed up',
     backupReminderTitle:'Consider backing up', backupReminderMsg:'It has been a while since your last backup file — click Back up in the toolbar to save one in case of data loss.',
     beforeUnloadWarning:'Station 2/Station 4 have data that has not been backed up to a file — leaving now may lose it (these two stations do not persist to the browser on their own).',
@@ -799,7 +799,7 @@ function renderTopbar(){
   var crumb = document.getElementById('crumb');
   var adv = document.getElementById('advanceBtn');
   if(activeView==='overview'){
-    crumb.innerHTML = '<span class="crumb-brand">'+uiIcon('workflow','ui-icon-sm')+'</span><b class="crumb-title">'+T('overview')+'</b><span class="crumb-app">'+(lang==='vi'?'Kho lạnh NH₃':'NH₃ cold store')+'</span>';
+    crumb.innerHTML = '<span class="crumb-brand">'+uiIcon('workflow','ui-icon-sm')+'</span><b class="crumb-title">'+T('overview')+'</b><span class="crumb-app">'+(lang==='vi'?'Hệ lạnh NH₃':'NH₃ central plant')+'</span>';
     crumb.classList.add('at-overview');
     adv.style.display = 'none';
   } else {
