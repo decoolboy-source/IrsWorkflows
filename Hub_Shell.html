@@ -53,7 +53,7 @@
   ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px}
   ::-webkit-scrollbar-track{background:transparent}
 
-  #shell{display:flex; height:100vh; height:100dvh}
+  #shell{display:flex; height:100vh; height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 
   /* ───────── Sidebar (desktop) / Bottom nav (mobile) ───────── */
   #nav{
@@ -78,6 +78,7 @@
   .nav-label{flex:1;min-width:0}
   .nav-label b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nav-label span{display:block;font-size:13px;color:var(--t3)}
+  .nav-label .nav-m{display:none}
   .status-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--border2)}
   .status-dot.pending{background:var(--t3)}
   .status-dot.ready{background:var(--cyan);box-shadow:0 0 0 3px var(--cyan-dim)}
@@ -105,6 +106,9 @@
   #topbar .crumb{font-size:13px; color:var(--t3); display:flex; align-items:center; gap:6px; overflow:hidden}
   #topbar .crumb b{color:var(--t1); font-weight:600; white-space:nowrap}
   #topbar .spacer{flex:1}
+  .crumb-brand{width:28px;height:28px;border-radius:8px;background:#4f46e5;color:#fff;display:none;align-items:center;justify-content:center;flex:0 0 auto}
+  .crumb-app{display:none; color:var(--t1); font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  @media (max-width:860px){ .crumb.at-overview .crumb-brand{display:inline-flex} .crumb.at-overview .crumb-title{display:none} .crumb.at-overview .crumb-app{display:block} }
   #advanceBtn{
     display:none; align-items:center; gap:7px; padding:0 14px; height:38px; border-radius:9px; cursor:pointer; white-space:nowrap;
     background:var(--cyan); border:1px solid var(--cyan); color:var(--on-accent); font-size:13px; font-weight:700;
@@ -236,18 +240,29 @@
   /* ───────── Responsive: mobile bottom nav ───────── */
   @media (max-width: 860px){
     #shell{flex-direction:column}
+    body{padding-bottom:0}
+    #shell{height:calc(100dvh - env(safe-area-inset-top))}
     #nav{
-      width:100%; height:var(--bottomnav-h); order:2; flex-direction:row; align-items:stretch;
-      padding:4px 4px; gap:2px; border-right:0; border-top:1px solid var(--border);
-      padding-bottom:calc(4px + env(safe-area-inset-bottom));
+      /* Chiều cao = phần nội dung + vùng an toàn (thanh home iPhone, thanh điều hướng Android).
+         Trước đây height cố định 66px mà còn trừ padding safe-area → icon bị đẩy khuất. */
+      width:100%; height:auto; min-height:calc(var(--bottomnav-h) + env(safe-area-inset-bottom)); flex:0 0 auto; order:2; flex-direction:row; align-items:stretch;
+      padding:4px 4px calc(4px + env(safe-area-inset-bottom)); gap:2px; border-right:0; border-top:1px solid var(--border); overflow:visible;
     }
     .brand, .nav-sep, .nav-foot{display:none}
     .nav-item{flex:1; flex-direction:column; justify-content:center; gap:3px; padding:6px 2px; border-radius:10px}
     .nav-item.active::before{left:50%; top:2px; bottom:auto; width:18px; height:3px; transform:translateX(-50%)}
     .nav-label{text-align:center}
-    .nav-label span{display:none}
-    .nav-label b{font-size:12px; font-weight:600; overflow:visible; white-space:normal}
-    .nav-icon{width:22px;height:22px;font-size:13px}
+    .nav-label{flex:0 0 auto; width:100%}
+    .nav-label span, .nav-label b{display:none}
+    .nav-label .nav-m{display:block; font-style:normal; font-size:12px; font-weight:600; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    /* Thanh dưới chuẩn chung (giống .ui-bottombar của nasa-ui.css): viên 56×30 quanh icon/số trạm, chữ 13px một dòng */
+    .nav-item{min-width:0; min-height:52px; padding:0 1px; border:0; border-radius:0; background:none !important}
+    .nav-item.active{border-color:transparent}
+    .nav-item.active::before{display:none}
+    .nav-icon{width:56px; height:30px; border-radius:999px; border:0; background:transparent; color:var(--t2); font-size:14px; transition:background .15s}
+    .nav-item.active .nav-icon{background:var(--cyan-dim); color:var(--cyan)}
+    .nav-label .nav-m{font-size:13px}
+    .status-dot{top:4px; right:calc(50% - 26px)}
     .status-dot{position:absolute; top:2px; right:16%}
     #main{order:1; flex:1; min-height:0}
     .cards{grid-template-columns:1fr}
@@ -255,9 +270,12 @@
     #view-overview{padding:16px 14px 40px}
     #topbar{gap:6px; padding:0 8px}
     #topbar .crumb{display:none}
+    #topbar .crumb.at-overview{display:flex; min-width:0; flex:1 1 auto}
+    #topbar .crumb.at-overview b{overflow:hidden; text-overflow:ellipsis; font-size:15px}
+    .adv-long{display:none}
     #projectsLabel{display:none}
     .tb-btn{padding:0 10px}
-    #advanceBtn{flex:1 1 auto; min-width:0; justify-content:center; padding:0 10px}
+    #advanceBtn{flex:0 0 auto; min-width:0; justify-content:center; padding:0 12px}
     #advanceLabel{overflow:hidden; text-overflow:ellipsis}
     .ui-menu{right:8px}
   }
@@ -588,14 +606,15 @@ function stationDef(o){
   Object.defineProperty(o, 'label', { get:function(){ return lang==='vi' ? o.labelVi : o.labelEn; } });
   Object.defineProperty(o, 'desc',  { get:function(){ return lang==='vi' ? o.descVi : o.descEn; } });
   Object.defineProperty(o, 'short', { get:function(){ return (lang==='vi' ? 'Trạm ' : 'Station ') + o.num; } });
+  Object.defineProperty(o, 'mobile', { get:function(){ return lang==='vi' ? o.mobileVi : o.mobileEn; } });
   o.accent = 'cyan';
   return o;
 }
 var STATIONS = {
-  refrigdesign:   stationDef({ file:'RefrigDesignNH3.html',              ns:'RefrigDesignNH3', num:1, labelVi:'Chu trình lạnh NH₃',   labelEn:'NH₃ refrigeration cycle', descVi:'Máy nén · dàn ngưng · phụ tải',                     descEn:'Compressors · condensers · loads' }),
-  nh3vessel:      stationDef({ file:'NH3_Vessel_Calculator.html',        ns:'AppNH3Vessel',   num:2, labelVi:'Chọn cỡ bình NH₃',     labelEn:'NH₃ vessel sizing',       descVi:'Bình chứa, trung gian, economizer (sơ bộ)',         descEn:'Receivers, intercoolers, economizers (preliminary)' }),
-  pressurevessel: stationDef({ file:'Pressure_Vessel_Calculator.html',   ns:'AppPV',          num:3, labelVi:'Kiểm bền bình áp lực', labelEn:'Pressure vessel check',   descVi:'TCVN 8366 · ASME VIII-1 · nozzle · áp suất ngoài', descEn:'TCVN 8366 · ASME VIII-1 · nozzles · external pressure' }),
-  boq:            stationDef({ file:'BOQ_Cost_Estimate_Calculator.html', ns:'AppBOQ',         num:4, labelVi:'Khái toán chi phí',    labelEn:'Cost estimate',           descVi:'BOQ · CAPEX · OPEX',                                descEn:'BOQ · CAPEX · OPEX' })
+  refrigdesign:   stationDef({ file:'RefrigDesignNH3.html',              ns:'RefrigDesignNH3', num:1, mobileVi:'Chu trình', mobileEn:'Cycle', labelVi:'Chu trình lạnh NH₃',   labelEn:'NH₃ refrigeration cycle', descVi:'Máy nén · dàn ngưng · phụ tải',                     descEn:'Compressors · condensers · loads' }),
+  nh3vessel:      stationDef({ file:'NH3_Vessel_Calculator.html',        ns:'AppNH3Vessel',   num:2, mobileVi:'Chọn bình', mobileEn:'Vessel', labelVi:'Chọn cỡ bình NH₃',     labelEn:'NH₃ vessel sizing',       descVi:'Bình chứa, trung gian, economizer (sơ bộ)',         descEn:'Receivers, intercoolers, economizers (preliminary)' }),
+  pressurevessel: stationDef({ file:'Pressure_Vessel_Calculator.html',   ns:'AppPV',          num:3, mobileVi:'Kiểm bền', mobileEn:'Strength', labelVi:'Kiểm bền bình áp lực', labelEn:'Pressure vessel check',   descVi:'TCVN 8366 · ASME VIII-1 · nozzle · áp suất ngoài', descEn:'TCVN 8366 · ASME VIII-1 · nozzles · external pressure' }),
+  boq:            stationDef({ file:'BOQ_Cost_Estimate_Calculator.html', ns:'AppBOQ',         num:4, mobileVi:'Khái toán', mobileEn:'Cost', labelVi:'Khái toán chi phí',    labelEn:'Cost estimate',           descVi:'BOQ · CAPEX · OPEX',                                descEn:'BOQ · CAPEX · OPEX' })
 };
 var STATION_ORDER = ['refrigdesign','nh3vessel','pressurevessel','boq'];
 
@@ -742,7 +761,7 @@ function renderNav(){
     else if(os.hasOutgoing) dotClass='pass';
     var pulse = os.hasIncomingPending ? ' pulse' : '';
     if(os.hasIncomingPending && dotClass==='pending') dotClass='ready';
-    html += navItem(id, String(s.num), s.label, s.short, dotClass+pulse, s.accent);
+    html += navItem(id, String(s.num), s.label, s.short, dotClass+pulse, s.accent, s.mobile);
   });
   html += '<div class="nav-foot"><div style="font-size:13px;color:var(--t3);padding:4px 8px">Hub v'+HUB_SHELL_VERSION+'</div></div>';
   nav.innerHTML = html;
@@ -750,11 +769,11 @@ function renderNav(){
     el.addEventListener('click', function(){ go(el.dataset.id); });
   });
 }
-function navItem(id, iconTxt, title, sub, dotClass, accent){
+function navItem(id, iconTxt, title, sub, dotClass, accent, mobile){
   var vars = accentVars(accent);
   return '<div class="nav-item'+(activeView===id?' active':'')+'" data-id="'+id+'" style="'+vars+'">'+
     '<div class="nav-icon">'+iconTxt+'</div>'+
-    '<div class="nav-label"><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>'+
+    '<div class="nav-label"><b>'+esc(title)+'</b><span>'+esc(sub)+'</span><em class="nav-m">'+esc(mobile||title)+'</em></div>'+
     (dotClass? '<div class="status-dot '+dotClass+'"></div>' : '')+
   '</div>';
 }
@@ -780,10 +799,12 @@ function renderTopbar(){
   var crumb = document.getElementById('crumb');
   var adv = document.getElementById('advanceBtn');
   if(activeView==='overview'){
-    crumb.innerHTML = '<b>'+T('overview')+'</b>';
+    crumb.innerHTML = '<span class="crumb-brand">'+uiIcon('workflow','ui-icon-sm')+'</span><b class="crumb-title">'+T('overview')+'</b><span class="crumb-app">'+(lang==='vi'?'Kho lạnh NH₃':'NH₃ cold store')+'</span>';
+    crumb.classList.add('at-overview');
     adv.style.display = 'none';
   } else {
     var s = STATIONS[activeView];
+    crumb.classList.remove('at-overview');
     crumb.innerHTML = '<a href="#" id="crumbHome" style="color:var(--t3);text-decoration:none;display:flex;align-items:center;gap:4px;white-space:nowrap">'+uiIcon('arrow-left','ui-icon-sm')+T('backToOverview')+'</a><span style="color:var(--t3)">/</span><b>'+s.short+' · '+esc(s.label)+'</b>';
     var homeEl = document.getElementById('crumbHome');
     if(homeEl) homeEl.addEventListener('click', function(e){ e.preventDefault(); go('overview'); });
@@ -793,7 +814,8 @@ function renderTopbar(){
     var nextId = null;
     edgeKeysFrom(activeView).forEach(function(k){ FANOUT[k].forEach(function(e){ if(e.primary && !nextId) nextId = e.to; }); });
     if(!nextId && hasNext) nextId = edgeKeysFrom(activeView)[0].split('>')[1];
-    document.getElementById('advanceLabel').textContent = nextId ? ((lang==='vi'?'Gửi và sang ':'Send to ')+STATIONS[nextId].short) : T('advance');
+    // Điện thoại chỉ hiện "Trạm N" (phần "Gửi và sang" ẩn bằng CSS), đủ chỗ cho các nút khác
+    document.getElementById('advanceLabel').innerHTML = nextId ? ('<span class="adv-long">'+(lang==='vi'?'Gửi và sang ':'Send to ')+'</span>'+esc(STATIONS[nextId].short)) : esc(T('advance'));
   }
 }
 

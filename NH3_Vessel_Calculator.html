@@ -213,7 +213,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <button class="btn btn-cyan" onclick="AppNH3Vessel.handoff.openImportModal()">
       <i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportTop">Nhận từ Trạm 1</span>
     </button>
-    <button class="btn btn-outline" onclick="AppNH3Vessel.report.exportPDF()" id="btnExport" disabled>
+    <button class="btn btn-outline btn-report" onclick="AppNH3Vessel.report.exportPDF()" id="btnExport" disabled aria-label="Báo cáo PDF" title="Báo cáo PDF">
       <i data-lucide="file-text" class="w-3.5 h-3.5"></i> <span id="t_btnExportPDF">Báo cáo PDF</span>
     </button>
   </div>
@@ -369,9 +369,9 @@ td.mono{font-family:'JetBrains Mono',monospace}
 <!-- ── MAIN CONTENT ── -->
 <div class="main">
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="AppNH3Vessel.ui.switchTab('results')" id="tab-results"><span id="t_tabResults">Kết quả bình áp lực</span></button>
-    <button class="tab-btn" onclick="AppNH3Vessel.ui.switchTab('gas')" id="tab-gas"><span id="t_tabGas">Lượng gas NH₃</span></button>
-    <button class="tab-btn" onclick="AppNH3Vessel.ui.switchTab('import')" id="tab-import">Nhật ký & Audit</button>
+    <button class="tab-btn active" onclick="AppNH3Vessel.ui.switchTab('results')" id="tab-results"><span id="t_tabResults">Kết quả bình</span></button>
+    <button class="tab-btn" onclick="AppNH3Vessel.ui.switchTab('gas')" id="tab-gas"><span id="t_tabGas">Lượng nạp NH₃</span></button>
+    <button class="tab-btn" onclick="AppNH3Vessel.ui.switchTab('import')" id="tab-import"><span id="t_tabAudit">Kiểm tra thiết kế</span></button>
   </div>
 
   <!-- TAB: RESULTS -->
@@ -1060,7 +1060,7 @@ const I18N = {
     t_btnAddStation:'+ Thêm trạm', t_btnRecalc:'Tính lại (tuỳ chọn)',
     t_recalcNote:'Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.',
     t_btnSettings:'Cài đặt (vận tốc ống, đơn vị)',
-    t_tabResults:'Kết quả bình áp lực', t_tabGas:'Lượng gas NH₃', t_tabAudit:'Nhật ký & Audit',
+    t_tabResults:'Kết quả bình', t_tabGas:'Lượng nạp NH₃', t_tabAudit:'Kiểm tra thiết kế',
     t_emptyResults:'Chưa có dữ liệu — Nhận từ Trạm 1 hoặc nhập thủ công rồi bấm Tính toán',
     t_emptyGas:'Chưa tính — Chạy tính toán trước',
     t_auditLogTitle:'📋 Nhật ký Audit', t_noLogYet:'Chưa có nhật ký',
@@ -1107,7 +1107,7 @@ const I18N = {
     t_btnAddStation:'+ Add Station', t_btnRecalc:'Recalculate (optional)',
     t_recalcNote:'Results update automatically when data changes — this button is only needed for the first calculation or to force manual recalculation.',
     t_btnSettings:'Settings (pipe velocity, units)',
-    t_tabResults:'Pressure Vessel Results', t_tabGas:'NH₃ Gas Charge', t_tabAudit:'Log & Audit',
+    t_tabResults:'Vessel results', t_tabGas:'NH₃ charge', t_tabAudit:'Design check',
     t_emptyResults:'No data yet — Receive from Station 1 or enter manually then click Calculate',
     t_emptyGas:'Not calculated yet — Run calculation first',
     t_auditLogTitle:'📋 Audit Log', t_noLogYet:'No log yet',

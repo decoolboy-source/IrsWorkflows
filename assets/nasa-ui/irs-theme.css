@@ -54,6 +54,26 @@ html:root body *{text-transform:none !important}
    Ngôn ngữ chọn ở Hub; trạm vẫn tự nhận đổi ngôn ngữ qua cầu nối. */
 html.in-hub .langbtn{display:none !important}
 
+/* Điện thoại: thanh trên 1 dòng (tên trạm cắt bằng …), thanh tab trong trang không gãy dòng
+   mà cuộn ngang, cùng chiều cao 44px và cỡ chữ ở cả 4 trạm; nút Báo cáo PDF chỉ còn icon khi hẹp. */
+@media (max-width:768px){
+  /* Cột lưới 1fr = minmax(auto,1fr) bị nội dung thanh trên kéo rộng hơn màn hình → ép minmax(0,1fr) */
+  html:root .app{grid-template-columns:minmax(0,1fr) !important}
+  html:root .main{min-width:0}
+  html:root .sidebar:not(.open){box-shadow:none !important}
+  html:root .topbar{gap:8px;padding:0 10px;min-width:0}
+  html:root .topbar-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html:root .topbar-right{flex:0 0 auto;margin-left:0}
+  html:root .topbar-right .btn{white-space:nowrap}
+  html:root .tab-bar{flex-wrap:nowrap !important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html:root .tab-bar::-webkit-scrollbar{display:none}
+  html:root .tab-bar .tab-btn{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:8px 12px;font-size:14px}
+}
+@media (max-width:480px){
+  html:root .topbar-right .btn.btn-report > span{display:none}
+  html:root .topbar-right .btn.btn-report{padding:0;width:40px;justify-content:center}
+}
+
 @media print{
   html:root{color-scheme:light !important}
 }
