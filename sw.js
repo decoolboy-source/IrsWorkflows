@@ -5,7 +5,7 @@
 const CACHE_PREFIX = 'IrsWorkflows-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'hubshell-';
-const CACHE_VERSION = CACHE_PREFIX + 'v13';
+const CACHE_VERSION = CACHE_PREFIX + 'v14';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -77,3 +77,11 @@ html.in-hub .langbtn{display:none !important}
 @media print{
   html:root{color-scheme:light !important}
 }
+
+/* Ghi chú dài ở cột trái thu vào nút ⓘ (irs-station.js) */
+.irs-note{display:none !important}
+.irs-note.open{display:block !important;margin:2px 0 8px !important;padding:8px 10px;border-radius:8px;background:var(--bg2);line-height:1.5}
+.irs-note-btn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:4px;padding:0 4px;border:0;border-radius:999px;background:none;color:var(--t3);font-size:14px;line-height:1;cursor:pointer;vertical-align:middle}
+.irs-note-btn:hover,.irs-note-btn[aria-expanded="true"]{color:var(--cyan);background:var(--cyan3)}
+@media (max-width:768px){.irs-note-btn{min-width:32px;height:32px}}
+.irs-note-btn--float{float:right;margin:-3px 0 0 4px}

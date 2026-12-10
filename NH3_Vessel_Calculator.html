@@ -288,7 +288,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
   </div>
   <div style="font-size:13px;color:var(--t3);margin-top:-4px;margin-bottom:6px" id="t_pumpdownModeNote">"Trạm lớn nhất" phù hợp khi pump-down từng khu vực riêng lẻ (bảo trì cục bộ). "Toàn hệ thống" cho cái nhìn tổng thể khi cần dừng/thu hồi toàn bộ hệ cùng lúc. Hệ chỉ 1 trạm: 2 chế độ cho cùng kết quả.</div>
 
-  <div class="sec-title cyan"><i data-lucide="inbox" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập dữ liệu từ RDN3</span></div>
+  <div class="sec-title cyan"><i data-lucide="inbox" class="w-3 h-3" style="display:inline-block;vertical-align:-2px"></i> <span id="t_secImport">Nhập dữ liệu từ Trạm 1</span></div>
   <button class="btn btn-cyan btn-full" onclick="AppNH3Vessel.handoff.openImportModal()" style="margin-bottom:6px">
     <i data-lucide="inbox" class="w-3.5 h-3.5"></i> <span id="t_btnImportSide">Nhận từ Trạm 1</span>
   </button>
@@ -1036,17 +1036,17 @@ window.AppNH3Vessel = window.AppNH3Vessel || {};
 let _lang = localStorage.getItem('IrsWorkflows:nh3vessel_lang') || 'vi';
 const I18N = {
   vi: {
-    t_topTitle:'Trạm 2 · Chọn cỡ bình NH₃', t_topSub:'Trạm 2 — Sizing bình áp lực hệ lạnh NH₃',
+    t_topTitle:'Trạm 2 · Chọn cỡ bình NH₃', t_topSub:'Trạm 2 — Chọn cỡ bình áp lực hệ lạnh NH₃',
     t_btnImportTop:'Nhận từ Trạm 1', t_btnExportPDF:'Báo cáo PDF',
     t_secMaterial:'Thông số vật liệu & thiết kế', t_lblSteel:'Vật liệu chế tạo',
     t_steelNote:'Đồng bộ vật liệu với Trạm 3 (Kiểm bền bình áp lực) — σ = Rm/4 theo TCVN 8366 (như NASA-CALC-L04), giá trị hiển thị chỉ tham khảo (tính chính xác tại thời điểm chạy theo nhiệt độ/vật liệu thật).',
     t_lblPhi:'Hệ số mối hàn φ', t_lblCc:'Hệ số ăn mòn Cc (mm)',
     t_secLPRTime:'Thời gian vận hành bình LPR', t_lblHL:'t_HL (phút)', t_lblHLsmall:'mức cao',
     t_lblHHL:'t_HHL (phút)', t_lblHHLsmall:'mức nguy hiểm',
-    t_secGasFactor:'Hệ số dự phòng gas nạp', t_lblGasFactor:'Hệ số an toàn gas charge',
-    t_secPumpdown:'Pump-down HPR (thu hồi gas khẩn cấp)', t_lblCondHoldup:'Lỏng dự kiến đọng dàn ngưng khi dừng máy (L)',
+    t_secGasFactor:'Hệ số dự phòng gas nạp', t_lblGasFactor:'Hệ số an toàn lượng nạp NH₃',
+    t_secPumpdown:'Thu hồi môi chất về bình HPR (pump-down)', t_lblCondHoldup:'Lỏng dự kiến đọng dàn ngưng khi dừng máy (L)',
     t_condHoldupNote:'Tự động lấy từ catalogue dàn ngưng (Trạm 1) khi import — có thể sửa tay nếu dự án dùng dàn ngưng chưa có trong catalogue.',
-    t_lblPumpdownMode:'Chế độ tính dung tích pump-down', t_optPumpdownMax:'Trạm có lỏng lớn nhất (mặc định)', t_optPumpdownSum:'Toàn hệ thống (cộng dồn mọi trạm)',
+    t_lblPumpdownMode:'Cách tính dung tích thu hồi', t_optPumpdownMax:'Trạm có lỏng lớn nhất (mặc định)', t_optPumpdownSum:'Toàn hệ thống (cộng dồn mọi trạm)',
     t_pumpdownModeNote:'"Trạm lớn nhất" phù hợp khi pump-down từng khu vực riêng lẻ (bảo trì cục bộ). "Toàn hệ thống" cho cái nhìn tổng thể khi cần dừng/thu hồi toàn bộ hệ cùng lúc. Hệ chỉ 1 trạm: 2 chế độ cho cùng kết quả.',
     t_secImport:'Nhận dữ liệu từ Trạm 1', t_btnImportSide:'Nhận từ Trạm 1',
     t_secManual:'Nhập thủ công bổ sung (khi cần)',
@@ -1067,7 +1067,7 @@ const I18N = {
     t_exportPVTitle:'Gửi sang Trạm 3 · Kiểm bền bình áp lực',
     t_exportPVDesc:'Sau khi tính xong, xuất kết quả sang Trạm 3 (Kiểm bền bình áp lực) để kiểm tra bền cơ khí.',
     t_btnExportHandoff:'Gửi sang Trạm 3',
-    t_modalImportTitle:'Nhập dữ liệu từ RefrigDesignNH3',
+    t_modalImportTitle:'Nhập dữ liệu từ Trạm 1 · Chu trình lạnh',
     t_modalImportDesc:'Dán JSON Data Passport từ RefrigDesignNH3 (tab Bình Áp Lực → Xuất → Trạm 2).',
     t_btnPaste:'Dán từ Clipboard', t_btnChooseFile:'Chọn File JSON',
     t_btnCancel:'Huỷ', t_btnPreview:'Xem trước →', t_btnBack:'← Quay lại',
@@ -1183,14 +1183,14 @@ const DICT = {
   totalInVessels:{vi:'Tổng trong bình',en:'Total in Vessels'}, gasSucPipe:{vi:'Gas ống hút',en:'Gas in Suction Pipe'},
   gasLiqPipe2:{vi:'Gas ống lỏng',en:'Gas in Liquid Pipe'}, gasEvap50:{vi:'Gas bay hơi (50%)',en:'Gas in Evaporators (50%)'},
   totalX:{vi:'TỔNG x',en:'TOTAL x'},
-  errPasteJsonFirst:{vi:'Vui long dan JSON truoc',en:'Please paste JSON first'},
+  errPasteJsonFirst:{vi:'Vui lòng dán JSON trước',en:'Please paste JSON first'},
   errInvalidJson2:{vi:'JSON không hợp lệ: ',en:'Invalid JSON: '},
-  errInvalidDataRDN3:{vi:'Du lieu không hợp lệ - can du lieu tu RefrigDesignNH3',en:'Invalid data - need data from RefrigDesignNH3'},
-  errClipboard2:{vi:'Không đọc được clipboard',en:'Could not read clipboard'}, errTitle:{vi:'Loi',en:'Error'},
-  previewProject:{vi:'Du an: ',en:'Project: '}, previewCompStations:{vi:'tram may nen',en:'compressor stations'}, previewFromRDN3:{vi:'Tu RDN3 luc: ',en:'From RDN3 at: '},
-  previewNote:{vi:'Sau khi xac nhan, toan bo du lieu nhiet dong se duoc nap vao bo tinh toan.',en:'After confirming, all thermodynamic data will be loaded into the calculation engine.'},
-  toastImportedData:{vi:'Đã nhận dữ liệu từ RefrigDesignNH3 — nhớ điền hướng đặt bình + thể tích ống cho từng trạm bên dưới',en:'Received data from RefrigDesignNH3 — remember to fill in vessel orientation + pipe volume for each station below'},
-  noResultTitle:{vi:'Chưa có kết quả',en:'No results yet'}, calcFirstMsg:{vi:'Vui long tinh toan truoc',en:'Please calculate first'},
+  errInvalidDataRDN3:{vi:'Dữ liệu không hợp lệ — cần dữ liệu xuất từ Trạm 1',en:'Invalid data - need data from RefrigDesignNH3'},
+  errClipboard2:{vi:'Không đọc được clipboard',en:'Could not read clipboard'}, errTitle:{vi:'Lỗi',en:'Error'},
+  previewProject:{vi:'Dự án: ',en:'Project: '}, previewCompStations:{vi:'trạm máy nén',en:'compressor stations'}, previewFromRDN3:{vi:'Từ Trạm 1 lúc: ',en:'From RDN3 at: '},
+  previewNote:{vi:'Sau khi xác nhận, toàn bộ dữ liệu nhiệt động sẽ được nạp vào bộ tính toán.',en:'After confirming, all thermodynamic data will be loaded into the calculation engine.'},
+  toastImportedData:{vi:'Đã nhận dữ liệu từ Trạm 1 — nhớ điền hướng đặt bình + thể tích ống cho từng trạm bên dưới',en:'Received data from RefrigDesignNH3 — remember to fill in vessel orientation + pipe volume for each station below'},
+  noResultTitle:{vi:'Chưa có kết quả',en:'No results yet'}, calcFirstMsg:{vi:'Vui lòng tính toán trước',en:'Please calculate first'},
   gateSoudersBrownFail:{vi:'Vượt vận tốc tách lỏng Souders-Brown — nguy cơ cuốn lỏng theo hơi',en:'Exceeds Souders-Brown liquid separation velocity — risk of liquid carryover'},
   gateOutOfRange:{vi:'ngoài dải chuẩn',en:'outside standard range'},
   gateAutoIncreased:{vi:'Di đã tự động tăng để đạt Souders-Brown',en:'Di auto-increased to satisfy Souders-Brown'},
@@ -1203,7 +1203,7 @@ const DICT = {
   colVessel:{vi:'Bình',en:'Vessel'}, colStatus:{vi:'Trạng thái',en:'Status'}, colNoteX:{vi:'Ghi chú',en:'Note'},
   confirmExportDespiteFail:{vi:'⚠ Có bình FAIL — vẫn xuất (tôi chịu trách nhiệm)',en:'⚠ Some vessels FAIL — export anyway (I take responsibility)'},
   warnSummaryTitle:{vi:'Cảnh báo cần lưu ý',en:'Warnings to review'},
-  dataFromRDN3:{vi:'Du lieu tu RDN3: ',en:'Data from RDN3: '},
+  dataFromRDN3:{vi:'Dữ liệu từ Trạm 1: ',en:'Data from RDN3: '},
   manualProjectName:{vi:'Dự án thủ công',en:'Manual Project'}, manualProjectSource:{vi:'Nhập thủ công tại Trạm 2',en:'Manually entered at Station 2'},
   pdfTitle:{vi:'BÁO CÁO TÍNH TOÁN BÌNH ÁP LỰC NH3',en:'NH3 PRESSURE VESSEL CALCULATION REPORT'},
   pdfProject:{vi:'Dự án',en:'Project'}, pdfSource:{vi:'Nguồn dữ liệu',en:'Data Source'}, pdfDate:{vi:'Ngày xuất',en:'Export Date'},
@@ -2929,7 +2929,7 @@ const _handoff = {
       if(el) el.value = cs.condHoldupTotal.toFixed(1);
     }
     _state.handoffBundle=bundle;
-    _state.auditLog.push({ts:new Date().toISOString(),action:'import',msg:'Nhan tu RDN3 "'+( bundle.projectName||'?')+'" - '+(_state.importedCSt?_state.importedCSt.length:0)+' tram'});
+    _state.auditLog.push({ts:new Date().toISOString(),action:'import',msg:'Nhận từ Trạm 1 "'+( bundle.projectName||'?')+'" - '+(_state.importedCSt?_state.importedCSt.length:0)+' trạm'});
     this._updateBanner();
     this._updateLog();
     _ui.renderImportedStationConfig();
