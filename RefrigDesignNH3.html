@@ -519,6 +519,7 @@ function setupVietnameseFont(doc){
 <link rel="stylesheet" href="assets/nasa-ui/irs-theme.css">
 <script src="assets/nasa-ui/nasa-ui.js"></script>
 <script src="assets/nasa-ui/irs-station.js"></script>
+<script src="assets/climate-vn.js"></script>
 </head>
 <body>
 
@@ -584,7 +585,7 @@ function setupVietnameseFont(doc){
   <div class="field">
     <label id="t_lblTwb">Nhiệt độ bầu ướt Twb (°C)</label>
     <div style="display:flex;align-items:center;gap:6px">
-      <input type="range" min="22" max="34" step="0.5" value="28" id="slTwb" oninput="RefrigDesignNH3.ui.onParam()">
+      <input type="range" min="18" max="34" step="0.5" value="28" id="slTwb" oninput="RefrigDesignNH3.ui.onParam()">
       <span class="mono" style="font-size:13px;color:var(--blue);min-width:38px" id="lTwb">28°C</span>
     </div>
   </div>
@@ -3886,80 +3887,22 @@ NS.calc = {
 'use strict';
 
 // ═══════════════════════════════════════════════════════════════════════════
-//  MODULE: climate — Database khí hậu 63 tỉnh thành (QCVN 02:2022/BXD)
-//  62/63 tỉnh có dữ liệu xác nhận từ văn bản gốc (Bảng A.1, A.5, A.6, A.10).
-//  6 tỉnh mượn dữ liệu lân cận — đánh dấu borrowed:true với ghi chú rõ nguồn.
-//  1 tỉnh còn thiếu (không suy diễn thêm để khớp số liệu — theo yêu cầu kỹ sư).
+//  MODULE: climate — khí hậu 63 tỉnh, lấy từ file dùng chung assets/climate-vn.js
+//  (QCVN 02:2022/BXD Phụ lục A + TCVN 5687:2010 Phụ lục B).
+//  Twb thiết kế = nhiệt độ bầu ướt đồng thời ở cấp I (m = 35 h/năm, Kbđ 0,996) của địa phương
+//  tham chiếu Phụ lục B — đây là số đo đồng thời (t, φ, tư), không suy từ Tmax tuyệt đối + RH năm.
+//  num giữ nguyên số thứ tự cũ (đã lưu trong dự án, ô selProvince); Bắc Ninh bổ sung = 63.
 // ═══════════════════════════════════════════════════════════════════════════
-const PROVINCES = [
-  {num:1,province:'Lai Châu',station:'Lai Châu',tMax:42.2,tMin:3.4,rh:58.8,borrowed:false,note:null},
-  {num:2,province:'Điện Biên',station:'Điện Biên',tMax:37.9,tMin:-1.3,rh:59.2,borrowed:false,note:null},
-  {num:3,province:'Sơn La',station:'Sơn La',tMax:39.2,tMin:-0.5,rh:79.9,borrowed:false,note:null},
-  {num:4,province:'Hoà Bình',station:'Hoà Bình',tMax:41.8,tMin:1.9,rh:83.4,borrowed:false,note:null},
-  {num:5,province:'Hà Giang',station:'Hà Giang',tMax:40.7,tMin:1.5,rh:83.8,borrowed:false,note:null},
-  {num:6,province:'Lào Cai',station:'Bắc Hà',tMax:35.0,tMin:-3.6,rh:86.7,borrowed:false,note:null},
-  {num:7,province:'Yên Bái',station:'Yên Bái',tMax:40.4,tMin:2.9,rh:86.1,borrowed:false,note:null},
-  {num:8,province:'Tuyên Quang',station:'Tuyên Quang',tMax:41.0,tMin:1.8,rh:82.5,borrowed:false,note:null},
-  {num:9,province:'Bắc Kạn',station:'Bắc Kạn',tMax:40.5,tMin:-1.0,rh:83.0,borrowed:false,note:null},
-  {num:10,province:'Thái Nguyên',station:'Thái Nguyên',tMax:40.8,tMin:3.0,rh:81.6,borrowed:false,note:null},
-  {num:11,province:'Phú Thọ',station:'Việt Trì',tMax:41.4,tMin:5.0,rh:83.0,borrowed:false,note:null},
-  {num:12,province:'Vĩnh Phúc',station:'Vĩnh Yên',tMax:41.4,tMin:3.7,rh:81.3,borrowed:false,note:null},
-  {num:13,province:'Cao Bằng',station:'Cao Bằng',tMax:40.4,tMin:-1.3,rh:82.1,borrowed:false,note:null},
-  {num:14,province:'Lạng Sơn',station:'Lạng Sơn',tMax:38.8,tMin:-2.1,rh:82.5,borrowed:false,note:null},
-  {num:15,province:'Bắc Giang',station:'Bắc Giang',tMax:40.8,tMin:2.8,rh:81.7,borrowed:false,note:null},
-  {num:16,province:'Quảng Ninh',station:'Bãi Cháy',tMax:37.9,tMin:1.7,rh:82.4,borrowed:false,note:null},
-  {num:17,province:'Hải Phòng',station:'Hòn Dấu',tMax:38.6,tMin:6.2,rh:84.4,borrowed:false,note:null},
-  {num:18,province:'Hà Nội',station:'Hà Nội',tMax:41.8,tMin:5.0,rh:80.7,borrowed:false,note:null},
-  {num:19,province:'Hải Dương',station:'Hải Dương',tMax:40.2,tMin:3.2,rh:84.3,borrowed:false,note:null},
-  {num:20,province:'Hưng Yên',station:'Hưng Yên',tMax:40.5,tMin:4.8,rh:85.2,borrowed:false,note:null},
-  {num:21,province:'Nam Định',station:'Nam Định',tMax:40.2,tMin:4.6,rh:84.6,borrowed:false,note:null},
-  {num:22,province:'Thái Bình',station:'Thái Bình',tMax:39.2,tMin:4.1,rh:85.9,borrowed:false,note:null},
-  {num:23,province:'Hà Nam',station:'Hà Nam',tMax:41.0,tMin:5.2,rh:84.5,borrowed:false,note:null},
-  {num:24,province:'Ninh Bình',station:'Ninh Bình',tMax:40.4,tMin:5.4,rh:84.5,borrowed:false,note:null},
-  {num:25,province:'Thanh Hoá',station:'Thanh Hoá',tMax:40.7,tMin:5.6,rh:84.5,borrowed:false,note:null},
-  {num:26,province:'Nghệ An',station:'Vinh',tMax:40.9,tMin:5.2,rh:84.2,borrowed:false,note:null},
-  {num:27,province:'Hà Tĩnh',station:'Hà Tĩnh',tMax:40.7,tMin:5.6,rh:84.4,borrowed:false,note:null},
-  {num:28,province:'Quảng Bình',station:'Đồng Hới',tMax:41.0,tMin:6.7,rh:82.5,borrowed:false,note:null},
-  {num:29,province:'Quảng Trị',station:'Đông Hà',tMax:42.1,tMin:9.4,rh:83.1,borrowed:false,note:null},
-  {num:30,province:'Thừa Thiên Huế',station:'Huế',tMax:41.3,tMin:9.5,rh:83.9,borrowed:false,note:null},
-  {num:31,province:'Đà Nẵng',station:'Đà Nẵng',tMax:40.6,tMin:9.2,rh:81.7,borrowed:false,note:null},
-  {num:32,province:'Quảng Nam',station:'Tam Kỳ',tMax:41.0,tMin:12.0,rh:84.3,borrowed:false,note:null},
-  {num:33,province:'Quảng Ngãi',station:'Quảng Ngãi',tMax:40.5,tMin:12.4,rh:83.9,borrowed:false,note:null},
-  {num:34,province:'Bình Định',station:'Quy Nhơn',tMax:40.7,tMin:15.5,rh:79.0,borrowed:false,note:null},
-  {num:35,province:'Phú Yên',station:'Tuy Hoà',tMax:40.5,tMin:15.2,rh:80.6,borrowed:false,note:null},
-  {num:36,province:'Khánh Hoà',station:'Nha Trang',tMax:37.9,tMin:15.4,rh:79.3,borrowed:false,note:null},
-  {num:37,province:'Ninh Thuận',station:'Cam Ranh',tMax:39.0,tMin:14.4,rh:76.1,borrowed:true,note:'Trạm gốc \'Phan Rang\' (Bảng A.1) không có số liệu nhiệt độ/độ ẩm trong Bảng A.5/A.6/A.10 của QCVN 02:2022/BXD — mượn dữ liệu Cam Ranh (gần nhất về tọa độ, cùng vùng khí hậu Nam Trung Bộ)'},
-  {num:38,province:'Bình Thuận',station:'Phan Thiết',tMax:38.7,tMin:15.4,rh:79.7,borrowed:false,note:null},
-  {num:39,province:'Kon Tum',station:'Kon Tum',tMax:39.0,tMin:5.5,rh:77.2,borrowed:false,note:null},
-  {num:40,province:'Gia Lai',station:'PlêiKu',tMax:36.2,tMin:5.6,rh:82.5,borrowed:false,note:null},
-  {num:41,province:'Đắk Lắk',station:'Buôn Ma Thuột',tMax:38.5,tMin:9.1,rh:81.4,borrowed:false,note:null},
-  {num:42,province:'Đắk Nông',station:'Đắk Nông',tMax:37.1,tMin:7.6,rh:83.1,borrowed:false,note:null},
-  {num:43,province:'Lâm Đồng',station:'Đà Lạt',tMax:30.5,tMin:4.5,rh:85.5,borrowed:false,note:null},
-  {num:44,province:'Bình Phước',station:'Đồng Phú (Đồng Xoài)',tMax:40.6,tMin:11.9,rh:79.3,borrowed:false,note:null},
-  {num:45,province:'Tây Ninh',station:'Tây Ninh',tMax:39.9,tMin:13.9,rh:79.4,borrowed:false,note:null},
-  {num:46,province:'Bà Rịa - Vũng Tàu',station:'Vũng Tàu',tMax:36.7,tMin:17.0,rh:80.3,borrowed:false,note:null},
-  {num:47,province:'TP. Hồ Chí Minh',station:'Vũng Tàu',tMax:36.7,tMin:17.0,rh:80.3,borrowed:true,note:'Trạm gốc \'Tân Sơn Hoà\' (Bảng A.1) không có số liệu nhiệt độ/độ ẩm trong Bảng A.5/A.6/A.10 của QCVN 02:2022/BXD — mượn dữ liệu Vũng Tàu (gần nhất, cùng vùng khí hậu Đông Nam Bộ)'},
-  {num:48,province:'Long An',station:'Mộc Hoá',tMax:38.6,tMin:15.7,rh:80.7,borrowed:false,note:null},
-  {num:49,province:'Tiền Giang',station:'Mỹ Tho',tMax:38.9,tMin:14.9,rh:82.2,borrowed:false,note:null},
-  {num:50,province:'Đồng Tháp',station:'Cao Lãnh',tMax:37.4,tMin:15.8,rh:82.8,borrowed:false,note:null},
-  {num:51,province:'Bến Tre',station:'Ba Tri',tMax:38.7,tMin:17.2,rh:83.6,borrowed:false,note:null},
-  {num:52,province:'Trà Vinh',station:'Càng Long',tMax:37.7,tMin:17.0,rh:84.0,borrowed:false,note:null},
-  {num:53,province:'An Giang',station:'Châu Đốc',tMax:38.6,tMin:16.8,rh:80.7,borrowed:false,note:null},
-  {num:54,province:'Cần Thơ',station:'Cần Thơ',tMax:40.0,tMin:14.8,rh:83.4,borrowed:false,note:null},
-  {num:55,province:'Sóc Trăng',station:'Sóc Trăng',tMax:37.2,tMin:13.0,rh:83.5,borrowed:false,note:null},
-  {num:56,province:'Kiên Giang',station:'Rạch Giá',tMax:37.9,tMin:14.8,rh:81.5,borrowed:false,note:null},
-  {num:57,province:'Bạc Liêu',station:'Bạc Liêu',tMax:36.7,tMin:13.1,rh:84.1,borrowed:false,note:null},
-  {num:58,province:'Cà Mau',station:'Cà Mau',tMax:38.2,tMin:15.3,rh:83.0,borrowed:false,note:null},
-  {num:59,province:'Vĩnh Long',station:'Cần Thơ',tMax:40.0,tMin:14.8,rh:83.4,borrowed:true,note:'Trạm gốc \'Vĩnh Long\' (Bảng A.1) không có số liệu nhiệt độ/độ ẩm trong Bảng A.5/A.6/A.10 của QCVN 02:2022/BXD — mượn dữ liệu Cần Thơ (gần nhất về tọa độ, cùng vùng Đồng bằng sông Cửu Long)'},
-  {num:60,province:'Bình Dương',station:'Vũng Tàu',tMax:36.7,tMin:17.0,rh:80.3,borrowed:true,note:'Không có trong Bảng A.1 QCVN 02:2022/BXD — mượn dữ liệu Vũng Tàu (cùng vùng khí hậu Đông Nam Bộ)'},
-  {num:61,province:'Đồng Nai',station:'Vũng Tàu',tMax:36.7,tMin:17.0,rh:80.3,borrowed:true,note:'Không có trong Bảng A.1 QCVN 02:2022/BXD — mượn dữ liệu Vũng Tàu (cùng vùng khí hậu Đông Nam Bộ)'},
-  {num:62,province:'Hậu Giang',station:'Cần Thơ',tMax:40.0,tMin:14.8,rh:83.4,borrowed:true,note:'Không có trong Bảng A.1 QCVN 02:2022/BXD — mượn dữ liệu Cần Thơ (giáp ranh, cùng vùng Đồng bằng sông Cửu Long)'}
-];
+const NUM = {"Lai Châu": 1, "Điện Biên": 2, "Sơn La": 3, "Hoà Bình": 4, "Hà Giang": 5, "Lào Cai": 6, "Yên Bái": 7, "Tuyên Quang": 8, "Bắc Kạn": 9, "Thái Nguyên": 10, "Phú Thọ": 11, "Vĩnh Phúc": 12, "Cao Bằng": 13, "Lạng Sơn": 14, "Bắc Giang": 15, "Quảng Ninh": 16, "Hải Phòng": 17, "Hà Nội": 18, "Hải Dương": 19, "Hưng Yên": 20, "Nam Định": 21, "Thái Bình": 22, "Hà Nam": 23, "Ninh Bình": 24, "Thanh Hoá": 25, "Nghệ An": 26, "Hà Tĩnh": 27, "Quảng Bình": 28, "Quảng Trị": 29, "Thừa Thiên Huế": 30, "Đà Nẵng": 31, "Quảng Nam": 32, "Quảng Ngãi": 33, "Bình Định": 34, "Phú Yên": 35, "Khánh Hoà": 36, "Ninh Thuận": 37, "Bình Thuận": 38, "Kon Tum": 39, "Gia Lai": 40, "Đắk Lắk": 41, "Đắk Nông": 42, "Lâm Đồng": 43, "Bình Phước": 44, "Tây Ninh": 45, "Bà Rịa - Vũng Tàu": 46, "TP. Hồ Chí Minh": 47, "Long An": 48, "Tiền Giang": 49, "Đồng Tháp": 50, "Bến Tre": 51, "Trà Vinh": 52, "An Giang": 53, "Cần Thơ": 54, "Sóc Trăng": 55, "Kiên Giang": 56, "Bạc Liêu": 57, "Cà Mau": 58, "Vĩnh Long": 59, "Bình Dương": 60, "Đồng Nai": 61, "Hậu Giang": 62, "Bắc Ninh": 63};
+const PROVINCES = (window.CLIMATE_VN ? window.CLIMATE_VN.PROVINCES : []).map(function(p){
+  return { num: NUM[p.province], province: p.province, station: p.station, tMax: p.tMaxAbs, tMin: p.tMinAbs,
+           rh: p.rhAvg, borrowed: !!p.borrowedFrom, note: p.note || null };
+});
 
 function populateDropdown(){
   const sel = document.getElementById('selProvince');
   if(!sel) return;
-  PROVINCES.sort((a,b)=>a.num-b.num).forEach(p=>{
+  PROVINCES.slice().sort((a,b)=>a.num-b.num).forEach(p=>{
     const opt = document.createElement('option');
     opt.value = p.num;
     opt.textContent = `${p.num}. ${p.province}${p.borrowed?' ⚠':''}`;
@@ -3974,31 +3917,23 @@ function applyProvince(){
   if(!num){ note.classList.add('hidden'); return; }
   const p = PROVINCES.find(x=>x.num===num);
   if(!p) return;
-  // QUAN TRỌNG: Tmax tuyệt đối và RH trung bình năm KHÔNG xảy ra đồng thời trong thực tế
-  // (Tmax tuyệt đối thường vào ngày nắng nóng khô, RH trung bình năm bao gồm cả mùa mưa ẩm).
-  // Do đó KHÔNG kết hợp trực tiếp 2 giá trị này qua công thức Stull để suy Twb thiết kế —
-  // làm vậy sẽ cho Twb giả tạo gần bằng Tdb, sai về ý nghĩa kỹ thuật.
-  //
-  // Cách xử lý minh bạch: chỉ gợi ý Tc thiết kế từ Tmax tuyệt đối (theo thông lệ ASHRAE,
-  // Tc thường lấy ~0.80-0.85×Tmax cho dàn ngưng giải nhiệt gió/nước). Twb để kỹ sư tự nhập
-  // theo số liệu khí tượng Twb thực tế của địa phương (không có trong 3 bảng đã trích).
-  const Tc_suggest = Math.min(45, Math.max(28, Math.round(p.tMax * 0.82)));
-  document.getElementById('slTc').value = Tc_suggest;
-  // Twb: KHÔNG tự động điền — giữ giá trị kỹ sư đã nhập, chỉ hiển thị cảnh báo tham khảo
+  const d = window.CLIMATE_VN.design(p.province, 'I');
+  // Twb thiết kế dàn ngưng: làm tròn LÊN bước 0,5 °C của thanh trượt (an toàn hơn).
+  const twbEl = document.getElementById('slTwb');
+  const Twb = Math.ceil(d.twb * 2) / 2;
+  twbEl.value = Math.min(+twbEl.max, Math.max(+twbEl.min, Twb));
   NS.ui.onParam();
 
   let msg = '';
-  if(p.borrowed) msg += '⚠ ' + p.note + '\n';
-  msg += `ℹ Đã gợi ý Tc=${Tc_suggest}°C từ Tmax tuyệt đối=${p.tMax}°C (QCVN 02:2022/BXD). `
-       + `Twb KHÔNG tự động điền vì Tmax tuyệt đối và RH trung bình năm (${p.rh}%) không xảy ra đồng thời — `
-       + `vui lòng nhập Twb thiết kế theo số liệu khí tượng thực tế của địa phương hoặc ASHRAE Climatic Design Data.`;
+  if(p.note) msg += (p.borrowed ? '⚠ ' : 'ℹ ') + p.note + '\n';
+  msg += `ℹ Twb = ${Twb}°C: thông số ngoài trời cấp I (m = 35 h/năm) TCVN 5687:2010 Phụ lục B, địa phương ${d.ref} `
+       + `(t = ${d.t}°C, φ = ${d.rh}%, tư = ${d.twb}°C). Tc không tự đổi — chọn theo Twb + độ tiếp cận của dàn ngưng bay hơi. `
+       + `Trạm QCVN 02:2022/BXD của tỉnh: ${p.station} (Tmax tuyệt đối ${p.tMax}°C).`;
   note.textContent = msg;
   note.classList.remove('hidden');
 }
 
-// Công thức Stull (2011) ước tính Twb từ Tdb và RH — giữ lại để tham khảo,
-// KHÔNG dùng tự động trong applyProvince() vì lý do đã giải thích ở trên
-// (Tmax tuyệt đối và RH trung bình năm không xảy ra đồng thời).
+// Công thức Stull (2011) ước tính Twb từ Tdb và RH — giữ lại để tham khảo.
 function estimateWetBulb(Tdb, RH){
   return Tdb*Math.atan(0.151977*Math.sqrt(RH+8.313659))
        + Math.atan(Tdb+RH) - Math.atan(RH-1.676331)

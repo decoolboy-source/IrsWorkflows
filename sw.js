@@ -5,7 +5,7 @@
 const CACHE_PREFIX = 'IrsWorkflows-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'hubshell-';
-const CACHE_VERSION = CACHE_PREFIX + 'v15';
+const CACHE_VERSION = CACHE_PREFIX + 'v16';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   './assets/nasa-ui/icons.js',
   './assets/nasa-ui/irs-theme.css',
   './assets/nasa-ui/irs-station.js',
+  './assets/climate-vn.js',
   './assets/nasa-ui/fonts/bvp-vi-400.woff2',
   './assets/nasa-ui/fonts/bvp-vi-600.woff2',
   './assets/nasa-ui/fonts/bvp-vi-700.woff2',
