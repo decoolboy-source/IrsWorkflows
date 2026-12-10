@@ -436,7 +436,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
               </div>
               <div id="minThicknessAdvice" class="hidden banner warn" style="margin-bottom:8px"></div>
               <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin-bottom:8px">
-                <span style="font-size:13px" id="t_hydro">Áp suất Thử thuỷ lực (P_test)</span>
+                <span style="font-size:13px" id="t_hydro">Áp suất Thử thủy lực (P_test)</span>
                 <b class="mono" style="color:var(--cyan)" id="result_Ptest">N/A</b>
               </div>
               <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin-bottom:8px">
@@ -478,7 +478,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
 
             <!-- CARD 5: VISUAL -->
             <div class="card accent-amber">
-              <div class="card-hdr"><span class="card-hdr-title"><i data-lucide="shapes" class="w-4 h-4" style="color:var(--amber)"></i> <span id="t_h5">5. Minh hoạ Hình học</span></span></div>
+              <div class="card-hdr"><span class="card-hdr-title"><i data-lucide="shapes" class="w-4 h-4" style="color:var(--amber)"></i> <span id="t_h5">5. Minh họa Hình học</span></span></div>
               <div style="display:flex;justify-content:center"><canvas id="vesselCanvas" width="420" height="280" style="border-radius:var(--r);border:1px solid var(--border);background:var(--bg0);max-width:100%"></canvas></div>
             </div>
           </div>
@@ -541,7 +541,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
             <option value="Áp kế (Pressure gauge)"></option>
           </datalist>
           <div id="nzScheduleSummary" class="banner" style="margin-top:10px"></div>
-          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_nzNote">Giả thiết đơn giản hoá: F mặc định 1.0, E1=η vỏ, bỏ qua phần lồi vào trong (A3=0), vật liệu ống nối lấy hệ số hiệu chỉnh fr1=min(Sn/Sv,1). Áp dụng cho ống nối trên vỏ trụ — cần kiểm tra riêng cho lỗ khoét trên đầu bình hoặc các lỗ đặt gần nhau (UG-42, không tự động trong bảng này).</p>
+          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_nzNote">Giả thiết đơn giản hóa: F mặc định 1.0, E1=η vỏ, bỏ qua phần lồi vào trong (A3=0), vật liệu ống nối lấy hệ số hiệu chỉnh fr1=min(Sn/Sv,1). Áp dụng cho ống nối trên vỏ trụ — cần kiểm tra riêng cho lỗ khoét trên đầu bình hoặc các lỗ đặt gần nhau (UG-42, không tự động trong bảng này).</p>
         </div>
 
         <!-- RELIEF VALVE SIZING -->
@@ -564,7 +564,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
             </div>
           </div>
           <div id="relief_result" class="banner" style="margin-top:10px"></div>
-          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_reliefNote">Phương pháp D×L đơn giản hoá (ASHRAE 15 / IIAR 2), hệ số f=0.5(IP)/0.04(SI) dành riêng cho NH3, tham chiếu áp suất thiết kế ~300 psig, áp dụng khi KHÔNG có vật liệu cháy trong vòng 20ft. Đây là NĂNG LỰC XẢ TỐI THIỂU YÊU CẦU (kg/lb air tương đương) — phải chọn van an toàn thực tế từ bảng năng lực đã chứng nhận của nhà sản xuất cho dịch vụ NH3 tại áp suất đặt tương ứng, có năng lực ≥ giá trị này. Module này CHỈ tính trường hợp cháy ngoài; chưa bao gồm các trường hợp khác (nguồn nhiệt nội tại, kẹt xả máy nén theo IIAR 2 Phụ lục E, vỡ ống trao đổi nhiệt...) — cần kỹ sư rà soát riêng theo đầy đủ các kịch bản của hệ thống.</p>
+          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_reliefNote">Phương pháp D×L đơn giản hóa (ASHRAE 15 / IIAR 2), hệ số f=0.5(IP)/0.04(SI) dành riêng cho NH3, tham chiếu áp suất thiết kế ~300 psig, áp dụng khi KHÔNG có vật liệu cháy trong vòng 20ft. Đây là NĂNG LỰC XẢ TỐI THIỂU YÊU CẦU (kg/lb air tương đương) — phải chọn van an toàn thực tế từ bảng năng lực đã chứng nhận của nhà sản xuất cho dịch vụ NH3 tại áp suất đặt tương ứng, có năng lực ≥ giá trị này. Module này CHỈ tính trường hợp cháy ngoài; chưa bao gồm các trường hợp khác (nguồn nhiệt nội tại, kẹt xả máy nén theo IIAR 2 Phụ lục E, vỡ ống trao đổi nhiệt...) — cần kỹ sư rà soát riêng theo đầy đủ các kịch bản của hệ thống.</p>
         </div>
 
         <!-- EXTERNAL PRESSURE -->
@@ -613,10 +613,10 @@ td.mono{font-family:'JetBrains Mono',monospace}
 
         <div class="vessel-grid" style="grid-template-columns:1fr 1fr">
           <div class="card accent-cyan">
-            <div class="card-hdr"><span class="card-hdr-title" id="t_nh3SecGas">I. Thông số Gas NH3</span></div>
+            <div class="card-hdr"><span class="card-hdr-title" id="t_nh3SecGas">I. Thông số NH₃</span></div>
             <div class="field"><div class="flabel" id="t_nh3InTVessel">Nhiệt độ bình (°C)</div><input type="number" id="Nh3TVessel" step="0.5" onchange="AppPV.nh3.runFullCalculation()"></div>
             <div class="field"><div class="flabel" id="t_nh3InDT">ΔT (lỏng ra − nhiệt độ bình)</div><input type="number" id="Nh3DT" step="0.5" onchange="AppPV.nh3.runFullCalculation()"></div>
-            <div class="field"><div class="flabel" id="t_nh3InTLiqIn">Gas lỏng vào (°C)</div><input type="number" id="Nh3TLiquidIn" step="0.5" onchange="AppPV.nh3.runFullCalculation()"></div>
+            <div class="field"><div class="flabel" id="t_nh3InTLiqIn">NH₃ lỏng vào (°C)</div><input type="number" id="Nh3TLiquidIn" step="0.5" onchange="AppPV.nh3.runFullCalculation()"></div>
             <div class="field"><div class="flabel" id="t_nh3InQHex">Công suất Hex (kW)</div><input type="number" id="Nh3QHex" step="0.1" onchange="AppPV.nh3.runFullCalculation()"></div>
             <div class="field"><div class="flabel" id="t_nh3InMDot">Lưu lượng qua ống xoắn (kg/h)</div><input type="number" id="Nh3MDotCoil" step="1" onchange="AppPV.nh3.runFullCalculation()"></div>
             <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:8px;font-size:13px;margin-top:6px" class="mono" id="nh3GasResults"></div>
@@ -739,7 +739,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
               <tbody id="adminMaterialsBody" class="mono"></tbody>
             </table>
           </div>
-          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_tempNote">Bảng Rm(T)/Re(T) từ -50°C đến 200°C (bước 10K) được sinh tự động theo mô hình suy giảm tuyến tính đơn giản hoá từ Rm₀/Re₀, <b style="color:var(--amber)">chỉ mang tính tham khảo</b> — bấm "Sửa bảng nhiệt độ" để chỉnh từng điểm theo dữ liệu ASME II Part D / mill certificate thực tế.</p>
+          <p style="font-size:13px;color:var(--t3);margin-top:8px" id="t_tempNote">Bảng Rm(T)/Re(T) từ -50°C đến 200°C (bước 10K) được sinh tự động theo mô hình suy giảm tuyến tính đơn giản hóa từ Rm₀/Re₀, <b style="color:var(--amber)">chỉ mang tính tham khảo</b> — bấm "Sửa bảng nhiệt độ" để chỉnh từng điểm theo dữ liệu ASME II Part D / mill certificate thực tế.</p>
         </div>
 
         <!-- HEAD TYPES -->
@@ -811,7 +811,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
             <span class="card-hdr-title"><i data-lucide="folder-kanban" class="w-4 h-4" style="color:var(--violet)"></i><span id="t_adminProjects">Quản lý Dự án (IndexedDB)</span></span>
             <button onclick="AppPV.admin.openProjectModal()" class="btn" style="background:var(--violet2);border:1px solid var(--violet);color:var(--violet);font-size:13px;padding:4px 8px" id="t_btnOpenProjects">Mở Quản lý Dự án</button>
           </div>
-          <div style="font-size:13px;color:var(--t2)" id="t_projectsHint">Tạo / đổi tên / xoá / chuyển đổi dự án qua modal (không dùng prompt/confirm trình duyệt). Mỗi dự án lưu toàn bộ input hiện tại của tab Tính toán &amp; Lỗ khoét.</div>
+          <div style="font-size:13px;color:var(--t2)" id="t_projectsHint">Tạo / đổi tên / xóa / chuyển đổi dự án qua modal (không dùng prompt/confirm trình duyệt). Mỗi dự án lưu toàn bộ input hiện tại của tab Tính toán &amp; Lỗ khoét.</div>
         </div>
       </div>
       <div id="tab-settings" class="tabpane hidden">
@@ -830,7 +830,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
           </div>
           <div class="card accent-cyan">
             <div class="card-hdr"><span class="card-hdr-title"><i data-lucide="settings-2" class="w-4 h-4" style="color:var(--cyan)"></i> <span id="t_defaultsHeader">Hệ số Thiết kế Mặc định</span></span></div>
-            <div class="field"><div class="flabel" id="t_dHydro">Hệ số thử thuỷ lực (P_test=k·P)</div><input type="number" id="settingHydroFactor" value="1.3" min="1.25" max="2.0" step="0.05" onchange="AppPV.admin.saveSettings()"></div>
+            <div class="field"><div class="flabel" id="t_dHydro">Hệ số thử thủy lực (P_test=k·P)</div><input type="number" id="settingHydroFactor" value="1.3" min="1.25" max="2.0" step="0.05" onchange="AppPV.admin.saveSettings()"></div>
             <div class="field"><div class="flabel" id="t_dMinT">Chiều dày thực tế tối thiểu khuyến nghị (mm)</div><input type="number" id="settingMinPracticalT" value="3.0" min="1.5" max="6" step="0.5" onchange="AppPV.admin.saveSettings()"></div>
             <div class="field"><div class="flabel" id="t_dCrown">F&amp;D: Tỉ lệ Crown L/OD</div><input type="number" id="settingFDCrownRatio" value="1.0" min="0.8" max="1.2" step="0.05" onchange="AppPV.admin.saveSettings()"></div>
             <div class="field"><div class="flabel" id="t_dFlatC">Đầu phẳng: hệ số biên C (UG-34)</div><input type="number" id="settingFlatC" value="0.33" min="0.1" max="0.5" step="0.01" onchange="AppPV.admin.saveSettings()"></div>
@@ -1455,7 +1455,7 @@ window.AppPV = (function(){
     "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />",
   };
 
-  const APP_PREFIX = 'IrsWorkflows:apppv_';                 // tiền tố khoá localStorage riêng app
+  const APP_PREFIX = 'IrsWorkflows:apppv_';                 // tiền tố khóa localStorage riêng app
   const IDB_NAME    = APP_PREFIX + 'idb_v1';
   const LEGACY_IDB_NAME = 'apppv_idb_v1';
   const IDB_VERSION = 2;
@@ -1479,7 +1479,7 @@ window.AppPV = (function(){
   /* ---------------------------------------------------------------------------
      TEMPERATURE-DEPENDENT STRESS MODEL
      Sinh bảng Rm(T)/Re(T) bước 10K từ -50°C đến 200°C bằng mô hình suy giảm
-     tuyến tính đơn giản hoá (KHÔNG phải số hoá trực tiếp từ ASME II-D —
+     tuyến tính đơn giản hóa (KHÔNG phải số hóa trực tiếp từ ASME II-D —
      xem ghi chú minh bạch ở tab Database/Audit). Người dùng có thể ghi đè
      từng điểm trong Admin bằng dữ liệu chính thức/mill certificate thực tế.
      --------------------------------------------------------------------------- */
@@ -1507,7 +1507,7 @@ window.AppPV = (function(){
     return {Rm:last.Rm, Re:last.Re};
   }
   function lookupE(E0, T){
-    // Suy giảm mô-đun đàn hồi đơn giản hoá theo nhiệt độ (tham khảo, dùng cho UG-28)
+    // Suy giảm mô-đun đàn hồi đơn giản hóa theo nhiệt độ (tham khảo, dùng cho UG-28)
     return (T>20) ? E0*(1-0.0003*(T-20)) : E0;
   }
 
@@ -1705,41 +1705,41 @@ window.AppPV = (function(){
       t_h1b:'Hệ số Thiết kế', t_lblCA:'Dung sai Ăn mòn (C)', t_lblSFu:'SF theo Rm', t_lblSFy:'SF theo Re',
       t_matSpecHeader:'Ứng suất cho phép (tại nhiệt độ thiết kế)',
       t_h2:'2. Tính Lý thuyết & Chọn Phôi', t_minShell:'Chiều dày Vỏ Tối thiểu:', t_minHead:'Chiều dày Đầu Tối thiểu:',
-      t_hydro:'Áp suất Thử thuỷ lực (P_test)', t_utilLabel:'Mức sử dụng phôi đã chọn / chiều dày tối thiểu',
+      t_hydro:'Áp suất Thử thủy lực (P_test)', t_utilLabel:'Mức sử dụng phôi đã chọn / chiều dày tối thiểu',
       t_lblSelShell:'Chọn dày Vỏ thực tế', t_lblSelHead:'Chọn dày Đầu thực tế',
       t_h3:'3. Thông số Chế tạo', t_actualNote:'Theo phôi đã chọn:',
       t_lblID:'Đường kính Trong (ID)', t_lblHi:'Chiều sâu Đầu Trong (h_i)', t_lblLs:'Chiều dài Trụ (L_s)', t_lblWeight:'Khối lượng Ước tính',
       t_h4:'4. Thể tích Chứa', t_totalVol:'Tổng Thể tích Trong', t_totalH:'Tổng chiều cao trong (H_max)', t_note4:'Mức lỏng làm việc / mức phao thực tế — xem tại Trạm 2 (NH3 Vessel Calculator).',
-      t_h5:'5. Minh hoạ Hình học',
+      t_h5:'5. Minh họa Hình học',
       t_refHeader:'📚 Tiêu chuẩn Tham chiếu',
       t_nozzleIntro:'Module bổ sung: Bù trừ lỗ khoét (Nozzle Reinforcement – UG-36÷45) và Kiểm tra Áp suất ngoài / Oằn (External Pressure – UG-28). Hai kiểm tra này dùng lại thông số đã nhập ở tab Tính toán (P, OD, vật liệu, nhiệt độ thiết kế).',
       t_nzHeader:'Bảng Lỗ khoét (Nozzle Schedule – UG-36÷45)', t_nzAddRow:'Thêm lỗ khoét',
       t_nzColMark:'Mark', t_nzColService:'Dịch vụ / Mô tả', t_nzColOD:'OD ống (mm)', t_nzColTn:'tn (mm)', t_nzColMat:'Vật liệu ống',
       t_nzColLeg1:'Leg1', t_nzColLeg2:'Leg2', t_nzColF:'F', t_nzColAreq:'A.yc', t_nzColAavail:'A.có', t_nzColStatus:'Trạng thái',
-      t_nzNote:'Giả thiết đơn giản hoá: F mặc định 1.0, E1=η vỏ, bỏ qua phần lồi vào trong (A3=0), vật liệu ống nối lấy hệ số hiệu chỉnh fr1=min(Sn/Sv,1). Áp dụng cho ống nối trên vỏ trụ — cần kiểm tra riêng cho lỗ khoét trên đầu bình hoặc các lỗ đặt gần nhau (UG-42, không tự động trong bảng này).',
+      t_nzNote:'Giả thiết đơn giản hóa: F mặc định 1.0, E1=η vỏ, bỏ qua phần lồi vào trong (A3=0), vật liệu ống nối lấy hệ số hiệu chỉnh fr1=min(Sn/Sv,1). Áp dụng cho ống nối trên vỏ trụ — cần kiểm tra riêng cho lỗ khoét trên đầu bình hoặc các lỗ đặt gần nhau (UG-42, không tự động trong bảng này).',
       t_reliefHeader:'Năng lực Van An Toàn (Relief Valve – ASHRAE 15 §9.7.5 / IIAR 2 §15.2.8.1)',
       t_reliefDesc:'Trường hợp cháy bên ngoài (external fire) — thường là trường hợp QUYẾT ĐỊNH cho bình chứa môi chất lỏng. Dùng lại OD và Chiều dài Tổng thể đã nhập ở tab Tính toán (Card 1).',
       t_reliefCombustible:'Có vật liệu cháy / nguồn nhiệt khác trong vòng 20 ft (6.1m) quanh bình?',
-      t_reliefNote:'Phương pháp D×L đơn giản hoá (ASHRAE 15 / IIAR 2), hệ số f=0.5(IP)/0.04(SI) dành riêng cho NH3, tham chiếu áp suất thiết kế ~300 psig, áp dụng khi KHÔNG có vật liệu cháy trong vòng 20ft. Đây là NĂNG LỰC XẢ TỐI THIỂU YÊU CẦU (kg/lb air tương đương) — phải chọn van an toàn thực tế từ bảng năng lực đã chứng nhận của nhà sản xuất cho dịch vụ NH3 tại áp suất đặt tương ứng, có năng lực ≥ giá trị này. Module này CHỈ tính trường hợp cháy ngoài; chưa bao gồm các trường hợp khác (nguồn nhiệt nội tại, kẹt xả máy nén theo IIAR 2 Phụ lục E, vỡ ống trao đổi nhiệt...) — cần kỹ sư rà soát riêng theo đầy đủ các kịch bản của hệ thống.',
+      t_reliefNote:'Phương pháp D×L đơn giản hóa (ASHRAE 15 / IIAR 2), hệ số f=0.5(IP)/0.04(SI) dành riêng cho NH3, tham chiếu áp suất thiết kế ~300 psig, áp dụng khi KHÔNG có vật liệu cháy trong vòng 20ft. Đây là NĂNG LỰC XẢ TỐI THIỂU YÊU CẦU (kg/lb air tương đương) — phải chọn van an toàn thực tế từ bảng năng lực đã chứng nhận của nhà sản xuất cho dịch vụ NH3 tại áp suất đặt tương ứng, có năng lực ≥ giá trị này. Module này CHỈ tính trường hợp cháy ngoài; chưa bao gồm các trường hợp khác (nguồn nhiệt nội tại, kẹt xả máy nén theo IIAR 2 Phụ lục E, vỡ ống trao đổi nhiệt...) — cần kỹ sư rà soát riêng theo đầy đủ các kịch bản của hệ thống.',
       t_extHeader:'Áp suất Ngoài / Oằn (UG-28)',
       t_extDesc:'Áp suất ngoài thiết kế (P_ext) được nhập ở Card 1 tab Tính toán. Module này kiểm tra ổn định oằn đàn hồi của vỏ trụ theo phương pháp xấp xỉ Windenburg–Trilling (thường dùng để sàng lọc nhanh trước khi tra biểu đồ chính thức UG-28).',
       t_extNote:'Công thức Windenburg–Trilling: Pc = 2.42·E·(t/Do)^2.5 / [(L/Do − 0.45·√(t/Do))·(1−ν²)^0.75], ν=0.3. Đây là phương pháp xấp xỉ kỹ thuật được công bố rộng rãi — khuyến cáo đối chiếu biểu đồ chính thức cho thiết kế cuối cùng/bình quan trọng.',
       t_aiHeader:'Trợ lý Kỹ thuật AI', t_aiSend:'Gửi', t_aiReview:'🔎 Rà soát thông số hiện tại', t_aiStandard:'📐 Gợi ý hệ số theo tiêu chuẩn',
       t_aiNozzle:'🛠 Giải thích bù trừ lỗ khoét', t_aiKeyHeader:'Kết nối API', t_aiProvider:'Nhà cung cấp', t_aiModel:'Model',
       t_aiKeyLabel:'API Key (lưu cục bộ, theo từng provider)', t_aiSaveKey:'Lưu Key',
-      t_aiNote:'API Key chỉ lưu trong localStorage trình duyệt của bạn (theo từng provider, khoá riêng namespace app) và gửi trực tiếp từ trình duyệt đến API tương ứng. Không có server trung gian lưu trữ Key.',
+      t_aiNote:'API Key chỉ lưu trong localStorage trình duyệt của bạn (theo từng provider, khóa riêng namespace app) và gửi trực tiếp từ trình duyệt đến API tương ứng. Không có server trung gian lưu trữ Key.',
       t_adminTitle:'Quản lý Database (IndexedDB — lưu vĩnh viễn trên trình duyệt)', t_btnUpload:'Tải lên .xlsx/.csv/.json',
       t_btnExportAll:'Backup toàn bộ (.json)', t_btnResetDB:'Khôi phục mặc định',
       t_uploadHint:'File .xlsx/.csv tải lên cần có cột: type (materials/headTypes/plates/joints), và các cột tương ứng dữ liệu — xem nút "Tải mẫu" để lấy file mẫu.',
       t_btnTemplate:'⬇ Tải file mẫu .xlsx',
       t_adminMat:'Vật liệu (Materials) & Bảng Rm/Re theo Nhiệt độ', t_btnAddMat:'+ Thêm', t_thMatName:'Tên', t_thE0:'E₀ (MPa)', t_thDensity:'ρ (kg/m³)',
-      t_tempNote:'Bảng Rm(T)/Re(T) từ -50°C đến 200°C (bước 10K) được sinh tự động theo mô hình suy giảm tuyến tính đơn giản hoá từ Rm₀/Re₀, chỉ mang tính tham khảo — bấm "Sửa bảng nhiệt độ" để chỉnh từng điểm theo dữ liệu ASME II Part D / mill certificate thực tế.',
+      t_tempNote:'Bảng Rm(T)/Re(T) từ -50°C đến 200°C (bước 10K) được sinh tự động theo mô hình suy giảm tuyến tính đơn giản hóa từ Rm₀/Re₀, chỉ mang tính tham khảo — bấm "Sửa bảng nhiệt độ" để chỉnh từng điểm theo dữ liệu ASME II Part D / mill certificate thực tế.',
       t_adminHead:'Kiểu Đầu bình', t_btnAddHead:'+ Thêm', t_thHeadName:'Tên', t_thHeadRatio:'Tỉ lệ h/D',
       t_adminPlate:'Phôi thép Thị trường (mm)', t_adminJoint:'Hiệu suất Mối hàn (UG-116)', t_btnAddJoint:'+ Thêm', t_thJointName:'Loại mối nối',
       t_adminProjects:'Quản lý Dự án (IndexedDB)', t_btnOpenProjects:'Mở Quản lý Dự án',
-      t_projectsHint:'Tạo / đổi tên / xoá / chuyển đổi dự án qua modal (không dùng prompt/confirm trình duyệt). Mỗi dự án lưu toàn bộ input hiện tại của tab Tính toán & Lỗ khoét.',
+      t_projectsHint:'Tạo / đổi tên / xóa / chuyển đổi dự án qua modal (không dùng prompt/confirm trình duyệt). Mỗi dự án lưu toàn bộ input hiện tại của tab Tính toán & Lỗ khoét.',
       t_unitsHeader:'Đơn vị (SI ↔ IP)', t_btnQuickUnit:'Chuyển nhanh SI ⇄ IP', t_uPressure:'Áp suất', t_uLength:'Chiều dài', t_uWeight:'Khối lượng', t_uVolume:'Thể tích',
-      t_defaultsHeader:'Hệ số Thiết kế Mặc định', t_dHydro:'Hệ số thử thuỷ lực (P_test=k·P)', t_dMinT:'Chiều dày thực tế tối thiểu khuyến nghị (mm)',
+      t_defaultsHeader:'Hệ số Thiết kế Mặc định', t_dHydro:'Hệ số thử thủy lực (P_test=k·P)', t_dMinT:'Chiều dày thực tế tối thiểu khuyến nghị (mm)',
       t_dCrown:'F&D: Tỉ lệ Crown L/OD', t_dFlatC:'Đầu phẳng: hệ số biên C (UG-34)',
       t_aboutTitle:'Pressure Vessel Engineering Suite',
       t_aboutDesc:'Công cụ tính toán & quản lý thiết kế bình áp lực trụ ngang/đứng, chạy hoàn toàn client-side, dữ liệu lưu vĩnh viễn trên trình duyệt qua IndexedDB.',
@@ -1756,9 +1756,9 @@ window.AppPV = (function(){
       t_nh3VesselTG:'Bình Trung Gian (TG)', t_nh3VesselECO:'Economizer (ECO)',
       t_nh3MethodHeader:'Phương pháp truyền nhiệt', t_nh3MethodClassic:'Cổ điển (Mikheyev, Nga)', t_nh3MethodAdvanced:'Nâng cao (Cooper + Gnielinski)',
       t_nh3FatalTitle:'Input chưa hợp lệ — chưa thể tính toán',
-      t_nh3SecGas:'I. Thông số Gas NH3', t_nh3SecHeader:'II. Ống góp (Header)', t_nh3SecVessel:'Kích thước Bình',
+      t_nh3SecGas:'I. Thông số NH₃', t_nh3SecHeader:'II. Ống góp (Header)', t_nh3SecVessel:'Kích thước Bình',
       t_nh3SecCoil:'III. Ống xoắn (Coil)', t_nh3SecResult:'Kết quả truyền nhiệt', t_nh3SecSafety:'Kiểm tra an toàn (luôn áp dụng)',
-      t_nh3InTVessel:'Nhiệt độ bình (°C)', t_nh3InDT:'ΔT (lỏng ra − nhiệt độ bình)', t_nh3InTLiqIn:'Gas lỏng vào (°C)',
+      t_nh3InTVessel:'Nhiệt độ bình (°C)', t_nh3InDT:'ΔT (lỏng ra − nhiệt độ bình)', t_nh3InTLiqIn:'NH₃ lỏng vào (°C)',
       t_nh3InQHex:'Công suất Hex (kW)', t_nh3InMDot:'Lưu lượng qua ống xoắn (kg/h)', t_nh3InHeaderDN:'Size ống góp',
       t_nh3InVSep:'Vận tốc tách lỏng hiện tại (m/s)', t_nh3InQSep:'Lưu lượng hơi cần tách (kg/h)',
       t_nh3InCoilDN:'Size ống xoắn', t_nh3InPasses:'Số pass (n)', t_nh3InPitch:'Bước ống (mm)',
@@ -1769,7 +1769,7 @@ window.AppPV = (function(){
       t_vesselsModalTitle:'Lưu bình vào Dự án', t_vesselsTagLabel:'Ký hiệu / Tag bình (vd: V-101)', t_vesselsNameLabel:'Tên / Loại bình',
       t_vesselsProjectLabel:'Lưu vào dự án', t_vesselsNewProject:'+ Tạo dự án mới', t_vesselsSaveBtn:'Lưu', t_vesselsCancelBtn:'Hủy',
       t_vesselsListTitle:'Danh sách bình đã lưu', t_vesselsEmpty:'Dự án này chưa có bình nào được lưu.',
-      t_vesselsOpenBtn:'Nạp lại', t_vesselsDeleteBtn:'Xoá', t_vesselsExportAllPDF:'Xuất báo cáo dự án (PDF — nhiều bình)',
+      t_vesselsOpenBtn:'Nạp lại', t_vesselsDeleteBtn:'Xóa', t_vesselsExportAllPDF:'Xuất báo cáo dự án (PDF — nhiều bình)',
       t_vesselsExportAllExcel:'Xuất báo cáo dự án (Excel — nhiều bình)', t_vesselsBackBtn:'← Quay lại danh sách dự án',
       t_vesselsSavedToast:'Đã lưu bình vào dự án', t_btnSaveVesselMech:'Lưu bình vào dự án',
       t_adminNh3:'Dữ liệu NH3 (module Bình NH3 TG/ECO)',
@@ -1786,7 +1786,7 @@ window.AppPV = (function(){
       warnRegime:'Re ở vùng chuyển tiếp — Nusselt mang tính tham khảo', warnConverge:'Vòng lặp không hội tụ — kiểm tra lại input',
       warnSepV:'Vận tốc tách lỏng vượt khuyến nghị Souders-Brown — nguy cơ cuốn lỏng theo hơi',
       warnCHF:'qtr vượt giới hạn an toàn so với CHF — giảm tải hoặc tăng diện tích truyền nhiệt',
-      errTLiqVsVessel:'Gas lỏng vào phải LỚN HƠN nhiệt độ bình', errDT:'ΔT phải lớn hơn 0',
+      errTLiqVsVessel:'NH₃ lỏng vào phải LỚN HƠN nhiệt độ bình', errDT:'ΔT phải lớn hơn 0',
       errQHexNeg:'Công suất Hex không được âm', errMDotNeg:'Lưu lượng không được âm',
       errPasses:'Số pass phải là số nguyên ≥ 1', errBendD:'Đường kính Drev phải lớn hơn 0',
       errQSepNeg:'Lưu lượng hơi tách lỏng không được âm', errVSep:'Vận tốc tách lỏng phải lớn hơn 0',
@@ -1917,7 +1917,7 @@ window.AppPV = (function(){
     document.querySelectorAll('[id^="t_"]').forEach(el=>{
       const v = I18N[lang][el.id];
       if(v===undefined) return;
-      if(el.children.length>0) return; // an toàn: không ghi đè phần tử đang chứa node con động (vd: <b id="selected_t_shell">) — tránh xoá mất phần tử lồng bên trong
+      if(el.children.length>0) return; // an toàn: không ghi đè phần tử đang chứa node con động (vd: <b id="selected_t_shell">) — tránh xóa mất phần tử lồng bên trong
       el.textContent = v;
     });
     document.documentElement.lang = lang;
@@ -2557,7 +2557,7 @@ window.AppPV = (function(){
     },
     async delMaterial(key){
       if(Object.keys(state.db.materials).length<=1){ admin.toast(state.lang==='vi'?'Cần tối thiểu 1 vật liệu':'At least 1 material required'); return; }
-      ui.modal.confirm(state.lang==='vi'?'Xoá vật liệu':'Delete material', state.lang==='vi'?`Xoá vật liệu "${key}"?`:`Delete material "${key}"?`, async()=>{
+      ui.modal.confirm(state.lang==='vi'?'Xóa vật liệu':'Delete material', state.lang==='vi'?`Xóa vật liệu "${key}"?`:`Delete material "${key}"?`, async()=>{
         delete state.db.materials[key]; await idbDelete('materials',key);
         admin.renderMaterials(); calc.populateSelects(); calc.runFullCalculation();
       });
@@ -2621,7 +2621,7 @@ window.AppPV = (function(){
     },
     async delHead(key){
       if(Object.keys(state.db.headTypes).length<=1){ admin.toast(state.lang==='vi'?'Cần tối thiểu 1 kiểu đầu':'At least 1 head type required'); return; }
-      ui.modal.confirm(state.lang==='vi'?'Xoá kiểu đầu':'Delete head type', state.lang==='vi'?`Xoá "${key}"?`:`Delete "${key}"?`, async()=>{
+      ui.modal.confirm(state.lang==='vi'?'Xóa kiểu đầu':'Delete head type', state.lang==='vi'?`Xóa "${key}"?`:`Delete "${key}"?`, async()=>{
         delete state.db.headTypes[key]; await idbDelete('headTypes',key);
         admin.renderHeads(); calc.populateSelects();
       });
@@ -2689,7 +2689,7 @@ window.AppPV = (function(){
     /* ---------- RESET DB ---------- */
     confirmResetDB(){
       ui.modal.confirm(state.lang==='vi'?'Khôi phục mặc định':'Reset to defaults',
-        state.lang==='vi'?'Toàn bộ vật liệu, kiểu đầu, phôi thép, hiệu suất hàn sẽ bị khôi phục về mặc định. Dự án đã lưu KHÔNG bị xoá. Tiếp tục?':'All materials, head types, plates, joint efficiencies will be reset to defaults. Saved projects are NOT deleted. Continue?',
+        state.lang==='vi'?'Toàn bộ vật liệu, kiểu đầu, phôi thép, hiệu suất hàn sẽ bị khôi phục về mặc định. Dự án đã lưu KHÔNG bị xóa. Tiếp tục?':'All materials, head types, plates, joint efficiencies will be reset to defaults. Saved projects are NOT deleted. Continue?',
         async ()=>{
           const fresh = buildFreshDB(); await idbClearAllAndSeed(fresh); state.db = fresh;
           admin.renderAll(); calc.populateSelects(); calc.runFullCalculation();
@@ -2812,7 +2812,7 @@ window.AppPV = (function(){
             <button style="background:none;border:none;color:var(--violet);font-size:13px;margin-right:8px;cursor:pointer" onclick="AppPV.vessels.openProjectVesselList('${p.id}')"><i data-lucide="package" class="w-3 h-3" style="display:inline"></i> ${state.lang==='vi'?'Xem bình':'View vessels'}</button>
             <button style="background:none;border:none;color:var(--cyan);font-size:13px;margin-right:8px;cursor:pointer" onclick="AppPV.admin.loadProject('${p.id}')">${state.lang==='vi'?'Mở':'Open'}</button>
             <button style="background:none;border:none;color:var(--cyan);font-size:13px;margin-right:8px;cursor:pointer" onclick="AppPV.admin.renameProject('${p.id}')">${state.lang==='vi'?'Đổi tên':'Rename'}</button>
-            <button style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer" onclick="AppPV.admin.deleteProject('${p.id}')">${state.lang==='vi'?'Xoá':'Delete'}</button>
+            <button style="background:none;border:none;color:var(--red);font-size:13px;cursor:pointer" onclick="AppPV.admin.deleteProject('${p.id}')">${state.lang==='vi'?'Xóa':'Delete'}</button>
           </td>
         </tr>`;}).join('') || `<tr><td colspan="4" style="color:var(--t3);font-size:13px;padding:12px 0">${state.lang==='vi'?'Chưa có dự án nào.':'No projects yet.'}</td></tr>`;
       ui.modal.open({
@@ -2844,7 +2844,7 @@ window.AppPV = (function(){
       });
     },
     deleteProject(id){
-      ui.modal.confirm(state.lang==='vi'?'Xoá dự án':'Delete project', state.lang==='vi'?'Hành động này không thể hoàn tác. Tiếp tục?':'This cannot be undone. Continue?', async ()=>{
+      ui.modal.confirm(state.lang==='vi'?'Xóa dự án':'Delete project', state.lang==='vi'?'Hành động này không thể hoàn tác. Tiếp tục?':'This cannot be undone. Continue?', async ()=>{
         state.projects = state.projects.filter(p=>p.id!==id); await idbDelete('projects',id); admin.openProjectModal();
       });
     },
@@ -2883,7 +2883,7 @@ window.AppPV = (function(){
     {k:['vật liệu','material','ss400','sus304','a516'], r:'SS400 (thép carbon thường) — kinh tế nhưng KHÔNG đạt yêu cầu thử va đập Charpy dưới -20°C, không phù hợp phần thân bình lạnh sâu NH3. SUS304 (inox) — chống ăn mòn tốt, dùng cho môi trường đặc biệt, giá cao hơn nhiều. A516 Gr.70 — thép hợp kim thấp chuyên dụng bình áp lực, có cấp chịu va đập tốt ở nhiệt độ thấp khi có chứng chỉ Charpy — lựa chọn phổ biến cho bình NH3 công nghiệp.'},
     {k:['đầu bình','head','ellipsoidal','torispherical','elip'], r:'Đầu Ellipsoidal 2:1 — phổ biến nhất cho bình áp lực công nghiệp, cân bằng tốt giữa chi phí chế tạo và khả năng chịu áp. Đầu Torispherical (dạng đĩa-nón) — rẻ hơn nhưng chịu áp kém hơn ở cùng chiều dày. Đầu Hemispherical (bán cầu) — chịu áp tốt nhất nhưng chi phí chế tạo cao nhất, thường dùng cho áp suất rất cao.'},
     {k:['áp suất ngoài','external pressure','buckling','oằn'], r:'Kiểm tra áp suất ngoài (external pressure/buckling) theo ASME UG-28 áp dụng khi bình có thể chịu chân không hoặc áp âm (VD: trong quá trình hút chân không thử nghiệm, hoặc bình có lớp áo/jacket) — thân bình mỏng dễ bị oằn (buckling) trước khi đạt giới hạn bền vật liệu, khác hẳn cơ chế phá hủy do áp suất trong.'},
-    {k:['ăn mòn','corrosion','cc','allowance'], r:'Hệ số dự phòng ăn mòn (Corrosion Allowance) cộng thêm vào chiều dày tính toán để bù hao mòn kim loại theo thời gian vận hành — với NH3 khô (không lẫn ẩm), tốc độ ăn mòn thép carbon rất thấp, CC thường lấy 1.5-3mm tuỳ tuổi thọ thiết kế yêu cầu (15-20 năm).'},
+    {k:['ăn mòn','corrosion','cc','allowance'], r:'Hệ số dự phòng ăn mòn (Corrosion Allowance) cộng thêm vào chiều dày tính toán để bù hao mòn kim loại theo thời gian vận hành — với NH3 khô (không lẫn ẩm), tốc độ ăn mòn thép carbon rất thấp, CC thường lấy 1.5-3mm tùy tuổi thọ thiết kế yêu cầu (15-20 năm).'},
     {k:['tcvn','asme','khác nhau','so sánh'], r:'TCVN 8366:2010 và ASME BPVC VIII Div.1 có cùng triết lý thiết kế (công thức tính chiều dày theo ứng suất cho phép tương tự) nhưng khác nhau về: hệ số an toàn cơ bản trong ứng suất cho phép, yêu cầu kiểm tra/chứng nhận, và 1 số hệ số hiệu chỉnh địa phương. Với dự án tại Việt Nam, TCVN 8366 là bắt buộc về mặt pháp lý; ASME có thể dùng tham chiếu bổ sung.'}
   ];
   const PV_KB_EN = [
@@ -3035,7 +3035,7 @@ window.AppPV = (function(){
       if(!val('projectName')) warnings.push(state.lang==='vi'?'Chưa nhập Tên dự án.':'Project name not entered.');
       if(state.lastCalc.pressureCheckStatus==='fail') warnings.push(state.lang==='vi'?'P thiết kế THẤP HƠN áp suất bão hòa NH3 ở nhiệt độ đứng máy (xem tab Bình NH3 → Đối chiếu Áp suất).':'Design P is LOWER than the NH3 standby saturation pressure (see NH3 Vessel tab → Pressure check).');
       else if(state.lastCalc.pressureCheckStatus==='warn') warnings.push(state.lang==='vi'?'Biên an toàn giữa P thiết kế và áp suất bão hòa đứng máy NH3 khá mỏng (<10%).':'Thin safety margin between Design P and the NH3 standby saturation pressure (<10%).');
-      if(state.lastCalc.reliefStatus==='warn') warnings.push(state.lang==='vi'?'Có vật liệu cháy trong 20ft quanh bình — năng lực van an toàn cần tính theo phương pháp heat-flux chi tiết, không dùng hệ số đơn giản hoá (xem tab Lỗ khoét & Áp suất ngoài).':'Combustibles within 20ft of vessel — relief valve capacity needs the detailed heat-flux method, not the simplified factor (see Nozzle & External Pressure tab).');
+      if(state.lastCalc.reliefStatus==='warn') warnings.push(state.lang==='vi'?'Có vật liệu cháy trong 20ft quanh bình — năng lực van an toàn cần tính theo phương pháp heat-flux chi tiết, không dùng hệ số đơn giản hóa (xem tab Lỗ khoét & Áp suất ngoài).':'Combustibles within 20ft of vessel — relief valve capacity needs the detailed heat-flux method, not the simplified factor (see Nozzle & External Pressure tab).');
 
       const banner = document.getElementById('diagBanner');
       if(showBanner!==false){
@@ -3640,7 +3640,7 @@ window.AppPV = (function(){
       if(P_design_bar < PsatStandby_gauge){
         banner.className = 'banner fail';
         banner.textContent = state.lang==='vi'
-          ? `⚠️ KHÔNG ĐẠT — P thiết kế (${P_design_bar.toFixed(2)} barg) THẤP HƠN P bão hòa ở nhiệt độ đứng máy (${PsatStandby_gauge.toFixed(2)} barg). Cần tăng P thiết kế ở tab Cơ khí hoặc giảm nhiệt độ đứng máy giả định (vd. thêm bảo ôn/làm mát phòng máy).`
+          ? `⚠️ KHÔNG ĐẠT — P thiết kế (${P_design_bar.toFixed(2)} barg) THẤP HƠN P bão hòa ở nhiệt độ đứng máy (${PsatStandby_gauge.toFixed(2)} barg). Cần tăng P thiết kế ở tab Cơ khí hoặc giảm nhiệt độ đứng máy giả định (vd. thêm cách nhiệt/làm mát phòng máy).`
           : `⚠️ FAIL — Design P (${P_design_bar.toFixed(2)} barg) is LOWER than the standby saturation pressure (${PsatStandby_gauge.toFixed(2)} barg). Increase Design P on the Mechanical tab or reduce the assumed standby temperature (e.g. better insulation/plant-room cooling).`;
         state.lastCalc.pressureCheckStatus = 'fail';
       } else if(marginPct < 10){
@@ -3682,7 +3682,7 @@ window.AppPV = (function(){
   function fmtNum(v,d){ if(v===undefined||v===null||isNaN(v)) return '—'; return Number(v).toLocaleString('en-US',{maximumFractionDigits:d??3, minimumFractionDigits:0}); }
   /* ===========================================================================
      MODULE: vessels — Lưu NHIỀU bình (cơ khí và/hoặc NH3) vào 1 dự án,
-     mở/đổi/xoá bình theo dự án, xuất báo cáo dự án gồm nhiều bình cùng lúc.
+     mở/đổi/xóa bình theo dự án, xuất báo cáo dự án gồm nhiều bình cùng lúc.
      =========================================================================== */
   /* ===========================================================================
      MODULE: vesselCards — Kiến trúc MỚI: mỗi bình là 1 "card" độc lập, hiển thị
@@ -4085,7 +4085,7 @@ window.AppPV = (function(){
     },
 
     deleteVessel(projectId, vesselId){
-      ui.modal.confirm(state.lang==='vi'?'Xoá bình':'Delete vessel', state.lang==='vi'?'Hành động này không thể hoàn tác.':'This cannot be undone.', async ()=>{
+      ui.modal.confirm(state.lang==='vi'?'Xóa bình':'Delete vessel', state.lang==='vi'?'Hành động này không thể hoàn tác.':'This cannot be undone.', async ()=>{
         const proj = state.projects.find(p=>p.id===projectId); if(!proj) return;
         proj.vessels = (proj.vessels||[]).filter(v=>v.id!==vesselId); proj.updatedAt = Date.now();
         await idbPut('projects', proj);
@@ -4276,7 +4276,7 @@ window.AppPV = (function(){
   /* ===========================================================================
      MODULE: relief — Năng lực Van An toàn (Relief Valve), trường hợp cháy ngoài
      C = f · D · L  theo ASHRAE 15 §9.7.5 / IIAR 2 §15.2.8.1 (phương pháp đơn giản
-     hoá, đã đối chiếu nhiều nguồn độc lập). f = 0.04 kg/(s·m²) [SI] hoặc
+     hóa, đã đối chiếu nhiều nguồn độc lập). f = 0.04 kg/(s·m²) [SI] hoặc
      0.5 lb/(min·ft²) [IP] dành riêng cho NH3, không có vật liệu cháy trong 20ft.
      CHỈ áp dụng trường hợp cháy bên ngoài — không thay thế rà soát an toàn đầy đủ.
      =========================================================================== */
@@ -4351,11 +4351,11 @@ window.AppPV = (function(){
     vi: `
 <h3 class="text-emerald-400 font-semibold">A. Đã hoàn thành theo yêu cầu Giai đoạn 1 (4 điểm xác nhận)</h3>
 <ol class="list-decimal pl-5 space-y-1">
-<li><b>Rm/Re theo nhiệt độ thiết kế</b> — bổ sung trường Nhiệt độ Thiết kế + bảng tra 26 điểm (-50→200°C, bước 10K) cho mỗi vật liệu, nội suy tuyến tính khi tính [f]. <span class="text-amber-400">Minh bạch dữ liệu:</span> bảng mặc định dùng mô hình suy giảm tuyến tính đơn giản hoá (không phải số hoá trực tiếp ASME II-D) — Admin có nút "Bảng T°" để ghi đè từng điểm bằng dữ liệu chính thức/mill certificate.</li>
-<li><b>Module Bù trừ Lỗ khoét (UG-36÷45)</b> — đã thêm tab riêng, tính d, tr, trn, A_required, A1/A2/A_weld theo phương pháp diện tích thay thế UG-37 (đơn giản hoá: F=1.0 mặc định, bỏ qua A3 lồi trong, fr1=min(Sn/Sv,1)).</li>
-<li><b>Module Áp suất Ngoài/Oằn (UG-28)</b> — dùng công thức xấp xỉ Windenburg–Trilling (Pc, FS=3) thay cho biểu đồ hình học/vật liệu chính thức (không thể số hoá chính xác do biểu đồ là tài sản ASME) — khuyến cáo đối chiếu biểu đồ chuẩn cho bình quan trọng.</li>
+<li><b>Rm/Re theo nhiệt độ thiết kế</b> — bổ sung trường Nhiệt độ Thiết kế + bảng tra 26 điểm (-50→200°C, bước 10K) cho mỗi vật liệu, nội suy tuyến tính khi tính [f]. <span class="text-amber-400">Minh bạch dữ liệu:</span> bảng mặc định dùng mô hình suy giảm tuyến tính đơn giản hóa (không phải số hóa trực tiếp ASME II-D) — Admin có nút "Bảng T°" để ghi đè từng điểm bằng dữ liệu chính thức/mill certificate.</li>
+<li><b>Module Bù trừ Lỗ khoét (UG-36÷45)</b> — đã thêm tab riêng, tính d, tr, trn, A_required, A1/A2/A_weld theo phương pháp diện tích thay thế UG-37 (đơn giản hóa: F=1.0 mặc định, bỏ qua A3 lồi trong, fr1=min(Sn/Sv,1)).</li>
+<li><b>Module Áp suất Ngoài/Oằn (UG-28)</b> — dùng công thức xấp xỉ Windenburg–Trilling (Pc, FS=3) thay cho biểu đồ hình học/vật liệu chính thức (không thể số hóa chính xác do biểu đồ là tài sản ASME) — khuyến cáo đối chiếu biểu đồ chuẩn cho bình quan trọng.</li>
 <li><b>Module PASS/WARN</b> — cho phép xuất báo cáo kèm danh sách cảnh báo (không chặn cứng), nhúng trực tiếp vào PDF/Excel ở sheet/section riêng.</li>
-<li><b>AI đa nhà cung cấp</b> — Anthropic/OpenAI/Gemini, API Key lưu riêng theo provider trong localStorage (khoá có tiền tố namespace app).</li>
+<li><b>AI đa nhà cung cấp</b> — Anthropic/OpenAI/Gemini, API Key lưu riêng theo provider trong localStorage (khóa có tiền tố namespace app).</li>
 </ol>
 <h3 class="text-cyan-400 font-semibold mt-3">B. Thay đổi kiến trúc theo chuẩn Hub Shell</h3>
 <ul class="list-disc pl-5 space-y-1">
@@ -4363,10 +4363,10 @@ window.AppPV = (function(){
 <li><b>Namespace <code>window.AppPV</code></b> — toàn bộ biến/hàm nằm trong 1 object, không có biến global trần.</li>
 <li><b>Modal nội bộ</b> thay thế hoàn toàn <code>prompt()/confirm()</code> cho mọi thao tác CRUD &amp; quản lý dự án.</li>
 <li><b>Upload .xlsx/.csv/.json</b> vào Admin Database qua SheetJS (có nút tải file mẫu).</li>
-<li><b>Đa dự án</b> qua IndexedDB + modal (tạo/đổi tên/xoá/mở), không còn dùng prompt như bản trước.</li>
+<li><b>Đa dự án</b> qua IndexedDB + modal (tạo/đổi tên/xóa/mở), không còn dùng prompt như bản trước.</li>
 <li><b>Validate input JS thực sự</b> — chặn rỗng/NaN/âm/ngoài min-max ở mức code, không chỉ HTML <code>min=</code>.</li>
 <li><b>Tab "Thông tin" (About)</b> và trường "Tên dự án" — đã bổ sung.</li>
-<li>Không dùng <code>position:fixed</code> cho toàn trang (chỉ overlay menu mobile dùng fixed cục bộ), không khoá scroll <code>&lt;body&gt;</code> — tương thích nhúng iframe Hub Shell.</li>
+<li>Không dùng <code>position:fixed</code> cho toàn trang (chỉ overlay menu mobile dùng fixed cục bộ), không khóa scroll <code>&lt;body&gt;</code> — tương thích nhúng iframe Hub Shell.</li>
 <li><b>Footer độc lập nhưng đồng nhất:</b> footer <code>Created by QuocDe · Ver ...</code> hiển thị khi chạy độc lập; Hub có thể ẩn footer riêng của module bằng 1 trong 3 cách: URL param <code>?hideFooter=1</code>, <code>postMessage({type:'AppPV:hideFooter'})</code>, hoặc gọi trực tiếp <code>iframe.contentWindow.AppPV.hub.hideFooter()</code>.</li>
 </ul>
 <h3 class="text-amber-400 font-semibold mt-3">C. Hạn chế còn lại / cần lưu ý khi dùng</h3>
@@ -4796,7 +4796,7 @@ window.AppPV = (function(){
           <div style="border-radius:8px;padding:8px;margin-bottom:12px;font-size:13px;background:var(--amber2);border:1px solid var(--amber);color:var(--amber)">
             ⚠️ Chỉ nhập được <strong>Nhiệt độ bình (T_vessel)</strong> và <strong>Lưu lượng qua ống xoắn (mDot)</strong> —
             hai giá trị này lấy trực tiếp từ Ti_local/mDot của trạm Booster/2-stage trong RDN3.
-            <strong>Q_Hex, ΔT, Gas lỏng vào KHÔNG được tự động điền</strong> vì RDN3 chưa xuất duty ống xoắn tách biệt —
+            <strong>Q_Hex, ΔT, NH₃ lỏng vào KHÔNG được tự động điền</strong> vì RDN3 chưa xuất duty ống xoắn tách biệt —
             kỹ sư cần nhập các giá trị này theo thiết kế/catalog coil thực tế.
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px">
@@ -4876,7 +4876,7 @@ window.AppPV = (function(){
       ui.modal.close();
       nh3.runFullCalculation();
       ui.showTab('tab-nh3');
-      admin.toast('✅ Đã nhập T_vessel='+s.tiLocal+'°C, mDot='+((s.mDot||0)*3600).toFixed(1)+'kg/h. Nhập tay Q_Hex/ΔT/Gas lỏng vào theo thiết kế coil thực tế.');
+      admin.toast('✅ Đã nhập T_vessel='+s.tiLocal+'°C, mDot='+((s.mDot||0)*3600).toFixed(1)+'kg/h. Nhập tay Q_Hex/ΔT/NH₃ lỏng vào theo thiết kế coil thực tế.');
       try{ window.dispatchEvent(new CustomEvent('HUB:import', {detail:{from:'refrigdesign', bundle:bundle}})); }catch(e){}
     }
   };

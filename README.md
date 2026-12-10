@@ -58,7 +58,7 @@ hình chính, chạy toàn màn hình như app gốc, dùng offline được sau
      đó có bước xác nhận riêng (VD Trạm 2 có modal thẩm định PASS/WARN/FAIL).
 2. Hub Shell lắng nghe 2 sự kiện này trên từng `iframe`, tự động:
    - Lưu bundle vào "dự án Hub" (`localStorage`, tách biệt với dữ liệu nội bộ
-     từng trạm — xoá dự án Hub không ảnh hưởng dữ liệu đã lưu trong từng app).
+     từng trạm — xóa dự án Hub không ảnh hưởng dữ liệu đã lưu trong từng app).
    - Chuyển tab sang trạm kế tiếp theo đúng trạm (Trạm 1 → Trạm 2 & Trạm 4 ngầm;
      Trạm 2 → Trạm 3; Trạm 3 → Trạm 4).
    - Gọi `importProjectData(bundle)` ở trạm đích — trạm đó tự mở modal xem
@@ -73,12 +73,12 @@ hình chính, chạy toàn màn hình như app gốc, dùng offline được sau
 "Dự án" dùng chung cho cả 4 trạm, khai báo 1 lần — nguồn sự thật duy nhất là
 CSDL đa dự án thật của **Trạm 1** (RefrigDesignNH3, `IndexedDB`). Modal Dự án
 (nút ☰ trên thanh công cụ, hoặc nút "✦ Dự án mới" ở Tổng quan) đọc/ghi thẳng
-qua đó: tạo mới, mở, đổi tên, xoá — áp dụng ngay cho cả 4 trạm, không còn
-danh sách riêng ở cấp Hub nữa. Đổi tên/xoá/tạo trực tiếp trong modal "Quản
+qua đó: tạo mới, mở, đổi tên, xóa — áp dụng ngay cho cả 4 trạm, không còn
+danh sách riêng ở cấp Hub nữa. Đổi tên/xóa/tạo trực tiếp trong modal "Quản
 lý Dự án" riêng của Trạm 1 (không qua Tổng quan) cũng tự đồng bộ ngược lại
 Hub. Hub chỉ giữ thêm 1 "sổ theo dõi bàn giao" riêng (không phải danh sách
 dự án) để nhớ đã gửi bundle nào cho trạm nào, phục vụ badge PASS/WARN/FAIL
-ở Tổng quan — xoá sổ này không ảnh hưởng dữ liệu tính toán thật.
+ở Tổng quan — xóa sổ này không ảnh hưởng dữ liệu tính toán thật.
 
 ## Sao lưu — quan trọng, đọc trước khi dùng cho dự án thật
 
@@ -86,7 +86,7 @@ dự án) để nhớ đã gửi bundle nào cho trạm nào, phục vụ badge 
 vá này, dữ liệu chỉ nằm trong bộ nhớ JS và **mất trắng khi F5, đóng nhầm tab,
 hay hết pin/crash trình duyệt**. Bản vá này đã thêm autosave debounce vào
 `localStorage` cho 2 trạm này (tự khôi phục khi mở lại trang), nhưng
-`localStorage` vẫn gắn với 1 trình duyệt/1 thiết bị — xoá cache hoặc đổi máy
+`localStorage` vẫn gắn với 1 trình duyệt/1 thiết bị — xóa cache hoặc đổi máy
 vẫn mất.
 
 **Cách an toàn nhất: bấm nút 💾 (góc trên bên phải) thường xuyên** — nút này
@@ -104,7 +104,7 @@ chưa nằm trong phạm vi bản vá này.
 
 Hub Shell dựa vào một số hàm/tên biến/id DOM cụ thể bên trong từng trạm
 (`exportProjectData()`, `#importJson`, `#t_btnAddStation`...). Nếu ai đó sửa
-1 trong 4 file trạm và vô tình đổi tên/xoá 1 trong số đó, cầu nối sẽ gãy
+1 trong 4 file trạm và vô tình đổi tên/xóa 1 trong số đó, cầu nối sẽ gãy
 **âm thầm** — không lỗi console, chỉ đơn giản là dữ liệu không còn tự chuyển
 giữa các trạm nữa. Bộ test `tests/e2e/` được viết ra chính để bắt loại lỗi
 này, tự chạy trong CI (`.github/workflows/e2e-tests.yml`) mỗi khi có PR sửa
@@ -113,7 +113,7 @@ này, tự chạy trong CI (`.github/workflows/e2e-tests.yml`) mỗi khi có PR 
 Nguyên tắc quan trọng của bộ test: **luôn gọi hàm/nút thật** của từng trạm
 (`exportProjectData()`, click nút xác nhận thật trong modal...), **không**
 tự tạo/`dispatchEvent()` giả lập — vì nếu tự giả lập event thì test sẽ luôn
-pass ngay cả khi trạm gốc đã bị xoá mất dòng phát event thật.
+pass ngay cả khi trạm gốc đã bị xóa mất dòng phát event thật.
 
 ```bash
 npm install

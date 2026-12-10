@@ -4,7 +4,7 @@ Tài liệu này mô tả **hợp đồng dữ liệu** giữa 4 công cụ tín
 `Hub_Shell.html` — lớp vỏ điều phối (orchestrator) liên kết chúng thành một
 ứng dụng duy nhất. Các file trạm đã tự tham chiếu tài liệu này trong comment
 từ trước (`PROJECT_DATA_CONTRACT.md`) nhưng file chưa từng tồn tại trong repo
-— tài liệu này chính thức hoá lại đúng những gì 4 app đã ngầm triển khai,
+— tài liệu này chính thức hóa lại đúng những gì 4 app đã ngầm triển khai,
 cộng thêm phần mở rộng cho Hub Shell (Mục 4 và 6).
 
 ## 1. Sơ đồ luồng dữ liệu (DAG)
@@ -93,7 +93,7 @@ Mỗi app expose thêm 2 hàm, tách biệt hoàn toàn với `exportProjectData
 `importProjectData`:
 
 ```js
-window.App<Xyz>.exportFullBackup()      // -> object, đồng bộ hoặc Promise tuỳ app
+window.App<Xyz>.exportFullBackup()      // -> object, đồng bộ hoặc Promise tùy app
 window.App<Xyz>.importFullBackup(data)  // ghi THẲNG vào state — KHÔNG qua modal preview
 ```
 
@@ -102,7 +102,7 @@ cần con người xác nhận lại — vì đây là khôi phục **dữ liệ
 sự cố (mất mạng, F5 nhầm, đổi máy), không phải nhận dữ liệu từ trạm khác cần
 kiểm tra chéo.
 
-Nguồn dữ liệu mỗi app trả về khác nhau tuỳ hạ tầng lưu trữ sẵn có:
+Nguồn dữ liệu mỗi app trả về khác nhau tùy hạ tầng lưu trữ sẵn có:
 - **Trạm 1 (RefrigDesignNH3), Trạm 3 (Pressure Vessel):** đã có IndexedDB —
   `exportFullBackup()` bọc lại đúng cơ chế export/import toàn bộ đã có sẵn.
   Riêng Trạm 3 **chưa** chụp được input đang gõ dở ở tab Tính toán nếu chưa
@@ -116,7 +116,7 @@ Hub Shell gọi `exportFullBackup()` của **mọi trạm đang mở** (không c
 hiện hành) để gộp thành 1 file `.json` duy nhất (nút 💾 trên thanh công cụ),
 và gọi `importFullBackup(data)` cho từng trạm ngay khi trạm đó được mở lần
 đầu sau khi khôi phục từ file (không cần mở đủ cả 4 trạm cùng lúc).
-`exportFullBackup()`/`importFullBackup()` có thể **đồng bộ hoặc async** tuỳ
+`exportFullBackup()`/`importFullBackup()` có thể **đồng bộ hoặc async** tùy
 app — Hub Shell luôn bọc lời gọi trong `Promise.resolve(...).then(...)`, kể
 cả với app đồng bộ, để không lặp lại lỗi từng có: gọi thẳng không `await` với
 1 app async khiến `JSON.stringify` một `Promise` chưa resolve ra `"{}"` (file
@@ -144,7 +144,7 @@ window.RefrigDesignNH3.db.open()                 // idempotent — tự nhớ l�
                                                   // khi gọi các hàm ở trên.
 ```
 
-Mỗi khi dự án đang mở đổi (tạo/mở/đổi tên/xoá) — **kể cả khi thao tác trực
+Mỗi khi dự án đang mở đổi (tạo/mở/đổi tên/xóa) — **kể cả khi thao tác trực
 tiếp trong modal "Quản lý Dự án" riêng của Trạm 1**, không qua Tổng quan của
 Hub — Trạm 1 tự phát:
 
@@ -190,7 +190,7 @@ hình Tổng quan, không tự đánh giá lại.
 * Giữ **project trung tâm**: `{ projectId, projectName, bundles: { [stationId]: {bundle, exportedAt} }, importedInto: { [stationId]: Set<sourceStationId> } }`, lưu `localStorage` (`hubshell_project_<id>`).
 * Quyết định **routing** (trạm nào nhận bundle của trạm nào) theo bảng ở Mục 1 — bảng này nằm trong `Hub_Shell.html`, không sửa trong 4 app.
 * Lazy-mount iframe từng trạm (chỉ tải khi người dùng mở tới trạm đó lần đầu — 4 file gốc khá nặng ~2-5MB/app).
-* Không được tự ý bỏ qua bước xác nhận thủ công (Mục 3.1) — chỉ tự động hoá phần *điều hướng + điền sẵn dữ liệu*.
+* Không được tự ý bỏ qua bước xác nhận thủ công (Mục 3.1) — chỉ tự động hóa phần *điều hướng + điền sẵn dữ liệu*.
 * Hiển thị trạng thái tổng thể dự án (4 thẻ trạm + progress) dựa trên việc **đã có bundle** hay chưa, không introspect sâu vào state nội bộ từng app.
 
 ## 7. Tương thích ngược

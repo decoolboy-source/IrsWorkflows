@@ -652,7 +652,7 @@ function setupVietnameseFont(doc){
       <button onclick="RefrigDesignNH3.ai.toggle()" style="background:none;border:none;color:var(--t2);cursor:pointer;font-size:16px">✕</button>
     </div>
     <div class="rd-ai-msgs" id="rdAiMsgs">
-      <div class="rd-ai-msg" id="t_aiWelcome">Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, gas charge... — không cần API key, không kết nối ra ngoài.</div>
+      <div class="rd-ai-msg" id="t_aiWelcome">Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, lượng nạp NH₃... — không cần API key, không kết nối ra ngoài.</div>
     </div>
     <div class="rd-ai-foot">
       <input class="rd-ai-input" id="rdAiInput" placeholder="Hỏi kỹ thuật..." onkeydown="if(event.key==='Enter')RefrigDesignNH3.ai.ask()">
@@ -1207,7 +1207,7 @@ NS.db = (function(){
   // merge backup thông số NSX mới). syncCatalogVersion() sẽ so sánh với version đã lưu
   // trong IndexedDB để quyết định có cần merge dữ liệu mới vào không — merge theo ID
   // (item trong code THẮNG cho ID trùng, giữ nguyên mọi ID người dùng tự thêm qua Admin
-  // mà code không có) — tránh phải xoá sạch dữ liệu người dùng mỗi lần cập nhật catalog.
+  // mà code không có) — tránh phải xóa sạch dữ liệu người dùng mỗi lần cập nhật catalog.
   const CATALOG_VERSION = '2607.04.02';
   async function saveCatalog(){
     for(const cat of Object.keys(NS.calc.DB)){
@@ -1346,7 +1346,7 @@ NS.i18n = (function(){
       t_optProvince:'— Chọn tỉnh/thành —', t_climateNote:'Số liệu khí hậu tham chiếu theo QCVN 02:2022/BXD. Có thể chỉnh tay sau khi áp dụng.',
       t_secExport:'Gửi sang trạm sau', t_btnExportVessel:'Gửi sang Trạm 2', t_btnExportBOQ:'Gửi sang Trạm 4',
       t_secThermoResult:'Kết quả nhiệt động', t_lblPeMin:'Pe thấp nhất', t_lblPc:'Pc cao áp', t_lblTotalQ:'Tổng Q yêu cầu', t_lblTotalQact:'Tổng Q thực nén', t_lblCOP:'COP hệ thống (gồm quạt, bơm)',
-      t_aiHeader:'AI Tư vấn nhiệt lạnh', t_aiWelcome:'Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, gas charge... — không cần API key, không kết nối ra ngoài.',
+      t_aiHeader:'AI Tư vấn nhiệt lạnh', t_aiWelcome:'Xin chào! Tôi trả lời offline các câu hỏi kỹ thuật cơ bản về COP, chu trình Booster, bình áp lực TCVN 8366, dàn ngưng, lượng nạp NH₃... — không cần API key, không kết nối ra ngoài.',
       t_modalProjectsTitle:'Quản lý Dự án', t_btnNewProject:'+ Tạo dự án mới',
       t_modalNewProjectTitle:'+ Dự án mới', t_lblProjectName:'Tên dự án', t_lblClient:'Khách hàng', t_lblAddress:'Địa chỉ', t_lblEngineer:'Người thực hiện',
       t_lblProjectName2:'Tên dự án', t_lblClient2:'Khách hàng', t_lblAddress2:'Địa chỉ', t_lblEngineer2:'Người thực hiện',
@@ -4040,7 +4040,7 @@ NS.ui = (function(){
 
     <div class="card">
       <div class="card-hdr"><span><i data-lucide="bot" class="w-4 h-4" style="display:inline-block;vertical-align:-3px"></i> Trợ lý AI</span></div>
-      <p style="font-size:13px;color:var(--t2);line-height:1.6">Trợ lý AI của trạm này chỉ trả lời <strong>offline</strong> các câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (COP, chu trình Booster, dàn ngưng, gas charge...) — không kết nối ra ngoài, không cần API key.</p>
+      <p style="font-size:13px;color:var(--t2);line-height:1.6">Trợ lý AI của trạm này chỉ trả lời <strong>offline</strong> các câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (COP, chu trình Booster, dàn ngưng, lượng nạp NH₃...) — không kết nối ra ngoài, không cần API key.</p>
       <p style="font-size:13px;color:var(--t3);margin-top:6px">AI đánh giá tổng thể toàn dự án (đọc dữ liệu nhiều trạm, kiểm tra chéo) sẽ có ở Hub tổng.</p>
     </div>
 
@@ -4551,7 +4551,7 @@ NS.admin = (function(){
         cyl:'Số xy-lanh', flowType:'Kiểu dòng', qBase:'Q cơ sở (kW)', k_base:'Hệ số k_base',
         fanQty:'SL quạt', fanPwr:'P quạt (kW)', fanFlow:'Lưu lượng gió Vgas (m³/h)', pumpQty:'SL bơm', pumpPwr:'P bơm (kW)',
         nh3Charge:'Lượng NH3 nạp (kg)',
-        tWbDes:'Twb thiết kế (°C)', q:'Công suất lạnh Q (kW)', feed:'Kiểu cấp dịch',
+        tWbDes:'Twb thiết kế (°C)', q:'Năng suất lạnh Q (kW)', feed:'Kiểu cấp dịch',
         vEvap:'V dàn bay hơi (L)', te:'Te vận hành (°C)', cap:'Công suất/Năng suất',
         origin:'Xuất xứ', filterGroup:'Nhóm phụ tải', app:'Ứng dụng',
         iceType:'Loại đá', hxType:'Loại trao đổi nhiệt', tGin:'T gas vào (°C)',
@@ -4858,7 +4858,7 @@ NS.ai = (function(){
     {k:['tcvn','8366','độ dày','s_min'],r:"TCVN 8366:2010: S=(Ptk×Di)/(2σφ−Ptk)+Cc. Ptk=1.3MPa(thấp áp)/1.8MPa(cao áp). σ phụ thuộc mác thép. φ=0.85(UT chọn lọc)/1.0(RT100%). Cc=2mm ăn mòn NH3."},
     {k:['nh3','ammonia','r717'],r:"R717 là môi chất tự nhiên: GWP=0, ODP=0, hiệu suất nhiệt động cao. Độc (TLV-TWA=25ppm), cần phòng máy kín và vật liệu thép carbon (không dùng đồng)."},
     {k:['dàn ngưng','counter','combined','k_base'],r:"Dàn ngưng bốc hơi: Counter-flow k_base=1/1.9≈0.526, Combined-flow k_base=1/1.37≈0.730. Qact=qBase×k_base×kAdj(theo approach temperature thực tế)."},
-    {k:['gas','nạp','charge'],r:"Lượng gas nạp = gas trong bình áp lực (60-70% fill) + gas trong đường ống (lỏng+hơi) + gas trong thiết bị bay hơi (50% fill), × hệ số dự phòng 1.10."},
+    {k:['gas','nạp','charge'],r:"Lượng NH₃ nạp = lượng trong bình áp lực (60-70% thể tích) + trong đường ống (lỏng + hơi) + trong thiết bị bay hơi (50% thể tích), × hệ số dự phòng 1,10."},
   ];
 
   function toggle(){
@@ -4882,7 +4882,7 @@ NS.ai = (function(){
     const low = q.toLowerCase();
     const match = KB.find(k=>k.k.some(kw=>low.includes(kw)));
     const rep = match ? match.r :
-      "Tôi chỉ trả lời được các câu hỏi cơ bản offline về: COP, Booster, bình áp lực TCVN 8366, dàn ngưng, gas charge. Với câu hỏi phức tạp hơn hoặc cần đánh giá tổng thể nhiều trạm, hãy dùng AI đánh giá ở Hub tổng (sắp có).";
+      "Tôi chỉ trả lời được các câu hỏi cơ bản offline về: COP, Booster, bình áp lực TCVN 8366, dàn ngưng, lượng nạp NH₃. Với câu hỏi phức tạp hơn hoặc cần đánh giá tổng thể nhiều trạm, hãy dùng AI đánh giá ở Hub tổng (sắp có).";
     setTimeout(()=>{
       msgs.innerHTML += `<div class="rd-ai-msg">${escHtml(rep)}</div>`;
       msgs.scrollTop = 9999;

@@ -556,13 +556,13 @@ var I18N = {
   vi: {
     overview:'Tổng quan', overviewSub:'Theo dõi tiến độ toàn bộ dự án qua 4 trạm tính toán',
     openStation:'Mở trạm', notStarted:'Chưa có dữ liệu', ready:'Sẵn sàng nhận', pass:'Đạt', warn:'Cảnh báo', fail:'Không đạt',
-    projects:'Dự án', newProject:'Dự án mới', rename:'Đổi tên', duplicate:'Nhân bản', deleteProject:'Xoá dự án',
+    projects:'Dự án', newProject:'Dự án mới', rename:'Đổi tên', duplicate:'Nhân bản', deleteProject:'Xóa dự án',
     close:'Đóng', save:'Lưu',
     advance:'Gửi và sang trạm sau', loadingStation:'Đang tải trạm…', backToOverview:'Tổng quan',
     emptyHint:'Bắt đầu từ <b>Trạm 1 · Chu trình lạnh NH₃</b>: chạy tính toán chu trình lạnh, rồi bấm nút "Gửi và sang trạm sau" (hoặc nút "Gửi sang Trạm 2" bên trong trạm) — dữ liệu sẽ tự động điền sẵn ở trạm kế tiếp, bạn chỉ cần xem lại và bấm xác nhận.',
     deliveredToast:'Đã chuyển dữ liệu sang', bgToast:'đã nhận dữ liệu nền từ', confirmedToast:'đã xác nhận nhập dữ liệu từ',
     lastUpdated:'Cập nhật', noProjectsYet:'Chưa có dự án nào', createFirst:'Tạo dự án đầu tiên',
-    projectName:'Tên dự án', confirmDeleteProject:'Xoá dự án này? Toàn bộ dữ liệu bàn giao (bundle) giữa các trạm trong Hub sẽ mất — dữ liệu đã lưu BÊN TRONG từng trạm (IndexedDB riêng của từng app) KHÔNG bị ảnh hưởng.',
+    projectName:'Tên dự án', confirmDeleteProject:'Xóa dự án này? Toàn bộ dữ liệu bàn giao (bundle) giữa các trạm trong Hub sẽ mất — dữ liệu đã lưu BÊN TRONG từng trạm (IndexedDB riêng của từng app) KHÔNG bị ảnh hưởng.',
     installApp:'Cài ứng dụng lên máy/điện thoại',
     backupNow:'Sao lưu', restoreBackup:'Khôi phục từ file sao lưu',
     menuTheme:'Giao diện', themeAuto:'Theo máy', themeLight:'Sáng', themeDark:'Tối', menuTools:'Các công cụ khác', appName:'Thiết kế hệ lạnh trung tâm NH₃',
@@ -634,7 +634,7 @@ var FANOUT = {
    RIÊNG song song (hubshell_projects, id khác hoàn toàn), khiến 1 dự án
    "Abc" ở Hub và "Abc" bên trong Trạm 1 là 2 bản ghi khác nhau, dễ lệch
    nhau. Giờ Hub chỉ giữ "sổ theo dõi bàn giao" (bundles/delivered/confirmed
-   — để hiện badge PASS/WARN/FAIL) cho MỖI dự án thật của Trạm 1, khoá đúng
+   — để hiện badge PASS/WARN/FAIL) cho MỖI dự án thật của Trạm 1, khóa đúng
    theo ID thật đó — không còn CRUD dự án riêng ở cấp Hub nữa.
    ════════════════════════════════════════════════════════════════════ */
 function LS_PROJECT(id){ return 'IrsWorkflows:hubshell_project_'+id; }
@@ -970,7 +970,7 @@ function bindBridge(id, rec){
 
   win.addEventListener('HUB:export', function(ev){ handleExport(id, ev.detail||{}); });
   win.addEventListener('HUB:import', function(ev){ handleImport(id, ev.detail||{}); });
-  // Trạm 1 tự báo mỗi khi dự án đang mở đổi (tạo/mở/xoá/đổi tên) — kể cả khi
+  // Trạm 1 tự báo mỗi khi dự án đang mở đổi (tạo/mở/xóa/đổi tên) — kể cả khi
   // người dùng thao tác thẳng trong modal "Quản lý Dự án" riêng của nó, KHÔNG
   // qua Tổng quan của Hub. Không đồng bộ lại thì Hub sẽ hiển thị sai tên/ID
   // dự án đang mở (xem mục 2 — Trạm 1 là nguồn sự thật duy nhất). ──
@@ -1332,7 +1332,7 @@ function renderProjectsModalBody(ns, list){
   openModal(
     '<div class="modal-head"><b>'+T('projects')+'</b><button class="icon-btn" id="mClose" aria-label="'+T('close')+'">'+uiIcon('x')+'</button></div>'+
     '<div class="modal-body">'+
-      '<div class="modal-row-sub" style="padding:0 2px 6px">'+(lang==='vi'?'Dùng chung cho mọi trạm — tạo/đổi/xoá ở đây áp dụng cho cả Trạm 1-4.':'Shared across every station — create/switch/delete here applies to Stations 1-4 alike.')+'</div>'+
+      '<div class="modal-row-sub" style="padding:0 2px 6px">'+(lang==='vi'?'Dùng chung cho mọi trạm — tạo/đổi/xóa ở đây áp dụng cho cả Trạm 1-4.':'Shared across every station — create/switch/delete here applies to Stations 1-4 alike.')+'</div>'+
       rows+
       '<div class="btn-row"><button class="btn primary" id="mNew">'+T('newProject')+'</button></div>'+
       '<div class="btn-row"><button class="btn primary" id="mBackupNow">'+uiIcon('hard-drive-download','ui-icon-sm')+T('backupNow')+'</button><button class="btn primary" id="mRestoreFile">'+uiIcon('archive-restore','ui-icon-sm')+T('restoreBackup')+'</button></div>'+

@@ -267,13 +267,13 @@ td.mono{font-family:'JetBrains Mono',monospace}
     </div>
   </div>
 
-  <div class="sec-title" id="t_secGasFactor">Hệ số dự phòng gas nạp</div>
+  <div class="sec-title" id="t_secGasFactor">Hệ số dự phòng lượng nạp</div>
   <div class="field">
-    <div class="flabel" id="t_lblGasFactor">Hệ số an toàn gas charge</div>
+    <div class="flabel" id="t_lblGasFactor">Hệ số an toàn lượng nạp NH₃</div>
     <input type="number" id="inpGasFactor" value="1.10" min="1.0" max="1.5" step="0.05" oninput="AppNH3Vessel.calc.run()">
   </div>
 
-  <div class="sec-title" id="t_secPumpdown">Pump-down HPR (thu hồi gas khẩn cấp)</div>
+  <div class="sec-title" id="t_secPumpdown">Pump-down HPR (thu hồi môi chất khẩn cấp)</div>
   <div class="field">
     <div class="flabel" id="t_lblCondHoldup">Lỏng dự kiến đọng dàn ngưng khi dừng máy (L)</div>
     <input type="number" id="inpCondHoldup" value="0" min="0" step="10" oninput="AppNH3Vessel.calc.run()">
@@ -305,7 +305,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <!-- Trạm 1 mặc định — ẨN theo yêu cầu (không hiện sẵn khi chưa cần). Bấm
          "+ Thêm trạm" lần đầu sẽ HIỆN LẠI đúng khối này (không tạo trạm mới trùng),
          các lần bấm tiếp theo mới thực sự thêm Trạm 2, 3... Code giữ nguyên đầy đủ,
-         chỉ ẩn/hiện bằng CSS — không xoá gì. -->
+         chỉ ẩn/hiện bằng CSS — không xóa gì. -->
     <div id="manStation0Wrap" style="display:none">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
         <div class="flabel" style="color:var(--cyan);margin:0" id="t_lblStation1">Trạm 1</div>
@@ -361,7 +361,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
   </div>
 
   <button class="btn btn-outline btn-full" onclick="AppNH3Vessel.ui.addManualStation()" style="margin-top:6px;margin-bottom:4px" id="t_btnAddStation">+ Thêm trạm</button>
-  <button class="btn btn-cyan btn-full" onclick="AppNH3Vessel.calc.run();if(window.innerWidth<=768)AppNH3Vessel.ui.toggleSidebar(false)" style="margin-top:4px"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> <span id="t_btnRecalc">Tính lại (tuỳ chọn)</span></button>
+  <button class="btn btn-cyan btn-full" onclick="AppNH3Vessel.calc.run();if(window.innerWidth<=768)AppNH3Vessel.ui.toggleSidebar(false)" style="margin-top:4px"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> <span id="t_btnRecalc">Tính lại (tùy chọn)</span></button>
   <div style="font-size:13px;color:var(--t3);margin-top:3px;text-align:center" id="t_recalcNote">Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.</div>
   <button class="btn btn-outline btn-full" onclick="AppNH3Vessel.ui.openSettingsModal()" style="margin-top:8px"><i data-lucide="settings-2" class="w-3.5 h-3.5"></i> <span id="t_btnSettings">Cài đặt (vận tốc ống, đơn vị)</span></button>
 </div>
@@ -429,7 +429,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
       <textarea id="importJson" placeholder="Dán JSON ở đây..." style="width:100%;height:120px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--t1);padding:8px;font-family:monospace;font-size:13px;resize:vertical"></textarea>
       <div id="importErr" style="display:none;margin-top:6px" class="banner fail"></div>
       <div class="modal-actions">
-        <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalImport')"><span id="t_btnCancel">Huỷ</span></button>
+        <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalImport')"><span id="t_btnCancel">Hủy</span></button>
         <button class="btn btn-cyan" onclick="AppNH3Vessel.handoff.parsePreview()"><span id="t_btnPreview">Xem trước →</span></button>
       </div>
     </div>
@@ -493,7 +493,7 @@ td.mono{font-family:'JetBrains Mono',monospace}
     <p style="font-size:13px;color:var(--t2);margin-bottom:10px" id="t_modalAuditDesc">Kiểm tra lại toàn bộ kết quả trước khi xác nhận xuất. Không thể xuất nếu còn bình FAIL (vượt vận tốc tách lỏng Souders-Brown).</p>
     <div id="auditModalBody" style="max-height:50vh;overflow-y:auto"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalAudit')"><span id="t_btnCancelAudit">Huỷ</span></button>
+      <button class="btn btn-outline" onclick="AppNH3Vessel.ui.closeModal('modalAudit')"><span id="t_btnCancelAudit">Hủy</span></button>
       <button class="btn btn-green" id="btnConfirmAudit" onclick="AppNH3Vessel.handoff._doExport()"><span id="t_btnConfirmAudit">✅ Tôi đã kiểm tra, xác nhận xuất</span></button>
     </div>
   </div>
@@ -1043,7 +1043,7 @@ const I18N = {
     t_lblPhi:'Hệ số mối hàn φ', t_lblCc:'Hệ số ăn mòn Cc (mm)',
     t_secLPRTime:'Thời gian vận hành bình LPR', t_lblHL:'t_HL (phút)', t_lblHLsmall:'mức cao',
     t_lblHHL:'t_HHL (phút)', t_lblHHLsmall:'mức nguy hiểm',
-    t_secGasFactor:'Hệ số dự phòng gas nạp', t_lblGasFactor:'Hệ số an toàn lượng nạp NH₃',
+    t_secGasFactor:'Hệ số dự phòng lượng nạp', t_lblGasFactor:'Hệ số an toàn lượng nạp NH₃',
     t_secPumpdown:'Thu hồi môi chất về bình HPR (pump-down)', t_lblCondHoldup:'Lỏng dự kiến đọng dàn ngưng khi dừng máy (L)',
     t_condHoldupNote:'Tự động lấy từ catalogue dàn ngưng (Trạm 1) khi import — có thể sửa tay nếu dự án dùng dàn ngưng chưa có trong catalogue.',
     t_lblPumpdownMode:'Cách tính dung tích thu hồi', t_optPumpdownMax:'Trạm có lỏng lớn nhất (mặc định)', t_optPumpdownSum:'Toàn hệ thống (cộng dồn mọi trạm)',
@@ -1057,7 +1057,7 @@ const I18N = {
     t_lblCycle:'Cycle', t_lblTiLocal:'Ti local (°C)', t_lblQoilScrew:'Q_oil screw (kW)',
     t_lblPipeVol:'pipeVol ống hút (L)', t_lblOrient:'Hướng đặt bình LPR',
     t_optVert:'↕ Đứng (mặc định)', t_optHoriz:'⟺ Nằm ngang',
-    t_btnAddStation:'+ Thêm trạm', t_btnRecalc:'Tính lại (tuỳ chọn)',
+    t_btnAddStation:'+ Thêm trạm', t_btnRecalc:'Tính lại (tùy chọn)',
     t_recalcNote:'Kết quả đã tự động cập nhật khi đổi dữ liệu — nút này chỉ cần cho lần tính đầu tiên hoặc khi muốn ép tính lại thủ công.',
     t_btnSettings:'Cài đặt (vận tốc ống, đơn vị)',
     t_tabResults:'Kết quả bình', t_tabGas:'Lượng nạp NH₃', t_tabAudit:'Kiểm tra thiết kế',
@@ -1070,7 +1070,7 @@ const I18N = {
     t_modalImportTitle:'Nhập dữ liệu từ Trạm 1 · Chu trình lạnh',
     t_modalImportDesc:'Dán JSON Data Passport từ RefrigDesignNH3 (tab Bình Áp Lực → Xuất → Trạm 2).',
     t_btnPaste:'Dán từ Clipboard', t_btnChooseFile:'Chọn File JSON',
-    t_btnCancel:'Huỷ', t_btnPreview:'Xem trước →', t_btnBack:'← Quay lại',
+    t_btnCancel:'Hủy', t_btnPreview:'Xem trước →', t_btnBack:'← Quay lại',
     t_btnConfirmImport:'✅ Tôi đã kiểm tra, đồng ý nhập', t_btnCloseAlert:'Đóng',
     t_modalSettingsTitle:'Cài đặt', t_secVelocity:'Vận tốc chuẩn đường ống (m/s) — mặc định theo ASHRAE',
     t_lblVSuction:'Ống hút/hồi khô', t_lblVWet:'Ống hồi ướt — Flooded (trọng lực)', t_lblVWetPump:'Ống hồi ướt — Bơm tuần hoàn (2 pha)', t_lblVHP:'Ống cấp dịch (bù)', t_lblVPump:'Ống bơm tuần hoàn',
@@ -1080,7 +1080,7 @@ const I18N = {
     t_unitNote:'Đổi đơn vị chỉ ảnh hưởng hiển thị — toàn bộ công thức nội bộ vẫn tính bằng MPa (SI) để đảm bảo nhất quán.',
     t_btnCloseSettings:'Đóng', t_modalAuditTitle:'📋 Thẩm định bình áp lực — trước khi xuất Trạm 3',
     t_modalAuditDesc:'Kiểm tra lại toàn bộ kết quả trước khi xác nhận xuất. Không thể xuất nếu còn bình FAIL (vượt vận tốc tách lỏng Souders-Brown).',
-    t_btnCancelAudit:'Huỷ', t_btnConfirmAudit:'✅ Tôi đã kiểm tra, xác nhận xuất',
+    t_btnCancelAudit:'Hủy', t_btnConfirmAudit:'✅ Tôi đã kiểm tra, xác nhận xuất',
   },
   en: {
     t_topTitle:'Station 2 · NH₃ vessel sizing', t_topSub:'Station 2 — NH₃ System Pressure Vessel Sizing',
@@ -1143,11 +1143,11 @@ const DICT = {
   nReturnLbl:{vi:'Số đường ống hồi về bình (n) — ảnh hưởng vận tốc kiểm tra',en:'Number of Return Lines (n) — affects velocity check'},
   nReturnNote:{vi:'w_nozzle = Vh / (n × A_ống) — bình nằm cần chia đều lưu lượng qua nhiều đường hồi để không vượt vận tốc cho phép tại từng ống.',en:'w_nozzle = Vh / (n × A_pipe) — horizontal vessels need flow evenly split across multiple return lines to stay within allowable velocity per pipe.'},
   ashraeCheckLbl:{vi:'Đối chứng ASHRAE — Khoảng cách tách lỏng đứng',en:'ASHRAE Cross-check — Vertical Liquid Separation Distance'},
-  pipeVolNote:{vi:'Thể tích ống hút/cấp dịch/bơm tuần hoàn tự động tính từ chiều dài + vận tốc chuẩn ASHRAE (tương đương) — dùng cho surge volume bình LPR và gas charge. Vận tốc chuẩn: hút khô 10 m/s · hồi ướt trọng lực 0.4 m/s · hồi ướt bơm tuần hoàn 12 m/s · cấp dịch 0.6 m/s · bơm tuần hoàn 1.0 m/s.',en:'Suction/feed/pump circulation pipe volume automatically calculated from length + ASHRAE standard velocity (equivalent) — used for LPR vessel surge volume and gas charge. Standard velocities: dry suction 10 m/s · gravity wet return 0.4 m/s · pump wet return 12 m/s · liquid feed 0.6 m/s · pump circulation 1.0 m/s.'},
+  pipeVolNote:{vi:'Thể tích ống hút/cấp dịch/bơm tuần hoàn tự động tính từ chiều dài + vận tốc chuẩn ASHRAE (tương đương) — dùng cho surge volume bình LPR và lượng nạp NH₃. Vận tốc chuẩn: hút khô 10 m/s · hồi ướt trọng lực 0.4 m/s · hồi ướt bơm tuần hoàn 12 m/s · cấp dịch 0.6 m/s · bơm tuần hoàn 1.0 m/s.',en:'Suction/feed/pump circulation pipe volume automatically calculated from length + ASHRAE standard velocity (equivalent) — used for LPR vessel surge volume and gas charge. Standard velocities: dry suction 10 m/s · gravity wet return 0.4 m/s · pump wet return 12 m/s · liquid feed 0.6 m/s · pump circulation 1.0 m/s.'},
   pipeVolShort:{vi:'pipeVol (L)',en:'pipeVol (L)'},
   emptyNoDataNote:{vi:'Chưa có dữ liệu — Nhận từ Trạm 1 hoặc bấm "+ Thêm trạm" để nhập thủ công',en:'No data yet — Receive from Station 1 or click "+ Add Station" to enter manually'},
   kpiPdesHP:{vi:'Áp suất cao (Pdes HP)',en:'High Pressure (Pdes HP)'}, kpiPdesLP:{vi:'Áp suất thấp (Pdes LP)',en:'Low Pressure (Pdes LP)'},
-  kpiTotalVessels:{vi:'Số bình tổng',en:'Total Vessels'}, kpiTotalGas:{vi:'Tổng gas cần nạp',en:'Total Gas Charge'},
+  kpiTotalVessels:{vi:'Số bình tổng',en:'Total Vessels'}, kpiTotalGas:{vi:'Tổng NH₃ cần nạp',en:'Total Gas Charge'},
   catHP:{vi:'Cao Áp',en:'High Pressure'}, catMP:{vi:'Trung Áp',en:'Medium Pressure'}, catLP:{vi:'Thấp Áp',en:'Low Pressure'},
   autoIncreasedDi:{vi:'Di tăng tự động',en:'Di auto-increased'},
   vmDiOuter:{vi:'Di ngoài',en:'Di outer'}, vmLShell:{vi:'L thân',en:'L shell'}, vmLTotal:{vi:'L tổng thể',en:'L total'},
@@ -1175,13 +1175,13 @@ const DICT = {
   circRatioUsed:{vi:'Hệ số tuần hoàn n=',en:'Circulation ratio n='}, factorLbl:{vi:'hệ số',en:'factor'},
   vLgFeed:{vi:'V_lg (cấp dịch)=',en:'V_lg (feed)='}, vdReturn:{vi:'V_d (hồi dịch)=',en:'V_d (return)='},
   hMinPumpProtect:{vi:'H_min (bảo vệ bơm)=',en:'H_min (pump protection)='}, hMaxFloatBuffer:{vi:'(đệm phao +{b}mm)',en:'(float buffer +{b}mm)'},
-  gasCardTitle:{vi:'Gas NH3 Cần Nạp',en:'NH3 Gas Charge Required'},
-  gasInVessels:{vi:'Gas trong bình',en:'Gas in Vessels'}, gasInLiqPipe:{vi:'Gas ống lỏng',en:'Gas in Liquid Pipe'},
-  gasInEvapDevice:{vi:'Gas thiết bị bay hơi',en:'Gas in Evaporators'}, totalGasCharge:{vi:'TỔNG GAS CẦN NẠP',en:'TOTAL GAS CHARGE REQUIRED'},
+  gasCardTitle:{vi:'Lượng NH₃ cần nạp',en:'NH3 Gas Charge Required'},
+  gasInVessels:{vi:'NH₃ trong bình',en:'Gas in Vessels'}, gasInLiqPipe:{vi:'NH₃ trong ống lỏng',en:'Gas in Liquid Pipe'},
+  gasInEvapDevice:{vi:'NH₃ trong thiết bị bay hơi',en:'Gas in Evaporators'}, totalGasCharge:{vi:'TỔNG GAS CẦN NẠP',en:'TOTAL GAS CHARGE REQUIRED'},
   colComponent:{vi:'Thanh phan',en:'Component'}, colVolL:{vi:'Thể tích (L)',en:'Volume (L)'}, colFill:{vi:'Fill',en:'Fill'},
   colRhoAvg:{vi:'ρ tb',en:'ρ avg'}, colGasKg:{vi:'Gas (kg)',en:'Gas (kg)'},
-  totalInVessels:{vi:'Tổng trong bình',en:'Total in Vessels'}, gasSucPipe:{vi:'Gas ống hút',en:'Gas in Suction Pipe'},
-  gasLiqPipe2:{vi:'Gas ống lỏng',en:'Gas in Liquid Pipe'}, gasEvap50:{vi:'Gas bay hơi (50%)',en:'Gas in Evaporators (50%)'},
+  totalInVessels:{vi:'Tổng trong bình',en:'Total in Vessels'}, gasSucPipe:{vi:'NH₃ trong ống hút',en:'Gas in Suction Pipe'},
+  gasLiqPipe2:{vi:'NH₃ trong ống lỏng',en:'Gas in Liquid Pipe'}, gasEvap50:{vi:'NH₃ trong thiết bị bay hơi (50%)',en:'Gas in Evaporators (50%)'},
   totalX:{vi:'TỔNG x',en:'TOTAL x'},
   errPasteJsonFirst:{vi:'Vui lòng dán JSON trước',en:'Please paste JSON first'},
   errInvalidJson2:{vi:'JSON không hợp lệ: ',en:'Invalid JSON: '},
@@ -1404,7 +1404,7 @@ function bisectHeight(V_L, Di_mm, L_mm){
 //    • L tổng thể = thân + 2 chỏm = thân + 2×(Di_ngoài/4) [elip 2:1]
 //    • Tỷ lệ L_tổng / Di_ngoài nhắm 2.5–3.5 (target 3.0)
 //    • Di chọn từ Souder-Brown ngược, sau đó L điều chỉnh để L/D ∈ [2.5,3.5]
-//    • Nếu V_geom yêu cầu vượt L_max(=Di×3.2), tăng Di bước 20mm cho đến khi thoả
+//    • Nếu V_geom yêu cầu vượt L_max(=Di×3.2), tăng Di bước 20mm cho đến khi thỏa
 // ═══════════════════════════════════════════════════════════════
 
 // Làm tròn lên bước 20mm, min 300mm
@@ -1767,7 +1767,7 @@ function sizeVesselSRFC(vEvapTot_L, pipeVolLiq_L, n, orientation, Di_i_mm, L_she
 //    • L tổng thể = thân + 2 chỏm = thân + 2×(Di_ngoài/4) [elip 2:1]
 //    • Tỷ lệ L_tổng / Di_ngoài nhắm 2.5–3.5 (target 3.0)
 //    • Di chọn từ Souder-Brown ngược, sau đó L điều chỉnh để L/D ∈ [2.5,3.5]
-//    • Nếu V_geom yêu cầu vượt L_max(=Di×3.2), tăng Di bước 20mm cho đến khi thoả
+//    • Nếu V_geom yêu cầu vượt L_max(=Di×3.2), tăng Di bước 20mm cho đến khi thỏa
 // ═══════════════════════════════════════════════════════════════
 
 // Làm tròn lên bước 20mm, min 300mm
@@ -2293,7 +2293,7 @@ const _calc = {
         rhoL_TS=R717.getRhoL(T_TS);
         V_TS_liq=mass_TS/rhoL_TS*1000;
       }
-      // ── Pump-down HPR — dung tích cần chứa khi thu hồi gas khẩn cấp/bảo trì.
+      // ── Pump-down HPR — dung tích cần chứa khi thu hồi môi chất khẩn cấp/bảo trì.
       // Theo xác nhận trực tiếp: phần CHUNG (thermosiphon + lỏng đọng dàn ngưng,
       // luôn cộng vì phục vụ chung toàn hệ) + phần RIÊNG từng trạm (LPR/dàn bay
       // hơi/ống trạm đó). Với hệ NHIỀU trạm, mặc định lấy TRẠM LỚN NHẤT (không

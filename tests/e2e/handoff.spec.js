@@ -1,6 +1,6 @@
 // Test QUAN TRỌNG NHẤT của bộ suite: xác nhận cầu nối HUB:export/HUB:import
 // vẫn hoạt động đúng — tức là nếu ai đó sửa 1 trong 4 file trạm (đổi tên hàm,
-// xoá dòng dispatchEvent, đổi shape bundle...) mà làm gãy cầu nối, test này
+// xóa dòng dispatchEvent, đổi shape bundle...) mà làm gãy cầu nối, test này
 // phải FAIL. Vì vậy các bước dưới đây LUÔN gọi hàm/nút THẬT của từng trạm
 // (exportProjectData(), click nút xác nhận thật...), KHÔNG tự dispatchEvent
 // giả lập — dispatchEvent giả lập sẽ chỉ test được Hub Shell, không test
